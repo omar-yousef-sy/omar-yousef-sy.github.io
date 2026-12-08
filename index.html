@@ -129,6 +129,17 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
 .ns-visual .ns-play svg { width: 24px; height: 24px; margin-left: 3px; }
 .ns-visual:hover .ns-play, .ns-visual:focus-visible .ns-play { opacity: 1; transform: none; }
 @media (max-width: 900px) { .ns-grid { grid-template-columns: 1fr; gap: 32px; } .ns-band { padding: 64px 0; } }
+/* ---- Electricity & Magnetism band (same family as the Navier–Stokes band) ---- */
+.em-band { background: radial-gradient(900px 520px at 88% 0%, rgba(242, 177, 52, .2), transparent 60%),
+                       radial-gradient(760px 520px at 0% 100%, rgba(107, 123, 255, .2), transparent 60%),
+                       linear-gradient(200deg, #0d0f2b, #0b1f3a 60%, #10183d); border-top: 1px solid rgba(255, 255, 255, .06); }
+.em-band .em-grid { grid-template-columns: 1.1fr 1fr; }
+.em-band .kicker { color: #ffd27a; }
+.em-band h2 > span { background: linear-gradient(100deg, #fff 15%, #ffd27a 55%, #9fa8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.em-band .ns-feats li:hover { border-color: rgba(255, 210, 122, .55); background: rgba(255, 210, 122, .1); }
+.em-band .ns-visual { background: #070a1c; }
+.em-band .ns-visual:hover { border-color: rgba(255, 210, 122, .6); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 6px rgba(242, 177, 52, .08); }
+@media (max-width: 900px) { .em-band .em-grid { grid-template-columns: 1fr; } .em-band .ns-visual { order: 2; } }
 
 /* ---- reveal on scroll ---- */
 .rv .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
@@ -255,6 +266,34 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
         <span class="ns-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         <span class="ns-eq">∂<b>u</b>/∂t + (<b>u</b>·∇)<b>u</b> = −∇p/ρ + ν∇²<b>u</b></span>
       </a>
+    </div>
+  </section>
+
+  <section class="ns-band em-band" id="em-lab">
+    <div class="wrap ns-grid em-grid">
+      <a class="ns-visual" href="em-lab/" aria-label="مختبر الكهرباء والمغناطيسية — Electricity &amp; Magnetism Lab">
+        <canvas id="emFlow" aria-hidden="true"></canvas>
+        <span class="ns-tag">E × B · v<sub>d</sub> = E/B</span>
+        <span class="ns-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span class="ns-eq"><b>F</b> = q(<b>E</b> + <b>v</b> × <b>B</b>)</span>
+      </a>
+      <div>
+        <span class="kicker"><span class="ar">مختبر تفاعلي</span><span class="en">Interactive lab</span> <span class="ns-new"><span class="ar">جديد</span><span class="en">NEW</span></span></span>
+        <h2><span class="ar">مختبر الكهرباء والمغناطيسية</span><span class="en">Electricity &amp; Magnetism Lab</span></h2>
+        <p><span class="ar">حركة الشحنات في الحقلين الكهربائي والمغناطيسي (دائرة، حلزون، سيكلويد، انسياق E×B)، منتقي السرعة ومطياف الكتلة والسيكلوترون، تجربة السكة، دارات RC وRL وRLC على راسم إشارة بقناتين، خرائط الحقول، تحريض فاراداي-لنز وظاهرة هول — كلها حلول عددية حية.</span><span class="en">Charges in electric and magnetic fields (circle, helix, cycloid, E×B drift), the velocity selector, mass spectrometer and cyclotron, the rail experiment, RC, RL and RLC circuits on a two-channel oscilloscope, field maps, Faraday–Lenz induction and the Hall effect — all live numerical solutions.</span></p>
+        <ul class="ns-feats">
+          <li><span class="ar">قوة لورنتز</span><span class="en">Lorentz force</span></li>
+          <li><span class="ar">راسم إشارة</span><span class="en">Oscilloscope</span></li>
+          <li><span class="ar">الطنين والطور</span><span class="en">Resonance &amp; phase</span></li>
+          <li><span class="ar">تجربة السكة</span><span class="en">Rail experiment</span></li>
+          <li><span class="ar">فاراداي ولنز وهول</span><span class="en">Faraday, Lenz, Hall</span></li>
+          <li>عربي · English</li>
+        </ul>
+        <div class="btns">
+          <a class="btn flow" href="em-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <span class="ns-note"><span class="ar">يعمل على الحاسوب والجوال دون تثبيت</span><span class="en">Runs on desktop and mobile, no install</span></span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -391,6 +430,34 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => play(es[0].isIntersecting && !document.hidden)).observe(cv);
   else play(true);
   document.addEventListener('visibilitychange', () => { if (document.hidden) play(false); else if (cv.getBoundingClientRect().top < innerHeight && cv.getBoundingClientRect().bottom > 0) play(true); });
+})();
+</script>
+<script>
+/* Electricity & Magnetism preview: charges circulating around a charged sphere by E×B drift (2D Boris push). */
+(() => {
+  const cv = document.getElementById('emFlow'); if (!cv) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = cv.getContext('2d');
+  let w = 0, h = 0, cx = 0, cy = 0, R = 0, P = [], on = false;
+  const spawn = (p) => { const a = Math.random() * 6.2832, r = R * (1.4 + Math.random() * 3); p.x = cx + r * Math.cos(a); p.y = cy + r * Math.sin(a); p.vx = (Math.random() - .5) * 20; p.vy = (Math.random() - .5) * 20; p.neg = Math.random() < .5; p.life = 0; p.px = p.x; p.py = p.y; return p; };
+  function fit() { const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); cx = w / 2; cy = h / 2; R = Math.min(w, h) * .085; ctx.fillStyle = '#070a1c'; ctx.fillRect(0, 0, w, h); if (!P.length) for (let i = 0; i < 360; i++) P.push(spawn({})); }
+  function step(dt) {
+    const K = 9000 * R / 40, n = 3, s = dt / n;
+    for (const p of P) { p.px = p.x; p.py = p.y; const q = p.neg ? -2.6 : 1;
+      for (let k = 0; k < n; k++) { const dx = p.x - cx, dy = p.y - cy, r2 = dx * dx + dy * dy + 1, ex = K * dx / r2, ey = K * dy / r2, hh = q * s / 2; let vx = p.vx + hh * ex, vy = p.vy + hh * ey; const t = hh * 2.2, f = 2 * t / (1 + t * t), ux = vx + vy * t, uy = vy - vx * t; vx += uy * f; vy -= ux * f; p.vx = vx + hh * ex; p.vy = vy + hh * ey; p.x += p.vx * s; p.y += p.vy * s; }
+      p.life += dt; if (Math.hypot(p.x - cx, p.y - cy) < R || p.x < -30 || p.y < -30 || p.x > w + 30 || p.y > h + 30 || p.life > 30 + Math.random() * 30) spawn(p); }
+  }
+  function draw() {
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(7,10,28,.16)'; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    for (const p of P) { ctx.strokeStyle = p.neg ? 'rgba(79,216,255,.55)' : 'rgba(255,181,71,.55)'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over';
+    const hl = ctx.createRadialGradient(cx, cy, R, cx, cy, R * 2.4); hl.addColorStop(0, 'rgba(255,181,71,.22)'); hl.addColorStop(1, 'rgba(255,181,71,0)'); ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(cx, cy, R * 2.4, 0, 7); ctx.fill();
+    const g = ctx.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R); g.addColorStop(0, '#fff3d6'); g.addColorStop(.35, '#ffb547'); g.addColorStop(1, '#9a3d12'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(60,20,0,.8)'; ctx.font = '800 ' + Math.round(R * .75) + 'px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+', cx, cy + 1);
+  }
+  function loop() { if (on) { step(1 / 60); draw(); } requestAnimationFrame(loop); }
+  fit(); if (still) { for (let i = 0; i < 240; i++) { step(1 / 60); draw(); } } else { new IntersectionObserver((es) => es.forEach((e) => (on = e.isIntersecting))).observe(cv); requestAnimationFrame(loop); }
+  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { P = []; fit(); if (still) for (let i = 0; i < 240; i++) { step(1 / 60); draw(); } }, 150); });
 })();
 </script>
 </body>

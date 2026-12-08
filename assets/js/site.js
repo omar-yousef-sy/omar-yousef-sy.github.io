@@ -27,11 +27,48 @@
     ['articles.html', 'articles', 'مقالات علمية وثقافية', 'Articles'],
     ['nanolab.html', 'nanolab', 'NanoLab', 'NanoLab'],
   ];
+  // ---------------------------------------------------------------- simulations menu (one place to add future labs)
+  const SIMS = [
+    { href: 'navier-stokes/', ar: 'محاكاة نافير-ستوكس', en: 'Navier–Stokes simulation', sar: 'ديناميكا الموائع التفاعلية', sen: 'Interactive fluid dynamics', ic: '<path d="M2 8c5 0 6 3 11 3s5-3 9-3M2 16c5 0 6-3 11-3s5 3 9 3"/><circle cx="7" cy="12" r="2"/>', c: '#00a6d6' },
+    { href: 'em-lab/', ar: 'مختبر الكهرباء والمغناطيسية', en: 'Electricity & Magnetism Lab', sar: 'قوة لورنتز، الدارات، التحريض', sen: 'Lorentz force, circuits, induction', ic: '<ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.4"/>', c: '#f2b134' },
+    { href: null, ar: 'مختبر الميكانيك', en: 'Mechanics Lab', sar: 'قريباً', sen: 'Coming soon', ic: '<circle cx="12" cy="17" r="3.5"/><path d="M12 3v10.5M6 3h12"/>', c: '#1fb58f' },
+    { href: null, ar: 'مختبر ميكانيك الكم', en: 'Quantum Mechanics Lab', sar: 'قريباً', sen: 'Coming soon', ic: '<path d="M3 15c2-8 4-8 6 0s4 8 6 0 4-8 6 0"/>', c: '#ff6b4a' },
+  ];
+  const simItem = (s) => s.href
+    ? `<a class="sim-it" role="menuitem" href="${root}${s.href}"><i style="--c:${s.c}"><svg viewBox="0 0 24 24">${s.ic}</svg></i><span><b>${t(s.ar, s.en)}</b><small>${t(s.sar, s.sen)}</small></span></a>`
+    : `<span class="sim-it off" role="menuitem" aria-disabled="true"><i style="--c:${s.c}"><svg viewBox="0 0 24 24">${s.ic}</svg></i><span><b>${t(s.ar, s.en)}</b><small class="soon">${t(s.sar, s.sen)}</small></span></span>`;
+  const simMenu = `<div class="sim-dd" id="simDD"><button class="sim-btn" id="simBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" class="sim-ic"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>${t('المحاكاة', 'Simulations')}<svg viewBox="0 0 24 24" class="caret"><path d="M6 9l6 6 6-6"/></svg></button><div class="sim-menu" role="menu">${SIMS.map(simItem).join('')}</div></div>`;
+  const simCss = document.createElement('style');
+  simCss.textContent = `
+.sim-dd{position:relative}
+.sim-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;border:0;background:linear-gradient(135deg,rgba(0,166,214,.14),rgba(255,107,74,.14));color:var(--ink);font:600 15px var(--font);cursor:pointer}
+.sim-btn:hover,.sim-dd.open .sim-btn{background:linear-gradient(135deg,rgba(0,166,214,.24),rgba(255,107,74,.24))}
+.sim-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sim-btn .caret{width:14px;height:14px;transition:transform .2s}
+.sim-dd.open .caret{transform:rotate(180deg)}
+.sim-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:300px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.sim-dd.open .sim-menu{opacity:1;visibility:visible;transform:none}
+.nav .sim-it,.sim-it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.nav a.sim-it:hover{background:var(--surface-2)}
+.sim-it i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.sim-it i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sim-it b{display:block;font-size:14.5px;font-weight:600}
+.sim-it small{display:block;font-size:12.5px;color:var(--muted)}
+.sim-it.off{opacity:.6;cursor:default}
+.sim-it .soon{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;background:var(--surface-2);font-weight:600}
+@media (max-width:900px){
+  .sim-btn{width:100%;justify-content:flex-start;padding:12px}
+  .sim-btn .caret{margin-inline-start:auto}
+  .sim-menu{position:static;min-width:0;box-shadow:none;border:0;padding:4px 0 4px;display:none;opacity:1;visibility:visible;transform:none;background:transparent}
+  .sim-dd.open .sim-menu{display:grid}
+}`;
+  document.head.append(simCss);
+
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `<a class="skip" href="#main">${t('تخطَّ إلى المحتوى', 'Skip to content')}</a><div class="wrap">
     <a class="brand" href="${root}index.html">${logo}<span><b>${t('عمر يوسف', 'Omar Yousef')}</b><small>${t('فيزياء النانو', 'Nano-Physics')}</small></span></a>
-    <nav class="nav" id="nav">${links.map(([h, k, ar, en]) => `<a href="${root}${h}"${k === page ? ' aria-current="page"' : ''}>${t(ar, en)}</a>`).join('')}</nav>
+    <nav class="nav" id="nav">${links.map(([h, k, ar, en]) => `<a href="${root}${h}"${k === page ? ' aria-current="page"' : ''}>${t(ar, en)}</a>`).join('')}${simMenu}</nav>
     <div class="tools">
       <button class="icon-btn" id="langBtn" type="button" aria-label="Language / اللغة">${t('EN', 'ع')}</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme / المظهر"></button>
@@ -45,11 +82,16 @@
   document.getElementById('langBtn').onclick = () => { setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'); renderLists(); };
   document.getElementById('menuBtn').onclick = (e) => { const n = document.getElementById('nav'); n.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', n.classList.contains('open')); };
 
+  const simDD = document.getElementById('simDD');
+  document.getElementById('simBtn').onclick = (e) => { e.stopPropagation(); const o = simDD.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
+  document.addEventListener('click', (e) => { if (!simDD.contains(e.target)) { simDD.classList.remove('open'); document.getElementById('simBtn').setAttribute('aria-expanded', false); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') simDD.classList.remove('open'); });
+
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = `<div class="wrap">
     <div><h4>${t('عمر يوسف', 'Omar Yousef')}</h4><p style="margin:0">${t('محاضر فيزياء وباحث دكتوراه في تقانة النانو وفيزياء النانو — جامعة دمشق.', 'Physics lecturer and PhD researcher in nanotechnology and nano-physics — Damascus University.')}</p></div>
-    <div><h4>${t('الأقسام', 'Sections')}</h4><ul>${links.map(([h, , ar, en]) => `<li><a href="${root}${h}">${t(ar, en)}</a></li>`).join('')}</ul></div>
+    <div><h4>${t('الأقسام', 'Sections')}</h4><ul>${links.map(([h, , ar, en]) => `<li><a href="${root}${h}">${t(ar, en)}</a></li>`).join('')}${SIMS.filter((s) => s.href).map((s) => `<li><a href="${root}${s.href}">${t(s.ar, s.en)}</a></li>`).join('')}</ul></div>
     <div><h4>${t('تواصل', 'Contact')}</h4><ul>
       <li><a class="ltr" href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>
       <li><a href="https://wa.me/${CONTACT.whatsapp}" rel="noopener">${t('واتساب', 'WhatsApp')} · <span class="ltr">${CONTACT.phone}</span></a></li>
