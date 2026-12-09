@@ -140,6 +140,26 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
 .em-band .ns-visual { background: #070a1c; }
 .em-band .ns-visual:hover { border-color: rgba(255, 210, 122, .6); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 6px rgba(242, 177, 52, .08); }
 @media (max-width: 900px) { .em-band .em-grid { grid-template-columns: 1fr; } .em-band .ns-visual { order: 2; } }
+/* ---- Quantum Mechanics band ---- */
+.qm-band { background: radial-gradient(900px 520px at 10% 0%, rgba(179, 140, 255, .22), transparent 60%),
+                       radial-gradient(760px 520px at 100% 100%, rgba(79, 216, 255, .16), transparent 60%),
+                       linear-gradient(160deg, #120d2b, #0b1430 60%, #1a0f33); border-top: 1px solid rgba(255, 255, 255, .06); }
+.qm-band .kicker { color: #cdb6ff; }
+.qm-band h2 > span { background: linear-gradient(100deg, #fff 15%, #cdb6ff 55%, #7fe3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.qm-band .ns-feats li:hover { border-color: rgba(205, 182, 255, .55); background: rgba(205, 182, 255, .1); }
+.qm-band .ns-visual { background: #05060f; }
+.qm-band .ns-visual:hover { border-color: rgba(205, 182, 255, .6); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 6px rgba(179, 140, 255, .08); }
+/* ---- Mechanics band ---- */
+.mc-band { background: radial-gradient(900px 520px at 90% 0%, rgba(31, 181, 143, .2), transparent 60%),
+                       radial-gradient(760px 520px at 0% 100%, rgba(255, 181, 71, .14), transparent 60%),
+                       linear-gradient(160deg, #071a17, #0b1526 60%, #1a1408); border-top: 1px solid rgba(255, 255, 255, .06); }
+.mc-band .mc-grid { grid-template-columns: 1fr 1.1fr; }
+.mc-band .kicker { color: #7fe8c8; }
+.mc-band h2 > span { background: linear-gradient(100deg, #fff 15%, #7fe8c8 55%, #ffcf7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mc-band .ns-feats li:hover { border-color: rgba(127, 232, 200, .55); background: rgba(127, 232, 200, .1); }
+.mc-band .ns-visual { background: #05080f; }
+.mc-band .ns-visual:hover { border-color: rgba(127, 232, 200, .6); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 6px rgba(31, 181, 143, .08); }
+@media (max-width: 900px) { .mc-band .mc-grid { grid-template-columns: 1fr; } }
 
 /* ---- reveal on scroll ---- */
 .rv .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
@@ -294,6 +314,62 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
           <span class="ns-note"><span class="ar">يعمل على الحاسوب والجوال دون تثبيت</span><span class="en">Runs on desktop and mobile, no install</span></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="ns-band qm-band" id="quantum-lab">
+    <div class="wrap ns-grid">
+      <a class="ns-visual" href="quantum-lab/" aria-label="مختبر ميكانيكا الكم — Quantum Mechanics Lab">
+        <canvas id="qmFlow" aria-hidden="true"></canvas>
+        <span class="ns-tag">ψ<sub>nlm</sub> · |ψ|²</span>
+        <span class="ns-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span class="ns-eq">iħ ∂<b>ψ</b>/∂t = <b>Ĥ</b><b>ψ</b></span>
+      </a>
+      <div>
+        <span class="kicker"><span class="ar">مختبر تفاعلي</span><span class="en">Interactive lab</span> <span class="ns-new"><span class="ar">جديد</span><span class="en">NEW</span></span></span>
+        <h2><span class="ar">مختبر ميكانيكا الكم</span><span class="en">Quantum Mechanics Lab</span></h2>
+        <p><span class="ar">التجارب التي أسست ميكانيكا الكم (الجسم الأسود، الكهروضوئية، إلكترون واحد وشقّان، كومبتون)، حزم موجية تُحل فيها معادلة شرودنغر لحظياً، النفق ومجهر STM واضمحلال ألفا، الحالات المقيّدة، مدارات ذرة الهيدروجين ثلاثية الأبعاد وطيفها، التداخل في بعدين، الكيوبت ومتباينة بيل، والنقاط الكمومية وحزم الطاقة — كلها حلول عددية حية.</span><span class="en">The experiments that founded quantum mechanics (blackbody, photoelectric effect, one electron through two slits, Compton), wave packets with the Schrödinger equation solved live, tunnelling, the STM and alpha decay, bound states, 3D hydrogen orbitals and their spectrum, 2D interference, the qubit and Bell’s inequality, quantum dots and energy bands — all live numerical solutions.</span></p>
+        <ul class="ns-feats">
+          <li><span class="ar">معادلة شرودنغر</span><span class="en">Schrödinger equation</span></li>
+          <li><span class="ar">النفق الكمومي</span><span class="en">Tunnelling</span></li>
+          <li><span class="ar">مدارات ثلاثية الأبعاد</span><span class="en">3D orbitals</span></li>
+          <li><span class="ar">كرة بلوخ وبيل</span><span class="en">Bloch sphere &amp; Bell</span></li>
+          <li><span class="ar">النقاط الكمومية</span><span class="en">Quantum dots</span></li>
+          <li>عربي · English</li>
+        </ul>
+        <div class="btns">
+          <a class="btn flow" href="quantum-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <span class="ns-note"><span class="ar">يعمل على الحاسوب والجوال دون تثبيت</span><span class="en">Runs on desktop and mobile, no install</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ns-band mc-band" id="mechanics-lab">
+    <div class="wrap ns-grid mc-grid">
+      <div>
+        <span class="kicker"><span class="ar">مختبر تفاعلي</span><span class="en">Interactive lab</span> <span class="ns-new"><span class="ar">جديد</span><span class="en">NEW</span></span></span>
+        <h2><span class="ar">مختبر الميكانيك</span><span class="en">Mechanics Lab</span></h2>
+        <p><span class="ar">النواسات بأنواعها (البسيط، الصلب، الفتل، النابض، المرن، موجة النواسات)، الاهتزاز القسري ومنحنى الرنين، المقذوفات مع مقاومة الهواء، الاحتكاك وآلة أتوود، مسار ترسمه بيدك والتصادمات، الدوران والجيروسكوب، قوانين كبلر ومناورة المقلاع والأجسام الثلاثة، والفوضى ومخطط التشعب — مع رسوم بيانية قابلة للانبثاق والقياس عليها.</span><span class="en">Pendulums of every kind (simple, compound, torsion, spring, elastic, pendulum wave), forced oscillation and the resonance curve, projectiles with air drag, friction and the Atwood machine, a track you draw yourself and collisions, rotation and the gyroscope, Kepler’s laws, the slingshot and three bodies, and chaos with its bifurcation diagram — with pop-out charts you can measure on.</span></p>
+        <ul class="ns-feats">
+          <li><span class="ar">النواسات والرنين</span><span class="en">Pendulums &amp; resonance</span></li>
+          <li><span class="ar">المقذوفات والاحتكاك</span><span class="en">Projectiles &amp; friction</span></li>
+          <li><span class="ar">الطاقة والتصادمات</span><span class="en">Energy &amp; collisions</span></li>
+          <li><span class="ar">المدارات</span><span class="en">Orbits</span></li>
+          <li><span class="ar">الفوضى</span><span class="en">Chaos</span></li>
+          <li>عربي · English</li>
+        </ul>
+        <div class="btns">
+          <a class="btn flow" href="mechanics-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <span class="ns-note"><span class="ar">يعمل على الحاسوب والجوال دون تثبيت</span><span class="en">Runs on desktop and mobile, no install</span></span>
+        </div>
+      </div>
+      <a class="ns-visual" href="mechanics-lab/" aria-label="مختبر الميكانيك — Mechanics Lab">
+        <canvas id="mcFlow" aria-hidden="true"></canvas>
+        <span class="ns-tag">θ₁ , θ₂ · Δθ₀ = 10⁻³</span>
+        <span class="ns-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span class="ns-eq"><b>F</b> = m<b>a</b></span>
+      </a>
     </div>
   </section>
 
@@ -458,6 +534,54 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
   function loop() { if (on) { step(1 / 60); draw(); } requestAnimationFrame(loop); }
   fit(); if (still) { for (let i = 0; i < 240; i++) { step(1 / 60); draw(); } } else { new IntersectionObserver((es) => es.forEach((e) => (on = e.isIntersecting))).observe(cv); requestAnimationFrame(loop); }
   let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { P = []; fit(); if (still) for (let i = 0; i < 240; i++) { step(1 / 60); draw(); } }, 150); });
+})();
+</script>
+<script>
+/* Quantum preview: Monte-Carlo point cloud of the hydrogen 3d_z² orbital, slowly rotating, with an occasional Hα photon. */
+(() => {
+  const cv = document.getElementById('qmFlow'); if (!cv) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = cv.getContext('2d');
+  let w = 0, h = 0, R = 0, yaw = 0.4, on = false, t = 0; const P = [];
+  // |ψ_320|² ∝ r⁴ e^(−2r/3) (3cos²θ − 1)² — radial by rejection, angle by rejection
+  for (let k = 0; P.length < 3600 && k < 400000; k++) { const r = Math.random() * 26, pr = r ** 6 * Math.exp(-2 * r / 3) / 1400; if (Math.random() > pr) continue; const c = 2 * Math.random() - 1, f = (3 * c * c - 1) ** 2 / 4; if (Math.random() > f) continue; const s = Math.sqrt(1 - c * c), p = Math.random() * 6.2832; P.push([r * s * Math.cos(p), r * s * Math.sin(p), r * c, 3 * c * c - 1 > 0 ? 1 : -1]); }
+  function fit() { const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(w, h) * 0.034; }
+  function draw() {
+    ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, w, h); const cx = w / 2, cy = h / 2, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(0.35), sp = Math.sin(0.35);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const sg of [1, -1]) { ctx.fillStyle = sg > 0 ? 'rgba(79,216,255,.5)' : 'rgba(255,95,162,.5)'; for (const q of P) { if (q[3] !== sg) continue; const x1 = q[0] * cyw - q[1] * syw, y1 = q[0] * syw + q[1] * cyw, dep = (y1 * cp - q[2] * sp) / 26, up = y1 * sp + q[2] * cp, k = 5 / (5 + dep); ctx.fillRect(cx + R * x1 * k, cy - R * up * k, 1.5 * k, 1.5 * k); } }
+    ctx.globalCompositeOperation = 'source-over';
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 7); g.addColorStop(0, '#fff3d6'); g.addColorStop(1, 'rgba(255,181,71,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, 7); ctx.fill();
+    const u = (t % 6) / 6; if (u < 0.6) { const d = 30 + u / 0.6 * Math.max(w, h) * 0.6, a = -0.6, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d; ctx.globalAlpha = 1 - u / 0.6; ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = 2; ctx.beginPath(); for (let s = -30; s <= 30; s += 1.5) { const env = Math.exp(-s * s / 260), aa = Math.sin(0.5 * s - t * 20) * 8 * env, px = x + Math.cos(a) * s - Math.sin(a) * aa, py = y + Math.sin(a) * s + Math.cos(a) * aa; s === -30 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); } ctx.stroke(); ctx.fillStyle = '#ff6b6b'; ctx.font = '700 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('Hα 656.5 nm', x, y - 14); ctx.globalAlpha = 1; }
+  }
+  function loop() { if (on) { yaw += 0.005; t += 1 / 60; draw(); } requestAnimationFrame(loop); }
+  fit(); if (still) draw(); else { new IntersectionObserver((es) => es.forEach((e) => (on = e.isIntersecting))).observe(cv); requestAnimationFrame(loop); }
+  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { fit(); draw(); }, 150); });
+})();
+</script>
+<script>
+/* Mechanics preview: two double pendulums released 0.001 rad apart (RK4) — identical at first, then chaos pulls them apart. */
+(() => {
+  const cv = document.getElementById('mcFlow'); if (!cv) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = cv.getContext('2d'), g = 9.81;
+  let w = 0, h = 0, L = 0, on = false, S = [], tr = [[], []], age = 0;
+  const f = (s) => { const [a, b, p, q] = s, d = a - b, den = 3 - Math.cos(2 * d); return [p, q, (-3 * g * Math.sin(a) - g * Math.sin(a - 2 * b) - 2 * Math.sin(d) * (q * q + p * p * Math.cos(d))) / den, (2 * Math.sin(d) * (2 * p * p + 2 * g * Math.cos(a) + q * q * Math.cos(d))) / den]; };
+  const rk = (s, dt) => { const k1 = f(s), k2 = f(s.map((v, i) => v + dt / 2 * k1[i])), k3 = f(s.map((v, i) => v + dt / 2 * k2[i])), k4 = f(s.map((v, i) => v + dt * k3[i])); return s.map((v, i) => v + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
+  const reset = () => { const a = 2.1 + Math.random() * 0.6; S = [[a, a - 0.3, 0, 0], [a + 0.001, a - 0.3, 0, 0]]; tr = [[], []]; age = 0; };
+  function fit() { const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); L = Math.min(w, h) * 0.22; }
+  function draw() {
+    ctx.fillStyle = '#05080f'; ctx.fillRect(0, 0, w, h); const cx = w / 2, cy = h * 0.42, C = ['255,181,71', '79,216,255'];
+    ctx.fillStyle = '#8b95ab'; ctx.fillRect(cx - 40, cy - 3, 80, 3);
+    S.forEach((s, k) => {
+      const x1 = cx + L * Math.sin(s[0]), y1 = cy + L * Math.cos(s[0]), x2 = x1 + L * Math.sin(s[1]), y2 = y1 + L * Math.cos(s[1]);
+      tr[k].push([x2, y2]); if (tr[k].length > 160) tr[k].shift();
+      for (let i = 1; i < tr[k].length; i++) { ctx.strokeStyle = `rgba(${C[k]},${(i / tr[k].length) * 0.7})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(tr[k][i - 1][0], tr[k][i - 1][1]); ctx.lineTo(tr[k][i][0], tr[k][i][1]); ctx.stroke(); }
+      ctx.strokeStyle = `rgba(${C[k]},.9)`; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      [[x1, y1, 6], [x2, y2, 8]].forEach(([x, y, r]) => { ctx.fillStyle = `rgb(${C[k]})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); });
+    });
+  }
+  function loop() { if (on) { for (let i = 0; i < 8; i++) S = S.map((s) => rk(s, 1 / 480)); age += 1 / 60; if (age > 28) reset(); draw(); } requestAnimationFrame(loop); }
+  reset(); fit(); if (still) draw(); else { new IntersectionObserver((es) => es.forEach((e) => (on = e.isIntersecting))).observe(cv); requestAnimationFrame(loop); }
+  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { fit(); draw(); }, 150); });
 })();
 </script>
 </body>

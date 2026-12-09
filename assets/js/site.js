@@ -31,8 +31,8 @@
   const SIMS = [
     { href: 'navier-stokes/', ar: 'محاكاة نافير-ستوكس', en: 'Navier–Stokes simulation', sar: 'ديناميكا الموائع التفاعلية', sen: 'Interactive fluid dynamics', ic: '<path d="M2 8c5 0 6 3 11 3s5-3 9-3M2 16c5 0 6-3 11-3s5 3 9 3"/><circle cx="7" cy="12" r="2"/>', c: '#00a6d6' },
     { href: 'em-lab/', ar: 'مختبر الكهرباء والمغناطيسية', en: 'Electricity & Magnetism Lab', sar: 'قوة لورنتز، الدارات، التحريض', sen: 'Lorentz force, circuits, induction', ic: '<ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.4"/>', c: '#f2b134' },
-    { href: null, ar: 'مختبر الميكانيك', en: 'Mechanics Lab', sar: 'قريباً', sen: 'Coming soon', ic: '<circle cx="12" cy="17" r="3.5"/><path d="M12 3v10.5M6 3h12"/>', c: '#1fb58f' },
-    { href: null, ar: 'مختبر ميكانيك الكم', en: 'Quantum Mechanics Lab', sar: 'قريباً', sen: 'Coming soon', ic: '<path d="M3 15c2-8 4-8 6 0s4 8 6 0 4-8 6 0"/>', c: '#ff6b4a' },
+    { href: 'mechanics-lab/', ar: 'مختبر الميكانيك', en: 'Mechanics Lab', sar: 'النواسات، الرنين، المدارات، الفوضى', sen: 'Pendulums, resonance, orbits, chaos', ic: '<circle cx="12" cy="17" r="3.5"/><path d="M12 3v10.5M6 3h12"/>', c: '#1fb58f' },
+    { href: 'quantum-lab/', ar: 'مختبر ميكانيكا الكم', en: 'Quantum Mechanics Lab', sar: 'شرودنغر، النفق، الذرة، التشابك', sen: 'Schrödinger, tunnelling, atom, entanglement', ic: '<ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6"/>', c: '#b38cff' },
   ];
   const simItem = (s) => s.href
     ? `<a class="sim-it" role="menuitem" href="${root}${s.href}"><i style="--c:${s.c}"><svg viewBox="0 0 24 24">${s.ic}</svg></i><span><b>${t(s.ar, s.en)}</b><small>${t(s.sar, s.sen)}</small></span></a>`
