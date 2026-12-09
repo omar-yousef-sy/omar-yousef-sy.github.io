@@ -23,13 +23,16 @@
   const fmtL = (n, l) => (n == null ? '—' : n.toLocaleString(l === 'ar' ? 'ar-SY' : 'en-US'));
   const fmt = (n) => fmtL(n, document.documentElement.lang === 'en' ? 'en' : 'ar');
   const cacheKey = 'oyStats2:';
-  const SINCE = '2020-01-01'; // count every visit since the counter began (all time)
+  // Count every visit since the counter began (all time). GoatCounter keeps each answer for 4 hours per start date,
+  // so the start date moves by one day every 2 minutes, always long before the site existed: the count stays all-time
+  // but is fresh (150 dates × 2 min = 5 h, longer than the 4 h the server keeps an answer).
+  const since = () => new Date(Date.UTC(2018, 0, 1) + (Math.floor(Date.now() / 120000) % 150) * 864e5).toISOString().slice(0, 10);
   async function get(path) { // number of visits of one page; kept 2 minutes to spare the counter
     if (path === 'TOTAL') return siteTotal();
     try { const c = JSON.parse(sessionStorage.getItem(cacheKey + path) || 'null'); if (c && Date.now() - c.t < 120000) return c.n; } catch (e) { /* private mode */ }
     try {
       // start= is required: without it GoatCounter counts only a short recent period (TOTAL gave 0 while the dashboard showed 24)
-      const r = await fetch(`${BASE}/counter/${path === 'GC-TOTAL' ? 'TOTAL' : encodeURIComponent(path)}.json?start=${SINCE}`, { cache: 'no-store' });
+      const r = await fetch(`${BASE}/counter/${path === 'GC-TOTAL' ? 'TOTAL' : encodeURIComponent(path)}.json?start=${since()}`, { cache: 'no-store' });
       const n = r.status === 404 ? 0 : r.ok ? +String((await r.json()).count || '0').replace(/[^\d]/g, '') || 0 : null;
       try { sessionStorage.setItem(cacheKey + path, JSON.stringify({ n, t: Date.now() })); } catch (e) { /* private mode */ }
       return n;
