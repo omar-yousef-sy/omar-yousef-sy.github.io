@@ -23,16 +23,26 @@
   const fmtL = (n, l) => (n == null ? '—' : n.toLocaleString(l === 'ar' ? 'ar-SY' : 'en-US'));
   const fmt = (n) => fmtL(n, document.documentElement.lang === 'en' ? 'en' : 'ar');
   const cacheKey = 'oyStats:';
-  async function get(path) { // number of visits of one page ("TOTAL" = the whole site); kept 10 minutes to spare the counter
-    try { const c = JSON.parse(sessionStorage.getItem(cacheKey + path) || 'null'); if (c && Date.now() - c.t < 600000) return c.n; } catch (e) { /* private mode */ }
+  async function get(path) { // number of visits of one page; kept 2 minutes to spare the counter
+    if (path === 'TOTAL') return siteTotal();
+    try { const c = JSON.parse(sessionStorage.getItem(cacheKey + path) || 'null'); if (c && Date.now() - c.t < 120000) return c.n; } catch (e) { /* private mode */ }
     try {
-      const r = await fetch(`${BASE}/counter/${path === 'TOTAL' ? 'TOTAL' : encodeURIComponent(path)}.json`);
+      const r = await fetch(`${BASE}/counter/${path === 'GC-TOTAL' ? 'TOTAL' : encodeURIComponent(path)}.json`, { cache: 'no-store' });
       const n = r.status === 404 ? 0 : r.ok ? +String((await r.json()).count || '0').replace(/[^\d]/g, '') || 0 : null;
       try { sessionStorage.setItem(cacheKey + path, JSON.stringify({ n, t: Date.now() })); } catch (e) { /* private mode */ }
       return n;
     } catch (e) { return null; }
   }
-  const labsTotal = async () => { const v = await Promise.all(LABS.map(get)); return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0); };
+  const sum = async (paths) => { const v = await Promise.all(paths.map(get)); return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0); };
+  const labsTotal = () => sum(LABS);
+  // whole site = every page of the site + every lab. GoatCounter's own "TOTAL" lags behind (it stayed 0 while pages already had visits),
+  // so the pages are added up here, and its TOTAL is used only if it is ever larger.
+  const PAGES = ['/', '/cv.html', '/lectures.html', '/articles.html', '/nanolab.html', '/labs.html'];
+  async function siteTotal() {
+    const arts = ((window.SITE_DATA || {}).articles || []).map((a) => `/articles/${a.slug}.html`);
+    const [mine, gc] = await Promise.all([sum([...PAGES, ...arts, ...LABS]), get('GC-TOTAL')]);
+    return mine == null ? gc : Math.max(mine, gc || 0);
+  }
 
   async function show() {
     // a line at the bottom of every page of the site (the labs themselves have no footer and only count)
