@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive labs — Omar Yousef | المختبرات التفاعلية — عمر يوسف</title>
+<meta name="description" content="Interactive physics labs by Omar Yousef: Navier–Stokes, electricity and magnetism, mechanics, thermodynamics and quantum mechanics — live simulations in Arabic and English. مختبرات فيزياء تفاعلية تعمل في المتصفح.">
+<link rel="canonical" href="https://omar-yousef-sy.github.io/labs.html">
+<meta property="og:title" content="Interactive labs — Omar Yousef"><meta property="og:url" content="https://omar-yousef-sy.github.io/labs.html"><meta property="og:image" content="https://omar-yousef-sy.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.lab-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; max-width: 760px; }
+.lab-stats > div { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
+.lab-stats b { display: block; font: 700 clamp(22px, 3vw, 30px)/1.1 var(--display); color: #fff; }
+.lab-stats span { font-size: 13.5px; color: #c3d6ea; }
+@media (max-width: 640px) { .lab-stats { grid-template-columns: 1fr 1fr; } .lab-stats > div:last-child { grid-column: 1 / -1; } }
+.lab-card { display: flex !important; flex-direction: column; gap: 4px; border-top: 4px solid var(--c); }
+.lab-card .lab-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.lab-card .lab-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lab-card p { flex: 1; }
+.lab-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.lab-foot .chip { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+.lab-go { font-weight: 700; color: var(--c); }
+html[dir="rtl"] .lab-go { direction: rtl; }
+.lab-note { margin-top: 22px; color: var(--muted); font-size: 14.5px; }
+</style>
+</head>
+<body data-page="labs">
+<main id="main">
+  <header class="page-head" data-lattice>
+    <div class="wrap">
+      <span class="eyebrow"><span class="ar">محاكاة تفاعلية</span><span class="en">Interactive simulations</span></span>
+      <h1><span class="ar">المختبرات</span><span class="en">Labs</span></h1>
+      <p><span class="ar">مختبرات فيزياء افتراضية من تطويري، تعمل مباشرة في المتصفح على الحاسوب والجوال دون تثبيت، بالعربية والإنجليزية. كل ما يتحرك فيها حلّ عددي حقيقي للمعادلات، يُقارن بالنظرية.</span><span class="en">Virtual physics labs I develop, running straight in the browser on desktop and mobile with no install, in Arabic and English. Everything that moves in them is a real numerical solution of the equations, checked against theory.</span></p>
+      <div class="lab-stats">
+        <div><b>5</b><span><span class="ar">مختبرات</span><span class="en">labs</span></span></div>
+        <div><b data-visits="LABS">—</b><span><span class="ar">زيارة للمختبرات</span><span class="en">lab visits</span></span></div>
+        <div><b data-visits="TOTAL">—</b><span><span class="ar">زيارة للموقع</span><span class="en">site visits</span></span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="grid c3" id="labCards"></div>
+      <p class="lab-note"><span class="ar">تحتاج المختبرات اتصالاً بالإنترنت. لكل مختبر صفحة «المنهجية والتحقق» تعرض الاختبارات العلمية التي اجتازها.</span><span class="en">The labs need an internet connection. Each lab has a “Methodology & validation” page listing the scientific tests it passed.</span></p>
+    </div>
+  </section>
+</main>
+<script src="data/content.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

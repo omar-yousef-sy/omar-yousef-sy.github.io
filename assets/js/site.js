@@ -26,6 +26,7 @@
     ['lectures.html', 'lectures', 'المحاضرات والملفات', 'Lectures & files'],
     ['articles.html', 'articles', 'مقالات علمية وثقافية', 'Articles'],
     ['nanolab.html', 'nanolab', 'NanoLab', 'NanoLab'],
+    ['labs.html', 'labs', 'المختبرات', 'Labs'],
   ];
   // ---------------------------------------------------------------- simulations menu (one place to add future labs)
   const SIMS = [
@@ -35,6 +36,14 @@
     { href: 'thermo-lab/', ar: 'مختبر الترموديناميك', en: 'Thermodynamics Lab', sar: 'الغازات، المحركات، الإنتروبيا، شيطان ماكسويل', sen: 'Gases, engines, entropy, Maxwell’s demon', ic: '<path d="M10 4a2 2 0 014 0v10a4 4 0 11-4 0z"/><path d="M12 9v7"/>', c: '#ff7854' },
     { href: 'quantum-lab/', ar: 'مختبر ميكانيكا الكم', en: 'Quantum Mechanics Lab', sar: 'شرودنغر، النفق، الذرة، التشابك', sen: 'Schrödinger, tunnelling, atom, entanglement', ic: '<ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6"/>', c: '#b38cff' },
   ];
+  // longer descriptions for the labs page
+  const LABTXT = {
+    'navier-stokes/': ['حل حيّ لمعادلات نافير-ستوكس: جريان حول العوائق، شارع فون كارمان للدوّامات، رقم رينولدز، والضغط والدوّامية.', 'A live solution of the Navier–Stokes equations: flow past obstacles, the von Kármán vortex street, the Reynolds number, pressure and vorticity.'],
+    'em-lab/': ['الشحنات في الحقلين الكهربائي والمغناطيسي، منتقي السرعة ومطياف الكتلة والسيكلوترون، دارات RC وRL وRLC على راسم إشارة، تحريض فاراداي-لنز وظاهرة هول.', 'Charges in electric and magnetic fields, the velocity selector, mass spectrometer and cyclotron, RC, RL and RLC circuits on an oscilloscope, Faraday–Lenz induction and the Hall effect.'],
+    'mechanics-lab/': ['النواسات بأنواعها، الاهتزاز القسري والرنين، المقذوفات مع مقاومة الهواء، الاحتكاك والتصادمات، الدوران والجيروسكوب، المدارات والفوضى.', 'Pendulums of every kind, forced oscillation and resonance, projectiles with air drag, friction and collisions, rotation and the gyroscope, orbits and chaos.'],
+    'thermo-lab/': ['غاز من جزيئات تتصادم أمامك، العمليات الحرارية والمحركات، الإنتروبيا والحالات المجهرية، بولتزمان وإيزنغ، الانتشار، فيرمي وبوز، وشيطان ماكسويل.', 'A gas of molecules colliding before your eyes, thermal processes and engines, entropy and microstates, Boltzmann and Ising, diffusion, Fermi and Bose, and Maxwell’s demon.'],
+    'quantum-lab/': ['التجارب المؤسسة لميكانيكا الكم، معادلة شرودنغر حيّة، النفق الكمومي، الحالات المقيّدة، مدارات ذرة الهيدروجين، الكيوبت ومتباينة بيل، والنقاط الكمومية.', 'The founding experiments of quantum mechanics, the Schrödinger equation live, tunnelling, bound states, hydrogen orbitals, the qubit and Bell’s inequality, and quantum dots.'],
+  };
   const simItem = (s) => s.href
     ? `<a class="sim-it" role="menuitem" href="${root}${s.href}"><i style="--c:${s.c}"><svg viewBox="0 0 24 24">${s.ic}</svg></i><span><b>${t(s.ar, s.en)}</b><small>${t(s.sar, s.sen)}</small></span></a>`
     : `<span class="sim-it off" role="menuitem" aria-disabled="true"><i style="--c:${s.c}"><svg viewBox="0 0 24 24">${s.ic}</svg></i><span><b>${t(s.ar, s.en)}</b><small class="soon">${t(s.sar, s.sen)}</small></span></span>`;
@@ -62,6 +71,7 @@
   .sim-btn .caret{margin-inline-start:auto}
   .sim-menu{position:static;min-width:0;box-shadow:none;border:0;padding:4px 0 4px;display:none;opacity:1;visibility:visible;transform:none;background:transparent}
   .sim-dd.open .sim-menu{display:grid}
+  .nav.open{box-shadow:0 0 0 100vmax rgba(4,12,24,.55),0 12px 30px rgba(0,0,0,.3);max-height:calc(100vh - 80px);overflow:auto}
 }`;
   document.head.append(simCss);
 
@@ -220,11 +230,19 @@
     }
     const latest = document.getElementById('latestArticles');
     if (latest) latest.innerHTML = (D.articles || []).slice().sort(byDate).slice(0, 3).map(articleCard).join('');
+    const labCards = document.getElementById('labCards');
+    if (labCards) labCards.innerHTML = SIMS.filter((s) => s.href).map((s) => { const d = LABTXT[s.href] || [s.sar, s.sen]; return `<a class="card link lab-card" href="${root}${s.href}" style="--c:${s.c}">
+      <i class="lab-ic"><svg viewBox="0 0 24 24">${s.ic}</svg></i><h3>${t(s.ar, s.en)}</h3><p>${t(d[0], d[1])}</p>
+      <div class="lab-foot"><span class="chip">👁 <b data-visits="/${s.href}">—</b> ${t('زيارة', 'visits')}</span><span class="lab-go">${t('افتح المختبر', 'Open the lab')} →</span></div></a>`; }).join('');
+    if (window.SiteStats) window.SiteStats.fill();
     const latestFiles = document.getElementById('latestFiles');
     if (latestFiles) { const all = [...(D.lectures || []), ...(D.documents || [])].sort(byDate).slice(0, 3); latestFiles.innerHTML = all.length ? all.map(fileRow).join('') : ''; }
   }
   ['lecQ', 'lecCourse', 'artCat'].forEach((id) => document.getElementById(id)?.addEventListener('input', renderLists));
   renderLists();
+
+  // ---------------------------------------------------------------- visit counter (one file for every page: assets/js/stats.js)
+  const st = document.createElement('script'); st.src = `${root}assets/js/stats.js`; st.defer = true; document.body.append(st);
 
   // ---------------------------------------------------------------- screenshot lightbox
   const lb = document.createElement('div');

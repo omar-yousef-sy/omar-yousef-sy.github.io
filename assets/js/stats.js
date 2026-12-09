@@ -1,0 +1,67 @@
+// Omar Yousef — visit counter for the whole site: every page and every lab (GoatCounter, no cookies).
+// The only setting is CODE below: the name you chose when you created the GoatCounter account (the part before .goatcounter.com).
+(() => {
+  const CODE = 'omar-yousef-sy';
+  const SITE = 'omar-yousef-sy.github.io'; // visits are counted only on the real site, never while testing on a computer
+  const LABS = ['/navier-stokes/', '/em-lab/', '/mechanics-lab/', '/thermo-lab/', '/quantum-lab/'];
+  if (!CODE) return;
+  const BASE = `https://${CODE}.goatcounter.com`;
+
+  // ---------------------------------------------------------------- 1. count this visit
+  // "/x/index.html" and "/x/" are the same page: count both under "/x/"
+  const clean = (p) => (p || '/').replace(/index\.html$/, '').replace(/\/{2,}/g, '/') || '/';
+  if (location.hostname === SITE && !window.__oyCounted) {
+    window.__oyCounted = true;
+    window.goatcounter = { path: (p) => clean(p) };
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = BASE + '/count';
+    document.head.append(s);
+  }
+
+  // ---------------------------------------------------------------- 2. show the numbers
+  // needs, once, in GoatCounter: Settings → "Allow adding visitor counts on your website"
+  const fmtL = (n, l) => (n == null ? '—' : n.toLocaleString(l === 'ar' ? 'ar-SY' : 'en-US'));
+  const fmt = (n) => fmtL(n, document.documentElement.lang === 'en' ? 'en' : 'ar');
+  const cacheKey = 'oyStats:';
+  async function get(path) { // number of visits of one page ("TOTAL" = the whole site); kept 10 minutes to spare the counter
+    try { const c = JSON.parse(sessionStorage.getItem(cacheKey + path) || 'null'); if (c && Date.now() - c.t < 600000) return c.n; } catch (e) { /* private mode */ }
+    try {
+      const r = await fetch(`${BASE}/counter/${path === 'TOTAL' ? 'TOTAL' : encodeURIComponent(path)}.json`);
+      const n = r.status === 404 ? 0 : r.ok ? +String((await r.json()).count || '0').replace(/[^\d]/g, '') || 0 : null;
+      try { sessionStorage.setItem(cacheKey + path, JSON.stringify({ n, t: Date.now() })); } catch (e) { /* private mode */ }
+      return n;
+    } catch (e) { return null; }
+  }
+  const labsTotal = async () => { const v = await Promise.all(LABS.map(get)); return v.some((x) => x == null) ? null : v.reduce((a, b) => a + b, 0); };
+
+  async function show() {
+    // a line at the bottom of every page of the site (the labs themselves have no footer and only count)
+    const copy = document.querySelector('.site-footer .copy');
+    const want = copy || document.querySelector('[data-visits]');
+    if (!want) return;
+    const [total, labs] = await Promise.all([get('TOTAL'), labsTotal()]);
+    if (copy && total != null && !document.querySelector('.site-visits')) {
+      // its own row under the copyright line, never mixed with other text
+      const css = document.createElement('style');
+      css.textContent = `.site-visits{grid-column:1/-1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.site-visits .vb{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13.5px;white-space:nowrap}
+.site-visits .vb b{font-size:15px;color:#fff}
+@media (max-width:480px){.site-visits{flex-direction:column;align-items:stretch}.site-visits .vb{justify-content:space-between}}`;
+      document.head.append(css);
+      const row = (ar, en, n) => `<span class="vb"><span><span class="ar">${ar}</span><span class="en">${en}</span></span><b><span class="ar">${fmtL(n, 'ar')}</span><span class="en">${fmtL(n, 'en')}</span></b></span>`;
+      const el = document.createElement('div'); el.className = 'site-visits';
+      el.innerHTML = row('👁 زيارات الموقع', '👁 Site visits', total) + row('🧪 زيارات المختبرات', '🧪 Lab visits', labs);
+      copy.after(el);
+    }
+    await fill();
+  }
+  // any element marked data-visits="TOTAL" | "LABS" | "/thermo-lab/" … (used on the labs page); called again after a language switch
+  async function fill() {
+    for (const el of document.querySelectorAll('[data-visits]')) {
+      const k = el.dataset.visits;
+      el.textContent = fmt(k === 'TOTAL' ? await get('TOTAL') : k === 'LABS' ? await labsTotal() : await get(k));
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  window.SiteStats = { get, labsTotal, fill };
+})();
