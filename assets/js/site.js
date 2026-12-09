@@ -32,6 +32,7 @@
     { href: 'navier-stokes/', ar: 'محاكاة نافير-ستوكس', en: 'Navier–Stokes simulation', sar: 'ديناميكا الموائع التفاعلية', sen: 'Interactive fluid dynamics', ic: '<path d="M2 8c5 0 6 3 11 3s5-3 9-3M2 16c5 0 6-3 11-3s5 3 9 3"/><circle cx="7" cy="12" r="2"/>', c: '#00a6d6' },
     { href: 'em-lab/', ar: 'مختبر الكهرباء والمغناطيسية', en: 'Electricity & Magnetism Lab', sar: 'قوة لورنتز، الدارات، التحريض', sen: 'Lorentz force, circuits, induction', ic: '<ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.4"/>', c: '#f2b134' },
     { href: 'mechanics-lab/', ar: 'مختبر الميكانيك', en: 'Mechanics Lab', sar: 'النواسات، الرنين، المدارات، الفوضى', sen: 'Pendulums, resonance, orbits, chaos', ic: '<circle cx="12" cy="17" r="3.5"/><path d="M12 3v10.5M6 3h12"/>', c: '#1fb58f' },
+    { href: 'thermo-lab/', ar: 'مختبر الترموديناميك', en: 'Thermodynamics Lab', sar: 'الغازات، المحركات، الإنتروبيا، شيطان ماكسويل', sen: 'Gases, engines, entropy, Maxwell’s demon', ic: '<path d="M10 4a2 2 0 014 0v10a4 4 0 11-4 0z"/><path d="M12 9v7"/>', c: '#ff7854' },
     { href: 'quantum-lab/', ar: 'مختبر ميكانيكا الكم', en: 'Quantum Mechanics Lab', sar: 'شرودنغر، النفق، الذرة، التشابك', sen: 'Schrödinger, tunnelling, atom, entanglement', ic: '<ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6"/>', c: '#b38cff' },
   ];
   const simItem = (s) => s.href

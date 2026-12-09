@@ -160,6 +160,15 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
 .mc-band .ns-visual { background: #05080f; }
 .mc-band .ns-visual:hover { border-color: rgba(127, 232, 200, .6); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 6px rgba(31, 181, 143, .08); }
 @media (max-width: 900px) { .mc-band .mc-grid { grid-template-columns: 1fr; } }
+/* ---- Thermodynamics band ---- */
+.th-band { background: radial-gradient(900px 520px at 10% 0%, rgba(255, 120, 84, .2), transparent 60%),
+                       radial-gradient(760px 520px at 100% 100%, rgba(79, 168, 255, .16), transparent 60%),
+                       linear-gradient(160deg, #1c0d0a, #0b1326 60%, #0a1a2c); border-top: 1px solid rgba(255, 255, 255, .06); }
+.th-band .kicker { color: #ffb59c; }
+.th-band h2 > span { background: linear-gradient(100deg, #fff 15%, #ffb59c 55%, #7fc4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.th-band .ns-feats li:hover { border-color: rgba(255, 181, 156, .55); background: rgba(255, 181, 156, .1); }
+.th-band .ns-visual { background: #070a14; }
+.th-band .ns-visual:hover { border-color: rgba(255, 181, 156, .6); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 6px rgba(255, 120, 84, .08); }
 
 /* ---- reveal on scroll ---- */
 .rv .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
@@ -373,6 +382,34 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
     </div>
   </section>
 
+  <section class="ns-band th-band" id="thermo-lab">
+    <div class="wrap ns-grid">
+      <a class="ns-visual" href="thermo-lab/" aria-label="مختبر الترموديناميك — Thermodynamics Lab">
+        <canvas id="thFlow" aria-hidden="true"></canvas>
+        <span class="ns-tag">T<sub>H</sub> → T<sub>C</sub> · ΔS &gt; 0</span>
+        <span class="ns-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span class="ns-eq">S = k ln <b>Ω</b></span>
+      </a>
+      <div>
+        <span class="kicker"><span class="ar">مختبر تفاعلي</span><span class="en">Interactive lab</span> <span class="ns-new"><span class="ar">جديد</span><span class="en">NEW</span></span></span>
+        <h2><span class="ar">مختبر الترموديناميك والفيزياء الإحصائية</span><span class="en">Thermodynamics &amp; Statistical Physics Lab</span></h2>
+        <p><span class="ar">غاز من جزيئات حقيقية تتصادم أمامك (ضغط، توزيع ماكسويل، غاز حقيقي)، العمليات الحرارية بمكبس متحرك، محركات كارنو وستيرلنغ وأوتو وديزل وبرايتون، الإنتروبيا والتمدد الحر والخلط وعكس الزمن، الحالات المجهرية، توزيع بولتزمان والسعة الحرارية، نموذج إيزنغ وفان دير فالس، الانتشار والحركة البراونية، فيرمي وبوز وإشعاع الجسم الأسود، وشيطان ماكسويل ومبدأ لانداور — كلها محاكاة حية تُقارن بالنظرية.</span><span class="en">A gas of real molecules colliding before your eyes (pressure, the Maxwell distribution, a real gas), thermal processes with a moving piston, the Carnot, Stirling, Otto, Diesel and Brayton engines, entropy with free expansion, mixing and time reversal, microstates, the Boltzmann distribution and heat capacity, the Ising and van der Waals models, diffusion and Brownian motion, Fermi, Bose and black-body radiation, and Maxwell’s demon with Landauer’s principle — all live simulations checked against theory.</span></p>
+        <ul class="ns-feats">
+          <li><span class="ar">ديناميكا جزيئية</span><span class="en">Molecular dynamics</span></li>
+          <li><span class="ar">المحركات الحرارية</span><span class="en">Heat engines</span></li>
+          <li><span class="ar">الإنتروبيا</span><span class="en">Entropy</span></li>
+          <li><span class="ar">التحولات الطورية</span><span class="en">Phase transitions</span></li>
+          <li><span class="ar">شيطان ماكسويل</span><span class="en">Maxwell’s demon</span></li>
+          <li>عربي · English</li>
+        </ul>
+        <div class="btns">
+          <a class="btn flow" href="thermo-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <span class="ns-note"><span class="ar">يعمل على الحاسوب والجوال دون تثبيت</span><span class="en">Runs on desktop and mobile, no install</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block">
     <div class="wrap">
       <div class="section-title"><div><span class="kicker"><span class="ar">من المدوّنة</span><span class="en">From the blog</span></span><h2><span class="ar">مقالات علمية وثقافية</span><span class="en">Science &amp; culture articles</span></h2></div><a class="btn outline" href="articles.html"><span class="ar">كل المقالات</span><span class="en">All articles</span></a></div>
@@ -580,6 +617,39 @@ html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
     });
   }
   function loop() { if (on) { for (let i = 0; i < 8; i++) S = S.map((s) => rk(s, 1 / 480)); age += 1 / 60; if (age > 28) reset(); draw(); } requestAnimationFrame(loop); }
+  reset(); fit(); if (still) draw(); else { new IntersectionObserver((es) => es.forEach((e) => (on = e.isIntersecting))).observe(cv); requestAnimationFrame(loop); }
+  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { fit(); draw(); }, 150); });
+})();
+</script>
+<script>
+/* Thermodynamics preview: hard disks, hot on the right and cold on the left; the partition lifts and collisions share the energy until one temperature remains. */
+(() => {
+  const cv = document.getElementById('thFlow'); if (!cv) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = cv.getContext('2d'), N = 130, r = 0.9, LX = 60, LY = 36;
+  let w = 0, h = 0, s = 1, on = false, age = 0, X = [], Y = [], VX = [], VY = [];
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random());
+  const reset = () => { X = []; Y = []; VX = []; VY = []; age = 0; for (let i = 0; i < N; i++) { const hot = i % 2, sd = hot ? 1.6 : 0.45; X.push(hot ? LX / 2 + 1 + Math.random() * (LX / 2 - 2) : 1 + Math.random() * (LX / 2 - 2)); Y.push(1 + Math.random() * (LY - 2)); VX.push(gauss() * sd); VY.push(gauss() * sd); } };
+  const temp = (f) => { let k = 0, n = 0; for (let i = 0; i < N; i++) if (f(X[i])) { k += VX[i] ** 2 + VY[i] ** 2; n++; } return n ? k / (2 * n) : 0; };
+  function stepGas(dt) {
+    const wall = age < 3.5;
+    for (let i = 0; i < N; i++) { const xo = X[i]; X[i] += VX[i] * dt; Y[i] += VY[i] * dt;
+      if (X[i] < r) { X[i] = 2 * r - X[i]; VX[i] = -VX[i]; } if (X[i] > LX - r) { X[i] = 2 * (LX - r) - X[i]; VX[i] = -VX[i]; }
+      if (Y[i] < r) { Y[i] = 2 * r - Y[i]; VY[i] = -VY[i]; } if (Y[i] > LY - r) { Y[i] = 2 * (LY - r) - Y[i]; VY[i] = -VY[i]; }
+      if (wall && (xo < LX / 2) !== (X[i] < LX / 2)) { X[i] = LX - X[i]; VX[i] = -VX[i]; } }
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const dx = X[j] - X[i], dy = Y[j] - Y[i], d2 = dx * dx + dy * dy; if (d2 > 4 * r * r || d2 === 0) continue;
+      const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, vn = (VX[j] - VX[i]) * nx + (VY[j] - VY[i]) * ny; if (vn >= 0) continue; // equal masses: exchange the normal components
+      VX[i] += vn * nx; VY[i] += vn * ny; VX[j] -= vn * nx; VY[j] -= vn * ny; }
+  }
+  function fit() { const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); s = Math.min((w - 30) / LX, (h - 50) / LY); }
+  const col = (v) => { const t = Math.min(1, v / 2.6); return `rgb(${Math.round(60 + 195 * t)},${Math.round(150 + 40 * Math.sin(t * 3.1))},${Math.round(255 - 200 * t)})`; };
+  function draw() {
+    ctx.fillStyle = '#070a14'; ctx.fillRect(0, 0, w, h); const ox = (w - LX * s) / 2, oy = (h - LY * s) / 2 + 8;
+    ctx.strokeStyle = 'rgba(200,214,240,.55)'; ctx.lineWidth = 2; ctx.strokeRect(ox, oy, LX * s, LY * s);
+    if (age < 3.5) { ctx.strokeStyle = '#c8d6f0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ox + LX * s / 2, oy); ctx.lineTo(ox + LX * s / 2, oy + LY * s); ctx.stroke(); }
+    for (let i = 0; i < N; i++) { ctx.fillStyle = col(Math.hypot(VX[i], VY[i])); ctx.beginPath(); ctx.arc(ox + X[i] * s, oy + (LY - Y[i]) * s, Math.max(2, r * s), 0, 7); ctx.fill(); }
+    const tl = temp((x) => x < LX / 2), tr = temp((x) => x >= LX / 2); ctx.font = '700 12px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#7fc4ff'; const yb = oy + LY * s + 16; ctx.fillText('T = ' + tl.toFixed(2), ox, yb); ctx.textAlign = 'right'; ctx.fillStyle = '#ffb59c'; ctx.fillText('T = ' + tr.toFixed(2), ox + LX * s, yb);
+  }
+  function loop() { if (on) { for (let k = 0; k < 6; k++) stepGas(0.03); age += 1 / 60; if (age > 26) reset(); draw(); } requestAnimationFrame(loop); }
   reset(); fit(); if (still) draw(); else { new IntersectionObserver((es) => es.forEach((e) => (on = e.isIntersecting))).observe(cv); requestAnimationFrame(loop); }
   let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { fit(); draw(); }, 150); });
 })();

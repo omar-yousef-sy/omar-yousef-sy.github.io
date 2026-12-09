@@ -870,6 +870,14 @@ html.nomotion{scroll-behavior:auto}
 .stm-img{display:block;width:100%;aspect-ratio:120/72;image-rendering:pixelated;border-radius:12px;background:#060a14;border:1px solid var(--hair)}
 @media (max-width:640px){.stm-body{grid-template-columns:1fr}}
 .seg.wide#tTab,.seg.wide#fTab,.seg.wide#aTab,.seg.wide#pTab,.seg.wide#nTab{margin:0 0 12px}
+.seg{flex-wrap:wrap}
+.seg button{white-space:normal;min-width:0;text-align:center}
+.seg.wide button{flex:1 1 auto}
+@media (max-width:700px){
+  .seg.wide button{flex:1 1 calc(50% - 4px);font-size:12.5px;padding:6px 8px;min-height:38px}
+  .stage-toolbar .seg{width:100%}
+  .stage-toolbar .seg button{flex:1 1 auto;font-size:12px;padding:5px 8px}
+}
 .spec-strip{display:block;width:100%;height:64px;border-radius:10px;background:#000;margin-top:8px}
 .qm-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 0;font:700 11.5px/1.2 var(--mono);color:var(--muted)}
 .qm-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-2px}
