@@ -1,3 +1,37 @@
+// ---------------------------------------------------------------- 0. QR codes of the booklet «المُيسَّر»
+// A page of /q/ leaves a note (which experiment) and opens the lab; here the lab presses the matching buttons itself.
+(() => {
+  let job = null;
+  try { job = JSON.parse(sessionStorage.getItem('oyOpen')); sessionStorage.removeItem('oyOpen'); } catch (e) { /* private mode */ }
+  if (!job || !Array.isArray(job.steps) || Date.now() - job.t > 60000 || location.pathname.indexOf(job.lab) !== 0) return;
+  // one count per scan, shown in GoatCounter as qr/<number>
+  let w = 0; const count = () => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'qr/' + job.id, title: 'QR ' + job.id, event: true }); else if (w++ < 20) setTimeout(count, 500); };
+  count();
+  const steps = job.steps.slice(); let t0 = Date.now(), tries = 0;
+  const next = () => {
+    const play = steps[0][0] === '>'; // «>» = press only if it is still waiting on ▶
+    const el = document.querySelector(play ? steps[0].slice(1) : steps[0]);
+    if (el && el.getClientRects().length) {
+      if (!play || el.textContent.indexOf('▶') >= 0) el.click();
+      tries++;
+      setTimeout(() => {
+        const tab = el.parentElement && /(Tab|Mode|Circ|Src)$/.test(el.parentElement.id);
+        if (tab && !el.classList.contains('on') && tries < 4) return next(); // not ready yet: press again
+        steps.shift(); tries = 0; t0 = Date.now();
+        if (steps.length) return next();
+        const show = () => {
+          const cv = [...document.querySelectorAll('canvas')].find((c) => c.getClientRects().length && c.clientWidth > 200 && c.clientHeight > 80);
+          if (!cv) return;
+          const r = cv.getBoundingClientRect();
+          if (r.bottom > innerHeight - 70 || r.top < 60) cv.scrollIntoView({ block: 'center' });
+        };
+        show(); setTimeout(show, 1200); // some labs scroll by themselves just after opening
+      }, 350);
+    } else if (Date.now() - t0 < 15000) setTimeout(next, 150);
+  };
+  if (document.readyState === 'complete') setTimeout(next, 250); else addEventListener('load', () => setTimeout(next, 250));
+})();
+
 // Omar Yousef — visit counter for the whole site: every page and every lab (GoatCounter, no cookies).
 // The only setting is CODE below: the name you chose when you created the GoatCounter account (the part before .goatcounter.com).
 (() => {
