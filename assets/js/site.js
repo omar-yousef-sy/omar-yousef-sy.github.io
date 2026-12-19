@@ -22,6 +22,7 @@
   const logo = `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00a6d6"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs><path d="M10 3h20l10 17-10 17H10L0 20z" fill="url(#lg)"/><path d="M13 9h14l7 11-7 11H13L6 20z" fill="#0b1f3a"/><text x="20" y="24.5" text-anchor="middle" font-family="Space Grotesk,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#fff">OY</text></svg>`;
   const links = [
     ['index.html', 'home', 'الرئيسية', 'Home'],
+    ['bac/', 'bac', 'بكالوريا', 'Baccalaureate'],
     ['cv.html', 'cv', 'السيرة الذاتية', 'CV'],
     ['lectures.html', 'lectures', 'المحاضرات والملفات', 'Lectures & files'],
     ['articles.html', 'articles', 'مقالات علمية وثقافية', 'Articles'],
@@ -51,6 +52,10 @@
   const simCss = document.createElement('style');
   simCss.textContent = `
 .sim-dd{position:relative}
+.nav a[href$="bac/"]{background:linear-gradient(110deg,#FFD166,#F5A93B);color:#0B1B33;font-weight:700}
+@media (min-width:901px) and (max-width:1130px){.site-header .wrap{gap:10px}.nav{gap:0}.nav a,.sim-btn{padding:8px 7px;font-size:13.5px;white-space:nowrap}.brand small{display:none}.brand b{font-size:15px;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1000px){.site-header .wrap{gap:6px}.nav a,.sim-btn{padding:8px 5px;font-size:12.5px}.sim-btn .sim-ic{display:none}.tools{gap:4px}.icon-btn{min-width:34px;padding:0 7px}}
+.nav a[href$="bac/"]:hover{background:linear-gradient(110deg,#FFDB85,#F7B654)}
 .sim-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;border:0;background:linear-gradient(135deg,rgba(0,166,214,.14),rgba(255,107,74,.14));color:var(--ink);font:600 15px var(--font);cursor:pointer}
 .sim-btn:hover,.sim-dd.open .sim-btn{background:linear-gradient(135deg,rgba(0,166,214,.24),rgba(255,107,74,.24))}
 .sim-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
