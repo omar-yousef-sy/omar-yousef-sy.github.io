@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة الأستاذ</title>
+<style>*{box-sizing:border-box;margin:0}body{font:17px/1.75 Dubai,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:#1B2437;max-width:560px;margin:0 auto;padding:9vh 20px}h1{font-size:26px}p{color:#566078}ul{list-style:none;padding:0;margin:22px 0;border-block:1px solid #DDE2EB}li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 4px;flex-wrap:wrap}li+li{border-top:1px solid #DDE2EB}b{display:block}small{color:#566078}small.ok{color:#22663F;font-weight:700}small.no{color:#A61E1E;font-weight:700}a,button{font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border-radius:9px;border:1.5px solid #3D4DB7;color:#3D4DB7;background:#fff;text-decoration:none;cursor:pointer}a.go{background:#3D4DB7;color:#fff}[hidden]{display:none}</style></head>
+<body><h1>لوحة الأستاذ</h1><p>اختر الخادم الذي يعمل، ثم أدخل كلمة المرور في الصفحة التي تفتح.</p><ul id="l"></ul><button id="r">فحص من جديد</button>
+<script src="/m/target.js"></script><script>
+(function(){var A=window.MUYASSAR||'',S=[['الخادم الأساسي',A],['الخادم الاحتياطي',A.replace('//muyassar.','//muyassar-2.')]],l=document.getElementById('l');
+function check(){l.textContent='';S.forEach(function(s,i){if(!s[1]||(i&&s[1]===A))return;var li=document.createElement('li');li.innerHTML='<div><b>'+s[0]+'</b><small>جارٍ الفحص…</small></div><a href="'+s[1]+'/admin">فتح اللوحة</a>';l.append(li);
+var c=new AbortController(),t=setTimeout(function(){c.abort()},9000),m=li.querySelector('small'),a=li.querySelector('a');
+fetch(s[1]+'/api/ping',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw 0;m.textContent='يعمل';m.className='ok';if(!l.querySelector('.go'))a.className='go'}).catch(function(){m.textContent='لا يستجيب';m.className='no'}).finally(function(){clearTimeout(t)})})}
+document.getElementById('r').onclick=check;check()})();
+</script></body></html>

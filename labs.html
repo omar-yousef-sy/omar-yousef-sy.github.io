@@ -9,24 +9,8 @@
 <meta property="og:title" content="Interactive labs — Omar Yousef"><meta property="og:url" content="https://omar-yousef-sy.github.io/labs.html"><meta property="og:image" content="https://omar-yousef-sy.github.io/assets/img/og-image.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
-<style>
-.lab-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; max-width: 760px; }
-.lab-stats > div { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
-.lab-stats b { display: block; font: 700 clamp(22px, 3vw, 30px)/1.1 var(--display); color: #fff; }
-.lab-stats span { font-size: 13.5px; color: #c3d6ea; }
-@media (max-width: 640px) { .lab-stats { grid-template-columns: 1fr 1fr; } .lab-stats > div:last-child { grid-column: 1 / -1; } }
-.lab-card { display: flex !important; flex-direction: column; gap: 4px; border-top: 4px solid var(--c); }
-.lab-card .lab-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
-.lab-card .lab-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.lab-card p { flex: 1; }
-.lab-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-.lab-foot .chip { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
-.lab-go { font-weight: 700; color: var(--c); }
-html[dir="rtl"] .lab-go { direction: rtl; }
-.lab-note { margin-top: 22px; color: var(--muted); font-size: 14.5px; }
-</style>
 </head>
 <body data-page="labs">
 <main id="main">
@@ -45,7 +29,7 @@ html[dir="rtl"] .lab-go { direction: rtl; }
 
   <section class="block">
     <div class="wrap">
-      <div class="grid c3" id="labCards"></div>
+      <div class="lab-rows" id="labCards"></div>
       <p class="lab-note"><span class="ar">تحتاج المختبرات اتصالاً بالإنترنت. لكل مختبر صفحة «المنهجية والتحقق» تعرض الاختبارات العلمية التي اجتازها.</span><span class="en">The labs need an internet connection. Each lab has a “Methodology & validation” page listing the scientific tests it passed.</span></p>
     </div>
   </section>

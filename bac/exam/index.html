@@ -3,11 +3,11 @@
 </style></head><body>
 <header class="hd"><div><p class="kick">المُيسَّر · الأستاذ عمر عبد الحكيم يوسف</p><h1>اختبار البكالوريا في الفيزياء</h1></div></header>
 <main id="gate">
-<p class="lead">نماذج امتحانية تتجدّد في كل مرة: أسئلة الدورات ومسائل الكتاب بأرقامٍ جديدة، ومسائل تحدٍّ، وتجارب تفاعلية بشروط المسألة نفسها. العلامة من 400.</p>
+<p class="lead">أسئلة الدورات ومسائل الكتاب ومسائل التحدّي، مع الحلّ المفصّل بعد التسليم.</p>
 <p id="gw" class="note">جارٍ التحقّق…</p>
-<form id="gk" hidden><label for="kk">مفتاح الاختبار</label><div class="row"><input id="kk" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="40" required><button class="btn p">ادخل</button></div><p class="note">أعطاك الأستاذ المفتاح، أو امسح رمز QR الذي وزّعه فيُفتح الاختبار مباشرة.</p><p id="gm" class="msg bad" role="status"></p></form>
-<p id="go" class="note" hidden>الاختبار مغلق الآن. يفتحه الأستاذ في الوقت المحدّد.</p>
-<p id="gn" class="note" hidden>تعذّر الاتصال بالمنصّة. تأكّد من الإنترنت ثم <button class="lnk" id="gr">أعد المحاولة</button>.</p>
+<form id="gk" hidden><label for="kk">مفتاح الاختبار</label><div class="row"><input id="kk" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="40" required><button class="btn p">دخول</button></div><p class="note">اكتب المفتاح، أو امسح رمز QR بكاميرا الهاتف.</p><p id="gm" class="msg bad" role="status"></p></form>
+<p id="go" class="note" hidden>الاختبار مغلق الآن.</p>
+<p id="gn" class="note" hidden>تعذّر الاتصال بالمنصّة. تأكّد من الإنترنت ثم <button class="lnk" id="gr">حاول مرة أخرى</button>.</p>
 </main>
 <main id="app" hidden></main>
 <script src="/m/target.js"></script>
@@ -25,7 +25,7 @@ function go(key){
   if(d.ok){try{localStorage.setItem(LS,d.t)}catch(e){}window.XENV={api:API,t:d.t,src:'site'};var s=document.createElement('script');s.src=API+'/x/app.js?t='+encodeURIComponent(d.t);
    s.onload=function(){if(window.EXAM_DENIED){window.EXAM_DENIED=0;show('gk')}};s.onerror=function(){show('gn')};document.body.appendChild(s);return}
   if(d.why==='off')return show('go');
-  show('gk',d.why==='bad'?'المفتاح غير صحيح. اكتبه كما أعطاك إياه الأستاذ.':d.why==='wait'?'محاولات كثيرة. انتظر ربع ساعة ثم أعد المحاولة.':'');
+  show('gk',d.why==='bad'?'المفتاح غير صحيح.':d.why==='wait'?'محاولات كثيرة. انتظر ربع ساعة ثم أعد المحاولة.':'');
  }).catch(function(){show('gn')});
 }
 $('gk').onsubmit=function(e){e.preventDefault();go($('kk').value)};$('gr').onclick=function(){go('')};

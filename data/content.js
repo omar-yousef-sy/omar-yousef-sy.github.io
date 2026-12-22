@@ -25,8 +25,8 @@ window.SITE_DATA = {
 
   // Other files (CV, posters, research summaries…): put the PDF in files/ and add an entry.
   documents: [
-    { title_ar: 'المُيسَّر في الفيزياء: نوطة البكالوريا', title_en: 'Al-Muyassar in Physics: baccalaureate booklet (Arabic)', type: 'file', date: '2026-12-19', file: 'files/nota/Al-Muyassar-Physics.pdf',
-      desc_ar: 'شرح المنهاج السوري للصف الثالث الثانوي العلمي كاملاً، مع حلول أسئلة الكتاب.', desc_en: 'The full Syrian grade-12 physics syllabus, with solutions to the textbook questions.' },
+    { title_ar: 'المُيسَّر في الفيزياء: نوطة البكالوريا', title_en: 'Al-Muyassar in Physics: baccalaureate booklet (Arabic)', type: 'file', date: '2026-12-19', file: 'bac/nota/',
+      desc_ar: 'شرح المنهاج السوري للصف الثالث الثانوي العلمي كاملاً، مع حلول أسئلة الكتاب. التحميل بكود من الأستاذ.', desc_en: 'The full Syrian grade-12 physics syllabus, with solutions to the textbook questions.' },
     { title_ar: 'السيرة الذاتية الأكاديمية', title_en: 'Academic CV', type: 'file', date: '2026-10-31', file: 'files/cv/Omar-Yousef-CV.pdf',
       desc_ar: 'التدريس والتعليم والبحث في الدكتوراه (بالإنجليزية).', desc_en: 'Teaching, education and doctoral research.' },
   ],
