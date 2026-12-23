@@ -1,25 +1,803 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1020">
-<title>NanoLab أونلاين</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Yousef | عمر يوسف — Nano-Physics Researcher &amp; Physics Lecturer</title>
+<meta name="description" content="Omar Yousef (عمر يوسف) — physics lecturer and PhD researcher in nanotechnology and nano-physics at Damascus University. CV, lectures, scientific articles and the NanoLab software. محاضر فيزياء وباحث دكتوراه في فيزياء النانو.">
+<meta name="author" content="Omar Yousef">
+<meta name="theme-color" content="#07131B">
+<link rel="canonical" href="https://omar-yousef-sy.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Omar Yousef — Nano-Physics Researcher & Physics Lecturer">
+<meta property="og:description" content="Physics lecturer and PhD researcher in nanotechnology and nano-physics, Damascus University.">
+<meta property="og:url" content="https://omar-yousef-sy.github.io/">
+<meta property="og:image" content="https://omar-yousef-sy.github.io/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>
-  html,body{margin:0;height:100%;background:#0b1020;color:#e6ebf5;font:17px/1.8 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
-  main{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
-  b{display:block;font-size:1.5rem;letter-spacing:.02em}
-  p{color:#a9b4cc;margin:6px 0 0}
-  a{color:#9fb0ff}
+/* Omar Yousef — home page. The page is one zoom: a metre (the classroom) down to an ångström (the atom), then NanoLab.
+   Colours: copper = iron, teal = oxygen, sodium yellow (the 589 nm line) = NanoLab only. */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+body[data-page="home"] { --na: #FFC93C; --na-2: #FFE9A8; --na-ink: #1A1200; }
+body[data-page="home"] .thread { display: none; }
+body[data-page="home"] .night { --bg: #07131B; --surface: #0D1F2A; --surface-2: #0A1A24; }
+body[data-page="home"] .site-header.over-night { --bg: #07131B; }
+body[data-page="home"] bdi { unicode-bidi: isolate; }
+.js [data-m] { visibility: visible; }
+
+/* ---------------------------------------------------------------- the NanoLab button: a diffraction pattern under a moving light */
+.nl-btn { position: relative; display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 12px 20px 20px; border-radius: 18px; color: #FFF8E4; text-decoration: none; isolation: isolate; overflow: visible;
+  background: linear-gradient(180deg, #221A08, #120E05); box-shadow: inset 0 0 0 1px rgba(255, 201, 60, .38), inset 0 -22px 34px -20px rgba(255, 201, 60, .34); }
+.nl-btn:hover { text-decoration: none; }
+.nl-btn::before { content: ""; position: absolute; inset: -30px -26px; z-index: -2; background: radial-gradient(closest-side, rgba(255, 201, 60, .5) 40%, transparent); animation: nlGlow 3.4s ease-in-out infinite alternate; }
+.nl-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(180deg, #FFD968, var(--na)); opacity: 0; transition: opacity .25s; }
+.nl-edge { position: absolute; inset: -2px; border-radius: 20px; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 52%, rgba(255, 201, 60, .5) 66%, #FFE9A8 80%, #fff 84%, rgba(255, 201, 60, .2) 87%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nlEdge 4.6s linear infinite; }
+.nl-wave { position: absolute; inset-inline: 10px; bottom: 5px; height: 46%; pointer-events: none; z-index: -1; direction: ltr; }
+.nl-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nl-wave path { fill: none; stroke: var(--na); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.nl-wave .w1 { opacity: .26; }
+.nl-wave .w2 { filter: drop-shadow(0 0 5px rgba(255, 201, 60, .95)); -webkit-mask: linear-gradient(90deg, transparent, #000 86%, #000 94%, transparent) no-repeat 0 0 / 60% 100%; mask: linear-gradient(90deg, transparent, #000 86%, #000 94%, transparent) no-repeat 0 0 / 60% 100%;
+  animation: nlScan 4.6s linear infinite; }
+.nl-wave .w2 path { stroke: #FFF1C4; stroke-width: 2; }
+.nl-hex { width: 46px; height: 46px; flex: none; color: var(--na); filter: drop-shadow(0 0 10px rgba(255, 201, 60, .55)); }
+.nl-t { flex: 1; min-width: 0; text-shadow: 0 1px 10px #120E05, 0 0 4px #120E05; }
+.nl-t b { display: block; font-size: 1.42rem; line-height: 1.3; font-weight: 700; }
+.nl-t small { display: block; font-size: .9rem; line-height: 1.4; color: #EBDDB4; }
+.nl-btn .arr, .rows .arr, .st-act .arr { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+html[dir="rtl"] .arr { transform: scaleX(-1); }
+.nl-btn:hover .arr, .rows a:hover .arr, .st-act a:hover .arr { transform: translateX(5px); }
+html[dir="rtl"] .nl-btn:hover .arr, html[dir="rtl"] .rows a:hover .arr, html[dir="rtl"] .st-act a:hover .arr { transform: translateX(-5px) scaleX(-1); }
+.nl-btn:hover, .nl-btn:focus-visible { color: var(--na-ink); }
+.nl-btn:hover::after, .nl-btn:focus-visible::after { opacity: 1; }
+.nl-btn:hover .nl-t, .nl-btn:focus-visible .nl-t { text-shadow: none; } .nl-btn:hover small, .nl-btn:focus-visible small { color: #4A3600; }
+.nl-btn:hover .nl-hex, .nl-btn:focus-visible .nl-hex { color: var(--na-ink); filter: none; }
+.nl-btn:hover .nl-wave path, .nl-btn:focus-visible .nl-wave path { stroke: #7A5A00; }
+.nl-btn:focus-visible { outline-color: #fff; border-radius: 18px; }
+.nl-btn.xl { min-height: 112px; padding: 16px 26px 26px; } .nl-btn.xl .nl-t b { font-size: clamp(1.4rem, 2.4vw, 1.8rem); } .nl-btn.xl .nl-hex { width: 56px; height: 56px; }
+@keyframes nlEdge { to { --a: 360deg; } }
+@keyframes nlScan { from { -webkit-mask-position: -150% 0; mask-position: -150% 0; } to { -webkit-mask-position: 250% 0; mask-position: 250% 0; } }
+@keyframes nlGlow { from { opacity: .45; } to { opacity: 1; } }
+
+/* the same light, small, in the bar at the top of the page */
+.nl-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; border-radius: 10px; color: #FFF8E4; background: linear-gradient(180deg, #221A08, #120E05); font: 600 .9rem var(--font); text-decoration: none; white-space: nowrap; }
+.nl-pill:hover { color: var(--na-ink); background: var(--na); text-decoration: none; }
+.nl-pill .nl-edge { inset: -1px; border-radius: 11px; padding: 1.5px; }
+.nl-pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 201, 60, .4); }
+.nl-pill .nl-hex { width: 22px; height: 22px; filter: none; } .nl-pill:hover .nl-hex { color: var(--na-ink); }
+@media (max-width: 860px) { body[data-page="home"] .site-header .brand { min-width: 0; flex-shrink: 1; overflow: hidden; } }
+@media (max-width: 1320px) { .nl-pill { width: 44px; padding: 0; justify-content: center; } .nl-pill > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* ---------------------------------------------------------------- 1. hero */
+.h-hero { position: relative; overflow: hidden; isolation: isolate; min-height: min(920px, calc(100svh - 70px)); display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(46% 60% at 24% 44%, rgba(255, 170, 118, .13), transparent 70%), radial-gradient(60% 70% at 80% 100%, rgba(120, 228, 210, .08), transparent 70%), var(--bg); }
+html[dir="ltr"] .h-hero { background: radial-gradient(46% 60% at 76% 44%, rgba(255, 170, 118, .13), transparent 70%), radial-gradient(60% 70% at 20% 100%, rgba(120, 228, 210, .08), transparent 70%), var(--bg); }
+.h-atoms { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.h-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 40px; padding-top: clamp(26px, 4.6vh, 56px); align-content: start;
+  grid-template-areas: "eb fig" "nm fig" "rl fig" "ld fig" "go fig"; }
+.h-grid > :not(.h-fig) { position: relative; z-index: 2; }
+.h-eb { grid-area: eb; margin: 0; color: var(--sci); font-weight: 600; font-size: 1rem; }
+.h-hero h1 { grid-area: nm; margin: 2px 0 6px; font-size: clamp(4.6rem, 11.4vw, 10.4rem); line-height: 1.34; font-weight: 700; white-space: nowrap; }
+html[lang="en"] .h-hero h1 { font-size: clamp(3.4rem, 8.1vw, 7.4rem); line-height: 1.5; letter-spacing: -.02em; }
+.h-hero.lit h1 { color: transparent; }
+.h-role { grid-area: rl; margin: 0 0 8px; font-size: clamp(1.1rem, 1.6vw, 1.36rem); font-weight: 600; line-height: 1.6; }
+.h-lead { grid-area: ld; margin: 0 0 24px; color: var(--ink-2); max-width: 56ch; }
+.h-go { grid-area: go; max-width: 640px; display: grid; gap: 14px; }
+.h-two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+.h-two a { display: block; padding: 12px 18px 14px; border-radius: 14px; text-decoration: none; min-height: 72px; transition: background .22s, border-color .22s; }
+.h-two b { display: block; font-size: 1.04rem; line-height: 1.45; } .h-two small { display: block; font-size: .86rem; line-height: 1.4; }
+.h-b1 { background: var(--accent); color: var(--on-accent); border: 1.5px solid var(--accent); } .h-b1:hover { background: #FFC39C; } .h-b1 small { color: #46250F; }
+.h-b2 { border: 1.5px solid var(--line-2); color: var(--ink); background: rgba(7, 19, 27, .6); } .h-b2:hover { border-color: var(--ink); } .h-b2 small { color: var(--muted); }
+.h-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.h-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-size: .95rem; text-decoration-color: var(--line-2); } .h-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.h-fig { grid-area: fig; margin: 0; align-self: center; justify-self: center; position: relative; padding: 74px 0 0; }
+.h-photo { position: relative; width: clamp(220px, 24vw, 330px); aspect-ratio: 1; margin: auto; border-radius: 50%; }
+.h-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.h-photo::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: radial-gradient(closest-side, transparent 74%, rgba(7, 19, 27, .55) 90%, var(--bg) 100%); }
+.h-fig figcaption { position: relative; z-index: 2; margin-top: clamp(84px, 8.4vw, 118px); display: flex; justify-content: center; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); }
+.h-fig figcaption > bdi { font: 600 .8rem var(--mono); color: var(--ink-2); }
+.h-bar { display: inline-block; width: 60px; height: 7px; border: 1.5px solid var(--ink-2); border-top: 0; }
+.h-fig figcaption > span { padding-inline-start: 8px; border-inline-start: 1px solid var(--line-2); }
+
+/* the ruler: every section of the page at its own scale */
+.h-foot { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 28px; padding: 26px 0 22px; }
+.ruler { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1.7fr 1fr; border-top: 1px solid var(--line-2);
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 14px) 0 0 / 100% 7px no-repeat; }
+.ruler a { position: relative; display: block; padding: 16px 4px 4px; color: var(--ink-2); text-decoration: none; font-size: .96rem; line-height: 1.5; min-height: 64px; }
+.ruler a::before { content: ""; position: absolute; top: -1px; inset-inline-start: 0; width: 2px; height: 16px; background: var(--trace); transition: height .22s var(--ease); }
+.ruler a bdi { display: block; font: 600 .84rem var(--mono); color: var(--trace); text-align: left; } html[dir="rtl"] .ruler a bdi { text-align: right; }
+.ruler a { padding-inline-start: 12px; } .ruler a:hover { color: var(--ink); } .ruler a:hover::before { height: 60px; }
+.ruler a:last-child::before { background: var(--na); } .ruler a:last-child bdi { color: var(--na); }
+.mo { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(7, 19, 27, .6); color: var(--ink); font-size: .88rem; font-weight: 600; cursor: pointer; }
+.mo:hover { border-color: var(--ink); } .mo svg { width: 14px; height: 14px; fill: currentColor; }
+html[data-m="calm"] .mo { border-color: var(--trace); color: var(--trace); }
+
+/* ---------------------------------------------------------------- section headings: the scale, then the place */
+.sh { margin: 0 0 clamp(28px, 4vw, 52px); }
+.sh h2 { margin: 0; font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height: 1.22; font-weight: 700; }
+html[lang="en"] .sh h2 { letter-spacing: -.025em; line-height: 1.08; }
+.sh-s { display: block; width: 74px; white-space: nowrap; font: 600 1rem var(--mono); color: var(--accent); padding: 0 0 8px; text-align: center; }
+.sh-s::before { content: ""; display: block; width: 74px; box-sizing: border-box; height: 9px; border: 2px solid currentColor; border-top: 0; margin-bottom: 8px; }
+.sh p { margin: 10px 0 0; font-size: 1.12rem; color: var(--ink-2); max-width: 56ch; } .sh p a { white-space: nowrap; }
+.sh.sm { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; } .sh.sm h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); } .sh.sm a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------------------------------------------------------------- 2. classroom */
+.cls { padding: clamp(64px, 9vw, 128px) 0; }
+.cls-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 6vw, 84px); align-items: start; }
+.cls-text .big { margin: 0 0 18px; font-size: clamp(1.3rem, 2.1vw, 1.72rem); line-height: 1.65; font-weight: 600; color: var(--ink); }
+.cls-text p { margin: 0; color: var(--ink-2); max-width: 54ch; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.rows li { border-bottom: 1px solid var(--line-2); }
+.rows a { position: relative; display: flex; align-items: center; gap: 18px; padding: 20px 6px; min-height: 92px; color: var(--ink); text-decoration: none; transition: padding .3s var(--ease), color .2s; isolation: isolate; }
+.rows a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .32s var(--ease); }
+.rows .r-t { flex: 1; } .rows b { display: block; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; } .rows small { display: block; font-size: .95rem; color: var(--muted); transition: color .2s; }
+.rows a:hover, .rows a:focus-visible { padding-inline: 24px; color: var(--bg); } .rows a:hover::before, .rows a:focus-visible::before { transform: none; }
+.rows a:hover small, .rows a:focus-visible small { color: color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+.rows .hot a { padding-inline: 24px; color: var(--on-accent); background: var(--accent); } .rows .hot small { color: color-mix(in srgb, var(--on-accent) 88%, var(--accent)); }
+.rows .hot a:hover, .rows .hot a:focus-visible { color: var(--bg); }
+
+/* ---------------------------------------------------------------- 3. the bench: five strips, one open */
+.bench { padding: clamp(56px, 6vw, 84px) 0 clamp(64px, 8vw, 112px); } .bench .sh { margin-bottom: 28px; }
+.strips { display: flex; gap: 8px; height: clamp(440px, 60vh, 580px); }
+.strip { position: relative; flex: 0 0 82px; min-width: 0; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--c) 12%, #081720); transition: flex-grow .6s cubic-bezier(.3, .8, .2, 1), flex-basis .3s var(--ease); }
+.strip.on { flex-grow: 1; background: #06101a; }
+.strip:not(.on):hover { flex-basis: 104px; }
+.strip h3 { margin: 0; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.st-tab { pointer-events: auto; position: absolute; inset: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 0 22px; font-weight: 700; font-size: 1.1rem; }
+.st-tab i { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); flex: none; }
+.st-tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-tab > span { writing-mode: vertical-rl; white-space: nowrap; }
+html[dir="rtl"] .st-tab > span { transform: rotate(180deg); }
+.strip::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--c); }
+.strip.on .st-tab { inset: 16px 16px auto; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0; cursor: default; pointer-events: none; font-size: 1.3rem; }
+.strip.on .st-tab > span { writing-mode: horizontal-tb; transform: none; text-shadow: 0 1px 8px #000; }
+.strip.on .st-tab i { background: rgba(6, 16, 26, .72); }
+.st-body { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--sw, 100%); opacity: 0; transition: opacity .35s; visibility: hidden; }
+.strip.on .st-body { opacity: 1; visibility: visible; }
+.st-in, .st-in canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-eq { position: absolute; top: 20px; left: 18px; direction: ltr; padding: 5px 12px; border-radius: 8px; color: #E6ECEF; background: rgba(5, 12, 18, .66); font: 1.02rem 'Cambria Math', Cambria, 'Times New Roman', serif; white-space: nowrap; }
+html[dir="ltr"] .st-eq { left: auto; right: 18px; }
+.st-txt { position: absolute; inset: auto 0 0; padding: 90px 24px 24px; background: linear-gradient(transparent, rgba(4, 11, 17, .82) 46%, rgba(4, 11, 17, .94)); }
+.st-txt p { margin: 0; } .st-q { font-size: clamp(1.1rem, 1.8vw, 1.36rem); font-weight: 700; line-height: 1.5; }
+.st-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.st-act button, .st-act a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 10px; font-weight: 600; font-size: .97rem; text-decoration: none; cursor: pointer; }
+.st-act button { border: 1.5px solid var(--c); background: rgba(4, 11, 17, .6); color: var(--c); } .st-act button:hover, .st-act button[aria-pressed="true"] { background: var(--c); color: #06101a; }
+.st-act a { background: var(--ink); color: #07131B; margin-inline-start: auto; } .st-act a:hover { background: #fff; } .st-act .arr { width: 19px; height: 19px; }
+.st-a, .st-r { font-size: .97rem; line-height: 1.6; color: var(--ink); } .st-a:not(:empty), .st-r:not(:empty) { margin-top: 10px; }
+
+/* ---------------------------------------------------------------- 4. the zoom */
+.zoom { position: relative; background: var(--bg); }
+.z-stage { display: none; }
+.z-steps { width: min(var(--max), 100% - 40px); margin-inline: auto; padding: 64px 0; }
+.z-step h2 { margin: 0 0 14px; font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.24; font-weight: 700; } html[lang="en"] .z-step h2 { letter-spacing: -.025em; line-height: 1.08; }
+.z-step h3 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.3; font-weight: 700; }
+.z-step p { margin: 0; font-size: 1.1rem; line-height: 1.85; color: var(--ink-2); }
+.z-s { display: inline-block; font: 600 1rem var(--mono); color: var(--trace); margin-bottom: 6px; }
+.z-eq { margin-top: 14px !important; font: 600 1rem var(--mono); color: var(--ink) !important; }
+.z-hint { display: none; }
+.z-step + .z-step { margin-top: 48px; }
+.js .z-stage { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.js .z-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.js .z-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, var(--bg) 4%, rgba(7, 19, 27, .84) 26%, transparent 46%); }
+html[dir="ltr"].js .z-stage::after { background: linear-gradient(to right, var(--bg) 4%, rgba(7, 19, 27, .84) 26%, transparent 46%); }
+.js .z-steps { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; padding: 0; pointer-events: none; }
+.js .z-step { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; margin: 0; }
+.js .z-step > div { max-width: 410px; pointer-events: auto; }
+.js .z-step:first-child > div { max-width: 520px; }
+.js .z-hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: var(--trace); font-weight: 600; font-size: 1rem; }
+.js .z-hint::before { content: ""; width: 2px; height: 34px; background: linear-gradient(var(--trace), transparent); animation: zDown 1.8s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes zDown { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.z-bar { position: absolute; z-index: 3; bottom: 28px; left: max(24px, calc((100% - var(--max)) / 2)); direction: ltr; display: grid; justify-items: center; gap: 4px; color: var(--ink); padding: 14px 18px 8px; border-radius: 12px; background: rgba(7, 19, 27, .78); }
+html[dir="ltr"] .z-bar { left: auto; right: max(24px, calc((100% - var(--max)) / 2)); }
+.z-bar i { display: block; height: 9px; width: 120px; border: 2px solid currentColor; border-top: 0; } .z-bar b { font: 700 1.35rem var(--mono); }
+.z-note { position: absolute; z-index: 3; bottom: 38px; inset-inline-start: max(20px, calc((100% - var(--max)) / 2)); font-size: .82rem; color: var(--muted); }
+
+/* ---------------------------------------------------------------- 5. NanoLab */
+.nl { position: relative; padding: clamp(72px, 9vw, 128px) 0; overflow: hidden; background: radial-gradient(70% 60% at 50% 108%, rgba(255, 201, 60, .17), transparent 70%), var(--bg); }
+.nl .sh-s { color: var(--na); } .nl .sh { margin: 0; } .nl .sh h2 { font-size: clamp(3.4rem, 10vw, 8rem); line-height: 1; letter-spacing: -.045em; }
+.nl .sh p { font-size: 1.16rem; margin-top: 18px; }
+.nl-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px 56px; align-items: end; }
+.nl-cta { display: grid; gap: 10px; } .nl-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); justify-self: start; }
+.scan { margin: 44px 0 0; }
+.scan canvas { display: block; width: 100%; height: clamp(260px, 38vh, 400px); }
+.scan figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding-top: 12px; font-size: .92rem; color: var(--muted); }
+.scan-r { display: flex; flex-wrap: wrap; gap: 4px 26px; } .scan-r bdi { font: 600 .95rem var(--mono); color: var(--na); }
+.tech { list-style: none; display: flex; flex-wrap: wrap; gap: 0 26px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); font: 600 1rem var(--mono); color: var(--ink-2); }
+html[dir="rtl"] .tech { justify-content: flex-end; }
+
+/* ---------------------------------------------------------------- 6. reading */
+.read { padding: clamp(64px, 8vw, 112px) 0; }
+.read-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 72px); align-items: start; }
+.read-a { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.read #latestFiles .file-row { grid-template-columns: 46px minmax(0, 1fr); } .read #latestFiles .btn { grid-column: 2; justify-self: start; }
+
+/* ---------------------------------------------------------------- the rail: where the page is between a metre and an ångström */
+.rail { position: fixed; z-index: 30; top: 50%; left: calc((100vw - var(--max)) / 4 - 14px); height: min(62vh, 520px); width: 28px; margin-top: calc(min(62vh, 520px) / -2 + 20px); color: var(--ink); opacity: 0; transition: opacity .35s, color .35s; pointer-events: none; direction: ltr; }
+html[dir="rtl"] .rail { left: auto; right: calc((100vw - var(--max)) / 4 - 20px); }
+.rail.on { opacity: 1; } .rail.dark { color: #F6F3EB; }
+.rail-t { position: absolute; inset: 0 13px; background: currentColor; opacity: .4; width: 1.5px; }
+.rail-t i { position: absolute; left: -4px; width: 9px; height: 1.5px; background: currentColor; }
+.rail b { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 6px; background: var(--trace); color: #fff; font: 700 .8rem/1.6 var(--mono); white-space: nowrap; }
+.rail.dark b { background: #FFAA76; color: #0B1922; } .rail.na b { background: var(--na); color: var(--na-ink); }
+@media (max-width: 1399px) { .rail { display: none; } }
+
+/* ---------------------------------------------------------------- narrow screens */
+@media (max-width: 1100px) { .h-two { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .h-hero { min-height: 0; }
+  .h-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eb" "nm" "rl" "go" "fig" "ld"; padding-top: 18px; }
+  .h-hero h1, html[lang="ar"] .h-hero h1 { font-size: min(20.6vw, 8rem); } html[lang="en"] .h-hero h1 { font-size: min(15.4vw, 6rem); }
+  .h-role { margin-bottom: 18px; } .h-go { max-width: none; }
+  .h-photo { width: min(46vw, 260px); } .h-fig { padding-top: min(17vw, 96px); } .h-fig figcaption { margin-top: min(15vw, 84px); } .h-lead { margin: 22px 0 0; }
+  .h-foot { flex-direction: column; align-items: stretch; gap: 18px; } .ruler { grid-template-columns: 1fr 1fr; row-gap: 10px; background-size: 100% 7px; } .mo { align-self: center; }
+  .cls-grid, .nl-top, .read-grid { grid-template-columns: minmax(0, 1fr); }
+  .strips { flex-direction: column; height: auto; } .strip, .strip:not(.on):hover { flex: none; }
+  .strip h3 { position: relative; inset: auto; } .st-tab, .strip.on .st-tab { position: relative; inset: auto; width: 100%; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 10px 14px; min-height: 68px; font-size: 1.12rem; pointer-events: auto; }
+  .st-tab > span, html[dir="rtl"] .st-tab > span { writing-mode: horizontal-tb; transform: none; }
+  .st-body { position: relative; inset: auto; width: auto; display: none; } .strip.on .st-body { display: block; }
+  .st-in { position: relative; height: auto; } .st-in canvas { position: relative; inset: auto; height: 58vw; max-height: 380px; } .st-eq { top: 10px; font-size: .92rem; }
+  .st-txt { position: relative; padding: 16px 16px 22px; background: none; } .st-act a { margin-inline-start: 0; }
+  .js .z-step { align-items: flex-end; } .js .z-step > div, .js .z-step:first-child > div { max-width: none; width: 100%; margin-bottom: 84px; padding: 18px 20px 20px; border-radius: 18px; background: rgba(7, 19, 27, .86); }
+  .js .z-stage::after { display: none; } .z-step p { font-size: 1.02rem; line-height: 1.75; } .z-note { display: none; } .z-bar, html[dir="ltr"] .z-bar { bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); padding: 10px 16px 6px; } .z-bar b { font-size: 1.1rem; }
+  .scan canvas { height: 250px; } .nl-btn.xl { padding: 14px 18px 24px; } .nl-btn.xl .nl-t b { font-size: 1.24rem; } .nl-btn.xl .nl-hex { width: 46px; height: 46px; }
+}
+
+/* the visitor's choice (or Windows' "animation effects" switch): calm keeps the light and the slow turning, off keeps nothing */
+html[data-m="off"] .nl-edge, html[data-m="off"] .nl-btn::before, html[data-m="off"] .nl-wave .w2, html[data-m="off"] .z-hint::before { animation: none !important; }
+html[data-m="off"] .nl-wave .w2 { -webkit-mask: none; mask: none; opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-m="off"]) .nl-edge { animation: nlEdge 7s linear infinite !important; }
+  html:not([data-m="off"]) .nl-wave .w2 { animation: nlScan 7s linear infinite !important; }
+  html:not([data-m="off"]) .nl-btn::before { animation: nlGlow 4s ease-in-out infinite alternate !important; }
+  html[data-m="full"] .strip { transition-duration: .6s !important; } html[data-m="full"] .rows a, html[data-m="full"] .rows a::before { transition-duration: .3s !important; }
+  html[data-m="full"] .z-hint::before { animation: zDown 1.8s ease-in-out infinite !important; }
+}
+@media print { .h-atoms, .z-stage, .ruler, .mo, .rail, .nl-pill, .scan, .strips { display: none !important; } .h-hero.lit h1 { color: #000; } .js .z-steps { margin-top: 0; } .js .z-step { min-height: 0; } }
+
+/* without scripts: every experiment is listed, with its link */
+html:not(.js) .strips { display: block; height: auto; } html:not(.js) .strip { padding: 18px; margin-bottom: 10px; } html:not(.js) .strip h3, html:not(.js) .st-tab, html:not(.js) .st-body, html:not(.js) .st-in, html:not(.js) .st-txt { position: static; width: auto; }
+html:not(.js) .st-tab, html:not(.js) .strip.on .st-tab { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0; } html:not(.js) .st-tab > span { writing-mode: horizontal-tb; transform: none !important; } html:not(.js) .st-body { opacity: 1; visibility: visible; display: block; } html:not(.js) .st-txt { padding: 12px 0 0; background: none; }
+html:not(.js) .st-in canvas, html:not(.js) .st-eq, html:not(.js) .st-act button, html:not(.js) .scan canvas { display: none; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://omar-yousef-sy.github.io/#person",
+      "name": "Omar Yousef",
+      "alternateName": ["عمر يوسف", "Omar Yousef Nano-Physics"],
+      "jobTitle": ["Physics Lecturer", "PhD Researcher in Nanotechnology and Nano-Physics"],
+      "image": "https://omar-yousef-sy.github.io/assets/img/omar-yousef.jpg",
+      "url": "https://omar-yousef-sy.github.io/",
+      "email": "mailto:yousef.omar@damascusuniversity.edu.sy",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "Damascus University" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Damascus University" },
+        { "@type": "CollegeOrUniversity", "name": "King Fahd University of Petroleum and Minerals" }
+      ],
+      "knowsAbout": ["Nano-physics", "Nanotechnology", "Sodium-ion batteries", "Iron oxide nanomaterials", "Electrochemistry", "Cyclic voltammetry", "Electrochemical impedance spectroscopy", "Quantum mechanics", "Physics education", "Thin films"],
+      "address": { "@type": "PostalAddress", "addressLocality": "Damascus", "addressCountry": "SY" }
+    },
+    { "@type": "WebSite", "@id": "https://omar-yousef-sy.github.io/#site", "url": "https://omar-yousef-sy.github.io/", "name": "Omar Yousef — Nano-Physics", "inLanguage": ["ar", "en"], "author": { "@id": "https://omar-yousef-sy.github.io/#person" } }
+  ]
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-<main><div><b>NanoLab</b><p id="t">نفتح لك NanoLab…</p></div></main>
-<script src="target.js"></script>
+<body data-page="home">
+<main id="main">
+
+  <!-- ============================================================ 1. the name written in atoms, the photo inside a crystal -->
+  <section class="h-hero night" id="top" aria-labelledby="heroName">
+    <canvas class="h-atoms" id="atoms" aria-hidden="true"></canvas>
+    <div class="wrap h-grid">
+      <p class="h-eb"><span class="ar">فيزياء النانو · جامعة دمشق</span><span class="en">Nano-physics · Damascus University</span></p>
+      <h1 id="heroName"><span class="ar">عمر يوسف</span><span class="en">Omar Yousef</span></h1>
+      <p class="h-role"><span class="ar">محاضر فيزياء · باحث دكتوراه في تقانة النانو وفيزياء النانو</span><span class="en">Physics lecturer · PhD researcher in nanotechnology and nano-physics</span></p>
+      <p class="h-lead"><span class="ar">أدرّس الفيزياء في الجامعات منذ سنوات، وأعمل في الدكتوراه على أكاسيد حديد نانوية معدّلة بالكربون، أنوداتٍ لبطاريات أيونات الصوديوم.</span><span class="en">I teach university physics and, in my doctoral research, develop carbon-modified iron-oxide nanomaterials as anodes for sodium-ion batteries.</span></p>
+
+      <div class="h-go">
+        <a class="nl-btn" id="nlHero" href="https://nanolab.phomsy94.workers.dev/"><span class="nl-edge" aria-hidden="true"></span><span class="nl-wave" aria-hidden="true"><svg class="w1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 93.5L0.25 93.5L0.50 93.5L0.75 93.6L1.00 93.6L1.25 93.6L1.50 93.6L1.75 93.5L2.00 93.5L2.25 93.5L2.50 93.4L2.75 93.3L3.00 93.0L3.25 92.6L3.50 91.7L3.75 90.3L4.00 88.6L4.25 87.0L4.50 86.9L4.75 88.3L5.00 90.1L5.25 91.6L5.50 92.6L5.75 93.2L6.00 93.5L6.25 93.7L6.50 93.8L6.75 93.9L7.00 94.0L7.25 94.1L7.50 94.1L7.75 94.2L8.00 94.2L8.25 94.2L8.50 94.3L8.75 94.3L9.00 94.3L9.25 94.4L9.50 94.4L9.75 94.4L10.00 94.4L10.25 94.5L10.50 94.5L10.75 94.5L11.00 94.5L11.25 94.5L11.50 94.6L11.75 94.6L12.00 94.6L12.25 94.6L12.50 94.6L12.75 94.7L13.00 94.7L13.25 94.7L13.50 94.7L13.75 94.7L14.00 94.8L14.25 94.8L14.50 94.8L14.75 94.8L15.00 94.8L15.25 94.8L15.50 94.8L15.75 94.9L16.00 94.9L16.25 94.9L16.50 94.9L16.75 94.9L17.00 94.9L17.25 94.9L17.50 95.0L17.75 95.0L18.00 95.0L18.25 95.0L18.50 95.0L18.75 95.0L19.00 95.0L19.25 95.0L19.50 95.0L19.75 95.0L20.00 95.0L20.25 95.0L20.50 95.0L20.75 95.0L21.00 95.0L21.25 95.0L21.50 95.0L21.75 95.0L22.00 95.0L22.25 95.0L22.50 95.0L22.75 94.9L23.00 94.9L23.25 94.9L23.50 94.8L23.75 94.7L24.00 94.6L24.25 94.5L24.50 94.4L24.75 94.2L25.00 93.9L25.25 93.5L25.50 92.8L25.75 91.5L26.00 89.2L26.25 85.4L26.50 79.7L26.75 73.1L27.00 68.4L27.25 69.6L27.50 75.6L27.75 82.1L28.00 87.1L28.25 90.3L28.50 92.1L28.75 93.1L29.00 93.7L29.25 94.0L29.50 94.3L29.75 94.4L30.00 94.6L30.25 94.7L30.50 94.7L30.75 94.8L31.00 94.8L31.25 94.8L31.50 94.8L31.75 94.8L32.00 94.8L32.25 94.7L32.50 94.7L32.75 94.6L33.00 94.5L33.25 94.4L33.50 94.2L33.75 94.0L34.00 93.8L34.25 93.4L34.50 93.0L34.75 92.5L35.00 91.8L35.25 90.9L35.50 89.5L35.75 87.3L36.00 83.4L36.25 76.2L36.50 64.2L36.75 46.2L37.00 24.3L37.25 7.1L37.50 7.8L37.75 25.7L38.00 47.5L38.25 65.0L38.50 76.6L38.75 83.4L39.00 86.9L39.25 88.7L39.50 89.3L39.75 89.1L40.00 88.1L40.25 87.0L40.50 86.6L40.75 87.7L41.00 89.6L41.25 91.5L41.50 92.9L41.75 93.8L42.00 94.3L42.25 94.7L42.50 94.9L42.75 95.1L43.00 95.3L43.25 95.4L43.50 95.5L43.75 95.6L44.00 95.6L44.25 95.7L44.50 95.8L44.75 95.8L45.00 95.8L45.25 95.9L45.50 95.9L45.75 95.9L46.00 96.0L46.25 96.0L46.50 96.0L46.75 96.0L47.00 96.0L47.25 96.0L47.50 96.0L47.75 96.0L48.00 96.0L48.25 96.0L48.50 96.0L48.75 95.9L49.00 95.9L49.25 95.8L49.50 95.7L49.75 95.5L50.00 95.3L50.25 95.0L50.50 94.5L50.75 93.5L51.00 91.7L51.25 88.9L51.50 85.0L51.75 80.8L52.00 78.4L52.25 79.8L52.50 83.8L52.75 87.9L53.00 91.1L53.25 93.1L53.50 94.3L53.75 95.0L54.00 95.4L54.25 95.7L54.50 95.9L54.75 96.0L55.00 96.1L55.25 96.2L55.50 96.3L55.75 96.3L56.00 96.4L56.25 96.4L56.50 96.5L56.75 96.5L57.00 96.5L57.25 96.6L57.50 96.6L57.75 96.6L58.00 96.6L58.25 96.7L58.50 96.7L58.75 96.7L59.00 96.7L59.25 96.7L59.50 96.7L59.75 96.7L60.00 96.7L60.25 96.8L60.50 96.8L60.75 96.8L61.00 96.8L61.25 96.8L61.50 96.8L61.75 96.8L62.00 96.8L62.25 96.8L62.50 96.8L62.75 96.8L63.00 96.8L63.25 96.8L63.50 96.9L63.75 96.9L64.00 96.9L64.25 96.9L64.50 96.9L64.75 96.9L65.00 96.9L65.25 96.9L65.50 96.9L65.75 96.9L66.00 96.9L66.25 96.9L66.50 96.9L66.75 96.9L67.00 96.9L67.25 96.8L67.50 96.8L67.75 96.8L68.00 96.8L68.25 96.8L68.50 96.8L68.75 96.7L69.00 96.7L69.25 96.6L69.50 96.6L69.75 96.5L70.00 96.3L70.25 96.1L70.50 95.7L70.75 95.1L71.00 94.0L71.25 92.4L71.50 90.3L71.75 88.5L72.00 87.8L72.25 89.0L72.50 91.0L72.75 92.9L73.00 94.3L73.25 95.2L73.50 95.7L73.75 96.0L74.00 96.2L74.25 96.3L74.50 96.3L74.75 96.3L75.00 96.3L75.25 96.2L75.50 96.2L75.75 96.1L76.00 95.9L76.25 95.8L76.50 95.5L76.75 95.1L77.00 94.5L77.25 93.4L77.50 91.5L77.75 88.4L78.00 83.7L78.25 77.8L78.50 72.2L78.75 69.8L79.00 72.6L79.25 78.5L79.50 84.3L79.75 88.8L80.00 91.7L80.25 93.5L80.50 94.6L80.75 95.2L81.00 95.6L81.25 95.9L81.50 96.1L81.75 96.2L82.00 96.3L82.25 96.4L82.50 96.5L82.75 96.6L83.00 96.6L83.25 96.6L83.50 96.6L83.75 96.7L84.00 96.7L84.25 96.7L84.50 96.6L84.75 96.6L85.00 96.6L85.25 96.5L85.50 96.5L85.75 96.4L86.00 96.3L86.25 96.1L86.50 96.0L86.75 95.8L87.00 95.5L87.25 95.1L87.50 94.5L87.75 93.6L88.00 92.0L88.25 89.3L88.50 84.9L88.75 78.7L89.00 71.0L89.25 63.7L89.50 60.9L89.75 64.7L90.00 72.3L90.25 79.9L90.50 85.8L90.75 89.9L91.00 92.4L91.25 93.8L91.50 94.7L91.75 95.3L92.00 95.7L92.25 96.0L92.50 96.2L92.75 96.4L93.00 96.5L93.25 96.6L93.50 96.7L93.75 96.8L94.00 96.9L94.25 97.0L94.50 97.0L94.75 97.1L95.00 97.1L95.25 97.1L95.50 97.2L95.75 97.2L96.00 97.2L96.25 97.2L96.50 97.3L96.75 97.3L97.00 97.3L97.25 97.3L97.50 97.3L97.75 97.4L98.00 97.4L98.25 97.4L98.50 97.4L98.75 97.4L99.00 97.4L99.25 97.4L99.50 97.4L99.75 97.4L100.00 97.4"/></svg><svg class="w2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 93.5L0.25 93.5L0.50 93.5L0.75 93.6L1.00 93.6L1.25 93.6L1.50 93.6L1.75 93.5L2.00 93.5L2.25 93.5L2.50 93.4L2.75 93.3L3.00 93.0L3.25 92.6L3.50 91.7L3.75 90.3L4.00 88.6L4.25 87.0L4.50 86.9L4.75 88.3L5.00 90.1L5.25 91.6L5.50 92.6L5.75 93.2L6.00 93.5L6.25 93.7L6.50 93.8L6.75 93.9L7.00 94.0L7.25 94.1L7.50 94.1L7.75 94.2L8.00 94.2L8.25 94.2L8.50 94.3L8.75 94.3L9.00 94.3L9.25 94.4L9.50 94.4L9.75 94.4L10.00 94.4L10.25 94.5L10.50 94.5L10.75 94.5L11.00 94.5L11.25 94.5L11.50 94.6L11.75 94.6L12.00 94.6L12.25 94.6L12.50 94.6L12.75 94.7L13.00 94.7L13.25 94.7L13.50 94.7L13.75 94.7L14.00 94.8L14.25 94.8L14.50 94.8L14.75 94.8L15.00 94.8L15.25 94.8L15.50 94.8L15.75 94.9L16.00 94.9L16.25 94.9L16.50 94.9L16.75 94.9L17.00 94.9L17.25 94.9L17.50 95.0L17.75 95.0L18.00 95.0L18.25 95.0L18.50 95.0L18.75 95.0L19.00 95.0L19.25 95.0L19.50 95.0L19.75 95.0L20.00 95.0L20.25 95.0L20.50 95.0L20.75 95.0L21.00 95.0L21.25 95.0L21.50 95.0L21.75 95.0L22.00 95.0L22.25 95.0L22.50 95.0L22.75 94.9L23.00 94.9L23.25 94.9L23.50 94.8L23.75 94.7L24.00 94.6L24.25 94.5L24.50 94.4L24.75 94.2L25.00 93.9L25.25 93.5L25.50 92.8L25.75 91.5L26.00 89.2L26.25 85.4L26.50 79.7L26.75 73.1L27.00 68.4L27.25 69.6L27.50 75.6L27.75 82.1L28.00 87.1L28.25 90.3L28.50 92.1L28.75 93.1L29.00 93.7L29.25 94.0L29.50 94.3L29.75 94.4L30.00 94.6L30.25 94.7L30.50 94.7L30.75 94.8L31.00 94.8L31.25 94.8L31.50 94.8L31.75 94.8L32.00 94.8L32.25 94.7L32.50 94.7L32.75 94.6L33.00 94.5L33.25 94.4L33.50 94.2L33.75 94.0L34.00 93.8L34.25 93.4L34.50 93.0L34.75 92.5L35.00 91.8L35.25 90.9L35.50 89.5L35.75 87.3L36.00 83.4L36.25 76.2L36.50 64.2L36.75 46.2L37.00 24.3L37.25 7.1L37.50 7.8L37.75 25.7L38.00 47.5L38.25 65.0L38.50 76.6L38.75 83.4L39.00 86.9L39.25 88.7L39.50 89.3L39.75 89.1L40.00 88.1L40.25 87.0L40.50 86.6L40.75 87.7L41.00 89.6L41.25 91.5L41.50 92.9L41.75 93.8L42.00 94.3L42.25 94.7L42.50 94.9L42.75 95.1L43.00 95.3L43.25 95.4L43.50 95.5L43.75 95.6L44.00 95.6L44.25 95.7L44.50 95.8L44.75 95.8L45.00 95.8L45.25 95.9L45.50 95.9L45.75 95.9L46.00 96.0L46.25 96.0L46.50 96.0L46.75 96.0L47.00 96.0L47.25 96.0L47.50 96.0L47.75 96.0L48.00 96.0L48.25 96.0L48.50 96.0L48.75 95.9L49.00 95.9L49.25 95.8L49.50 95.7L49.75 95.5L50.00 95.3L50.25 95.0L50.50 94.5L50.75 93.5L51.00 91.7L51.25 88.9L51.50 85.0L51.75 80.8L52.00 78.4L52.25 79.8L52.50 83.8L52.75 87.9L53.00 91.1L53.25 93.1L53.50 94.3L53.75 95.0L54.00 95.4L54.25 95.7L54.50 95.9L54.75 96.0L55.00 96.1L55.25 96.2L55.50 96.3L55.75 96.3L56.00 96.4L56.25 96.4L56.50 96.5L56.75 96.5L57.00 96.5L57.25 96.6L57.50 96.6L57.75 96.6L58.00 96.6L58.25 96.7L58.50 96.7L58.75 96.7L59.00 96.7L59.25 96.7L59.50 96.7L59.75 96.7L60.00 96.7L60.25 96.8L60.50 96.8L60.75 96.8L61.00 96.8L61.25 96.8L61.50 96.8L61.75 96.8L62.00 96.8L62.25 96.8L62.50 96.8L62.75 96.8L63.00 96.8L63.25 96.8L63.50 96.9L63.75 96.9L64.00 96.9L64.25 96.9L64.50 96.9L64.75 96.9L65.00 96.9L65.25 96.9L65.50 96.9L65.75 96.9L66.00 96.9L66.25 96.9L66.50 96.9L66.75 96.9L67.00 96.9L67.25 96.8L67.50 96.8L67.75 96.8L68.00 96.8L68.25 96.8L68.50 96.8L68.75 96.7L69.00 96.7L69.25 96.6L69.50 96.6L69.75 96.5L70.00 96.3L70.25 96.1L70.50 95.7L70.75 95.1L71.00 94.0L71.25 92.4L71.50 90.3L71.75 88.5L72.00 87.8L72.25 89.0L72.50 91.0L72.75 92.9L73.00 94.3L73.25 95.2L73.50 95.7L73.75 96.0L74.00 96.2L74.25 96.3L74.50 96.3L74.75 96.3L75.00 96.3L75.25 96.2L75.50 96.2L75.75 96.1L76.00 95.9L76.25 95.8L76.50 95.5L76.75 95.1L77.00 94.5L77.25 93.4L77.50 91.5L77.75 88.4L78.00 83.7L78.25 77.8L78.50 72.2L78.75 69.8L79.00 72.6L79.25 78.5L79.50 84.3L79.75 88.8L80.00 91.7L80.25 93.5L80.50 94.6L80.75 95.2L81.00 95.6L81.25 95.9L81.50 96.1L81.75 96.2L82.00 96.3L82.25 96.4L82.50 96.5L82.75 96.6L83.00 96.6L83.25 96.6L83.50 96.6L83.75 96.7L84.00 96.7L84.25 96.7L84.50 96.6L84.75 96.6L85.00 96.6L85.25 96.5L85.50 96.5L85.75 96.4L86.00 96.3L86.25 96.1L86.50 96.0L86.75 95.8L87.00 95.5L87.25 95.1L87.50 94.5L87.75 93.6L88.00 92.0L88.25 89.3L88.50 84.9L88.75 78.7L89.00 71.0L89.25 63.7L89.50 60.9L89.75 64.7L90.00 72.3L90.25 79.9L90.50 85.8L90.75 89.9L91.00 92.4L91.25 93.8L91.50 94.7L91.75 95.3L92.00 95.7L92.25 96.0L92.50 96.2L92.75 96.4L93.00 96.5L93.25 96.6L93.50 96.7L93.75 96.8L94.00 96.9L94.25 97.0L94.50 97.0L94.75 97.1L95.00 97.1L95.25 97.1L95.50 97.2L95.75 97.2L96.00 97.2L96.25 97.2L96.50 97.3L96.75 97.3L97.00 97.3L97.25 97.3L97.50 97.3L97.75 97.4L98.00 97.4L98.25 97.4L98.50 97.4L98.75 97.4L99.00 97.4L99.25 97.4L99.50 97.4L99.75 97.4L100.00 97.4"/></svg></span><svg class="nl-hex" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="4.2" fill="currentColor"/></svg><span class="nl-t"><b><bdi>NanoLab</bdi> <span class="ar">أونلاين</span><span class="en">Online</span></b><small><span class="ar">حلّل بيانات عيّنتك في المتصفح</span><span class="en">Analyse your sample data in the browser</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <div class="h-two">
+          <a class="h-b1" id="actTeach" href="m/"><b><span class="ar">منصة منهاج الفيزياء بكالوريا</span><span class="en">Baccalaureate Physics Platform</span></b><small><span class="ar">دروس وتجارب حسب الوحدة</span><span class="en">Lessons and experiments by unit</span></small></a>
+          <a class="h-b2" href="bac/"><b><span class="ar">قسم البكالوريا</span><span class="en">Baccalaureate</span></b><small><span class="ar">النوطة والمحاكاة والاختبار</span><span class="en">Booklet, simulations, exam</span></small></a>
+        </div>
+        <ul class="h-links">
+          <li><a href="cv.html"><span class="ar">السيرة الذاتية</span><span class="en">CV</span></a></li>
+          <li><a href="files/cv/Omar-Yousef-CV.pdf" target="_blank" rel="noopener"><span class="ar">تنزيلها <bdi>PDF</bdi></span><span class="en">CV as PDF</span></a></li>
+          <li><a href="lectures.html"><span class="ar">المحاضرات والملفات</span><span class="en">Lectures &amp; files</span></a></li>
+          <li><a href="navier-stokes/"><span class="ar">محاكاة نافير-ستوكس</span><span class="en">Navier–Stokes lab</span></a></li>
+        </ul>
+      </div>
+
+      <figure class="h-fig">
+        <div class="h-photo" id="photo"><img src="assets/img/omar-yousef.jpg" alt="Omar Yousef — عمر يوسف" width="438" height="438" fetchpriority="high"></div>
+        <figcaption><i class="h-bar" id="heroBar"></i><bdi dir="ltr">1 nm</bdi><span><span class="ar">بلّورة <bdi dir="ltr">Fe₃O₄</bdi> من بنيتها الحقيقية</span><span class="en">Fe₃O₄ crystal, from its real structure</span></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap h-foot">
+      <nav class="ruler" id="ruler" aria-label="أقسام الصفحة — Page sections">
+        <a href="#classroom"><bdi dir="ltr">1 m</bdi><span class="ar">قاعة الدرس</span><span class="en">Classroom</span></a>
+        <a href="#labs"><bdi dir="ltr">10 cm</bdi><span class="ar">طاولة التجارب</span><span class="en">Lab bench</span></a>
+        <a href="#research"><bdi dir="ltr">2 cm → 2 Å</bdi><span class="ar">من الخلية إلى الذرّة</span><span class="en">Cell to atom</span></a>
+        <a href="#nanolab"><bdi dir="ltr">2.53 Å</bdi><span>NanoLab</span></a>
+      </nav>
+      <button class="mo" id="motionBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg><span></span></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2. one metre: the classroom -->
+  <section class="cls" id="classroom" data-scale="0" aria-labelledby="clsT">
+    <div class="wrap">
+      <header class="sh"><bdi class="sh-s" dir="ltr">1 m</bdi><h2 id="clsT"><span class="ar">قاعة الدرس</span><span class="en">The classroom</span></h2></header>
+      <div class="cls-grid">
+        <div class="cls-text">
+          <p class="big"><span class="ar">أدرّس الفيزياء منذ 2015: في جامعة دمشق، وجامعة الملك فهد للبترول والمعادن، والجامعة السورية الخاصة.</span><span class="en">Teaching physics since 2015: at Damascus University, King Fahd University of Petroleum &amp; Minerals and the Syrian Private University.</span></p>
+          <p><span class="ar">معتمد عام 2026 من مجلس التعليم العالي لتدريس مقررات الفيزياء النظرية في الجامعات السورية الخاصة، وعضو في وحدة المبادرة السورية لتقانة النانو، مختبر فيزياء النانو في جامعة دمشق.</span><span class="en">Approved in 2026 by the Council of Higher Education to teach theoretical physics at Syrian private universities, and a member of the Syrian Initiative Unit for Nanotechnology, Nanophysics Lab, Damascus University.</span></p>
+        </div>
+        <ul class="rows">
+          <li class="hot"><a href="m/"><span class="r-t"><b><span class="ar">منصة منهاج الفيزياء بكالوريا</span><span class="en">Baccalaureate Physics Platform</span></b><small><span class="ar">دروس وتجارب وأسئلة، مرتبة حسب الوحدة</span><span class="en">Lessons, experiments and questions, by unit</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="bac/"><span class="r-t"><b><span class="ar">قسم البكالوريا</span><span class="en">Baccalaureate section</span></b><small><span class="ar">النوطة والمحاكاة والاختبار والمراسلة</span><span class="en">Booklet, simulations, exam and messages</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="lectures.html"><span class="r-t"><b><span class="ar">المحاضرات والملفات</span><span class="en">Lectures &amp; files</span></b><small><span class="ar">مواد المقررات الجامعية</span><span class="en">University course material</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="cv.html"><span class="r-t"><b><span class="ar">السيرة الذاتية</span><span class="en">Curriculum vitae</span></b><small><span class="ar">التعليم والتدريس والبحث</span><span class="en">Education, teaching and research</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3. ten centimetres: five experiments, one of them open -->
+  <section class="bench night" id="labs" data-scale="-1" aria-labelledby="labsT">
+    <div class="wrap">
+      <header class="sh"><bdi class="sh-s" dir="ltr">10 cm</bdi><h2 id="labsT"><span class="ar">طاولة التجارب</span><span class="en">The lab bench</span></h2>
+        <p><span class="ar">خمسة مختبرات تعمل في المتصفح. اختر واحداً وجرّبه هنا.</span><span class="en">Five labs that run in the browser. Pick one and try it here.</span> <a href="labs.html"><span class="ar">كل المختبرات</span><span class="en">All labs</span></a></p></header>
+      <div class="strips" id="strips">
+        <article class="strip on" data-lab="ns" id="navier-stokes" style="--c:#3EC1EC">
+          <h3><button type="button" class="st-tab" aria-expanded="true" aria-controls="sb-ns"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c5 0 6 3 11 3s5-3 9-3M2 16c5 0 6-3 11-3s5 3 9 3"/><circle cx="7" cy="12" r="2"/></svg></i><span><span class="ar">نافير-ستوكس</span><span class="en">Navier–Stokes</span></span></button></h3>
+          <div class="st-body" id="sb-ns"><div class="st-in"><canvas id="nsFlow" aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">∂<b>u</b>/∂t + (<b>u</b>·∇)<b>u</b> = −∇p/ρ + ν∇²<b>u</b></span>
+            <div class="st-txt"><p class="st-q"><span class="ar">أين تولد الدوّامة التالية خلف الأسطوانة؟</span><span class="en">Where is the next vortex born behind the cylinder?</span></p>
+              <div class="st-act"><button type="button" data-act="up"><span class="ar">فوقها</span><span class="en">Above</span></button><button type="button" data-act="down"><span class="ar">تحتها</span><span class="en">Below</span></button><a href="navier-stokes/"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulator</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="em" id="em-lab" style="--c:#F2B134">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-em"><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.4"/></svg></i><span><span class="ar">الكهرباء والمغناطيسية</span><span class="en">Electricity &amp; magnetism</span></span></button></h3>
+          <div class="st-body" id="sb-em"><div class="st-in"><canvas id="emFlow" aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true"><b>F</b> = q(<b>E</b> + <b>v</b> × <b>B</b>)</span>
+            <div class="st-txt"><p class="st-q"><span class="ar">اعكس إشارة الشحنة في المركز. إلى أين تنساق الشحنات؟</span><span class="en">Reverse the sign of the central charge. Which way do the charges drift?</span></p>
+              <div class="st-act"><button type="button" data-act="flip" aria-pressed="false"><span class="ar">اعكس الإشارة</span><span class="en">Reverse the sign</span></button><a href="em-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="qm" id="quantum-lab" style="--c:#B99CFF">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-qm"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M2 19h20" opacity=".5"/></svg></i><span><span class="ar">ميكانيكا الكم</span><span class="en">Quantum mechanics</span></span></button></h3>
+          <div class="st-body" id="sb-qm"><div class="st-in"><canvas id="qmFlow" aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">iħ ∂<b>ψ</b>/∂t = <b>Ĥ</b><b>ψ</b></span>
+            <div class="st-txt"><p class="st-q"><span class="ar">أطلق الإلكترونات واحداً بعد آخر نحو شقّين. أيّ نمط تبنيه النقاط؟</span><span class="en">Send electrons one at a time towards two slits. What pattern do the dots build?</span></p>
+              <div class="st-act"><button type="button" data-act="slits" aria-pressed="false"><span class="ar">أطلق الإلكترونات</span><span class="en">Send electrons</span></button><a href="quantum-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="mc" id="mechanics-lab" style="--c:#4ADBB4">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-mc"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="17" r="3.5"/><path d="M12 3v10.5M6 3h12"/></svg></i><span><span class="ar">الميكانيك</span><span class="en">Mechanics</span></span></button></h3>
+          <div class="st-body" id="sb-mc"><div class="st-in"><canvas id="mcFlow" aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">Δθ₀ = 10⁻³ rad</span>
+            <div class="st-txt"><p class="st-q"><span class="ar">نوّاسان مزدوجان يبدآن بفرق <bdi dir="ltr">0.001 rad</bdi> فقط. متى يفترقان؟</span><span class="en">Two double pendulums start only 0.001 rad apart. When do they part?</span></p>
+              <div class="st-act"><button type="button" data-act="again"><span class="ar">أطلقهما من جديد</span><span class="en">Release them again</span></button><a href="mechanics-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="th" id="thermo-lab" style="--c:#FF8A6B">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-th"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 014 0v10a4 4 0 11-4 0z"/><path d="M12 9v7"/></svg></i><span><span class="ar">الترموديناميك</span><span class="en">Thermodynamics</span></span></button></h3>
+          <div class="st-body" id="sb-th"><div class="st-in"><canvas id="thFlow" aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">S = k ln <b>Ω</b></span>
+            <div class="st-txt"><p class="st-q"><span class="ar">اضغط الغاز بالمكبس. ماذا يحدث لدرجة حرارته؟</span><span class="en">Compress the gas with the piston. What happens to its temperature?</span></p>
+              <div class="st-act"><button type="button" data-act="press" aria-pressed="false"><span class="ar">اضغط المكبس</span><span class="en">Push the piston</span></button><a href="thermo-lab/"><span class="ar">افتح المختبر</span><span class="en">Open the lab</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4. two centimetres to two ångströms: the research, by magnification -->
+  <section class="zoom night" id="research" aria-labelledby="researchT">
+    <div class="z-stage" aria-hidden="true"><canvas id="zoomCv"></canvas><div class="z-bar" id="zBar"><i></i><b></b></div><span class="z-note"><span class="ar">رسم توضيحي بمقياس متصل</span><span class="en">Illustration, drawn to a continuous scale</span></span></div>
+    <div class="z-steps">
+      <header class="z-step"><div><h2 id="researchT"><span class="ar">من الخلية إلى الذرّة</span><span class="en">From the cell to the atom</span></h2><p><span class="ar">بحث الدكتوراه: أكاسيد الحديد المعدّلة بالكربون أنوداتٍ لبطاريات أيونات الصوديوم.</span><span class="en">Doctoral research: carbon-modified iron oxides as anodes for sodium-ion batteries.</span></p><p class="z-hint"><span class="ar">مرّر لتقترب</span><span class="en">Scroll to zoom in</span></p></div></header>
+      <article class="z-step"><div><bdi class="z-s" dir="ltr">2 cm</bdi><h3><span class="ar">الخلية</span><span class="en">The cell</span></h3><p><span class="ar">تُختبر المادة داخل خلية صغيرة: الفولتامترية الدورية، والممانعة الكهركيميائية، والشحن والتفريغ، وتقدير معاملات الانتشار.</span><span class="en">The material is tested in a small cell: cyclic voltammetry, electrochemical impedance, charge–discharge and estimates of diffusion coefficients.</span></p></div></article>
+      <article class="z-step"><div><bdi class="z-s" dir="ltr">100 µm</bdi><h3><span class="ar">الأنود</span><span class="en">The anode</span></h3><p><span class="ar">طبقة رقيقة على رقاقة نحاس. يتفاعل أكسيد الحديد مع الصوديوم بتفاعل «تحويل» يحمل عدة إلكترونات لكل وحدة صيغة، فتكون سعته النظرية عالية.</span><span class="en">A thin layer on copper foil. Iron oxide reacts with sodium by “conversion”, with several electrons per formula unit, hence its high theoretical capacity.</span></p><p class="z-eq"><bdi dir="ltr">Fe₂O₃ + 6 Na⁺ + 6 e⁻ ⇌ 2 Fe + 3 Na₂O</bdi></p></div></article>
+      <article class="z-step"><div><bdi class="z-s" dir="ltr">100 nm</bdi><h3><span class="ar">الجسيمات</span><span class="en">The particles</span></h3><p><span class="ar">تحضير <bdi dir="ltr">Fe₃O₄</bdi> و<bdi dir="ltr">γ-Fe₂O₃</bdi> و<bdi dir="ltr">α-Fe₂O₃</bdi> بالطريقة الحرمائية، ثم مقارنة الأطوار الثلاثة.</span><span class="en">Fe₃O₄, γ-Fe₂O₃ and α-Fe₂O₃ are synthesised hydrothermally, then compared.</span></p></div></article>
+      <article class="z-step"><div><bdi class="z-s" dir="ltr">10 nm</bdi><h3><span class="ar">غلاف الكربون</span><span class="en">The carbon shell</span></h3><p><span class="ar">يُغلَّف الجسيم بالكربون أو يُدمج في شبكة كربونية، فيتحسّن التوصيل ويُستوعب تغيّر الحجم ويثبت سطح القطب.</span><span class="en">Each particle is coated with carbon or embedded in a carbon network: conduction improves, the volume change is accommodated and the surface is stabilised.</span></p></div></article>
+      <article class="z-step"><div><bdi class="z-s" dir="ltr">2 Å</bdi><h3><span class="ar">الذرّات</span><span class="en">The atoms</span></h3><p><span class="ar">مسح حاسوبي للبنية الإلكترونية قبل التعديل وبعده، ببرنامجَي <bdi dir="ltr">Gaussian</bdi> و<bdi dir="ltr">ORCA</bdi>.</span><span class="en">Computational screening of the electronic structure before and after modification, with Gaussian and ORCA.</span></p></div></article>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5. 2.53 ångström: the instrument that reads it -->
+  <section class="nl night" id="nanolab" data-scale="-9.6" aria-labelledby="nlT">
+    <div class="wrap">
+      <div class="nl-top">
+        <header class="sh"><bdi class="sh-s" dir="ltr">2.53 Å</bdi><h2 id="nlT">NanoLab</h2>
+          <p><span class="ar">البرنامج الذي يقرأ هذه المسافات من بيانات جهازك. يعمل الآن في المتصفح.</span><span class="en">The program that reads these distances from your instrument data. It now runs in the browser.</span></p></header>
+        <div class="nl-cta">
+          <a class="nl-btn xl" href="https://nanolab.phomsy94.workers.dev/"><span class="nl-edge" aria-hidden="true"></span><span class="nl-wave" aria-hidden="true"><svg class="w1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 93.5L0.25 93.5L0.50 93.5L0.75 93.6L1.00 93.6L1.25 93.6L1.50 93.6L1.75 93.5L2.00 93.5L2.25 93.5L2.50 93.4L2.75 93.3L3.00 93.0L3.25 92.6L3.50 91.7L3.75 90.3L4.00 88.6L4.25 87.0L4.50 86.9L4.75 88.3L5.00 90.1L5.25 91.6L5.50 92.6L5.75 93.2L6.00 93.5L6.25 93.7L6.50 93.8L6.75 93.9L7.00 94.0L7.25 94.1L7.50 94.1L7.75 94.2L8.00 94.2L8.25 94.2L8.50 94.3L8.75 94.3L9.00 94.3L9.25 94.4L9.50 94.4L9.75 94.4L10.00 94.4L10.25 94.5L10.50 94.5L10.75 94.5L11.00 94.5L11.25 94.5L11.50 94.6L11.75 94.6L12.00 94.6L12.25 94.6L12.50 94.6L12.75 94.7L13.00 94.7L13.25 94.7L13.50 94.7L13.75 94.7L14.00 94.8L14.25 94.8L14.50 94.8L14.75 94.8L15.00 94.8L15.25 94.8L15.50 94.8L15.75 94.9L16.00 94.9L16.25 94.9L16.50 94.9L16.75 94.9L17.00 94.9L17.25 94.9L17.50 95.0L17.75 95.0L18.00 95.0L18.25 95.0L18.50 95.0L18.75 95.0L19.00 95.0L19.25 95.0L19.50 95.0L19.75 95.0L20.00 95.0L20.25 95.0L20.50 95.0L20.75 95.0L21.00 95.0L21.25 95.0L21.50 95.0L21.75 95.0L22.00 95.0L22.25 95.0L22.50 95.0L22.75 94.9L23.00 94.9L23.25 94.9L23.50 94.8L23.75 94.7L24.00 94.6L24.25 94.5L24.50 94.4L24.75 94.2L25.00 93.9L25.25 93.5L25.50 92.8L25.75 91.5L26.00 89.2L26.25 85.4L26.50 79.7L26.75 73.1L27.00 68.4L27.25 69.6L27.50 75.6L27.75 82.1L28.00 87.1L28.25 90.3L28.50 92.1L28.75 93.1L29.00 93.7L29.25 94.0L29.50 94.3L29.75 94.4L30.00 94.6L30.25 94.7L30.50 94.7L30.75 94.8L31.00 94.8L31.25 94.8L31.50 94.8L31.75 94.8L32.00 94.8L32.25 94.7L32.50 94.7L32.75 94.6L33.00 94.5L33.25 94.4L33.50 94.2L33.75 94.0L34.00 93.8L34.25 93.4L34.50 93.0L34.75 92.5L35.00 91.8L35.25 90.9L35.50 89.5L35.75 87.3L36.00 83.4L36.25 76.2L36.50 64.2L36.75 46.2L37.00 24.3L37.25 7.1L37.50 7.8L37.75 25.7L38.00 47.5L38.25 65.0L38.50 76.6L38.75 83.4L39.00 86.9L39.25 88.7L39.50 89.3L39.75 89.1L40.00 88.1L40.25 87.0L40.50 86.6L40.75 87.7L41.00 89.6L41.25 91.5L41.50 92.9L41.75 93.8L42.00 94.3L42.25 94.7L42.50 94.9L42.75 95.1L43.00 95.3L43.25 95.4L43.50 95.5L43.75 95.6L44.00 95.6L44.25 95.7L44.50 95.8L44.75 95.8L45.00 95.8L45.25 95.9L45.50 95.9L45.75 95.9L46.00 96.0L46.25 96.0L46.50 96.0L46.75 96.0L47.00 96.0L47.25 96.0L47.50 96.0L47.75 96.0L48.00 96.0L48.25 96.0L48.50 96.0L48.75 95.9L49.00 95.9L49.25 95.8L49.50 95.7L49.75 95.5L50.00 95.3L50.25 95.0L50.50 94.5L50.75 93.5L51.00 91.7L51.25 88.9L51.50 85.0L51.75 80.8L52.00 78.4L52.25 79.8L52.50 83.8L52.75 87.9L53.00 91.1L53.25 93.1L53.50 94.3L53.75 95.0L54.00 95.4L54.25 95.7L54.50 95.9L54.75 96.0L55.00 96.1L55.25 96.2L55.50 96.3L55.75 96.3L56.00 96.4L56.25 96.4L56.50 96.5L56.75 96.5L57.00 96.5L57.25 96.6L57.50 96.6L57.75 96.6L58.00 96.6L58.25 96.7L58.50 96.7L58.75 96.7L59.00 96.7L59.25 96.7L59.50 96.7L59.75 96.7L60.00 96.7L60.25 96.8L60.50 96.8L60.75 96.8L61.00 96.8L61.25 96.8L61.50 96.8L61.75 96.8L62.00 96.8L62.25 96.8L62.50 96.8L62.75 96.8L63.00 96.8L63.25 96.8L63.50 96.9L63.75 96.9L64.00 96.9L64.25 96.9L64.50 96.9L64.75 96.9L65.00 96.9L65.25 96.9L65.50 96.9L65.75 96.9L66.00 96.9L66.25 96.9L66.50 96.9L66.75 96.9L67.00 96.9L67.25 96.8L67.50 96.8L67.75 96.8L68.00 96.8L68.25 96.8L68.50 96.8L68.75 96.7L69.00 96.7L69.25 96.6L69.50 96.6L69.75 96.5L70.00 96.3L70.25 96.1L70.50 95.7L70.75 95.1L71.00 94.0L71.25 92.4L71.50 90.3L71.75 88.5L72.00 87.8L72.25 89.0L72.50 91.0L72.75 92.9L73.00 94.3L73.25 95.2L73.50 95.7L73.75 96.0L74.00 96.2L74.25 96.3L74.50 96.3L74.75 96.3L75.00 96.3L75.25 96.2L75.50 96.2L75.75 96.1L76.00 95.9L76.25 95.8L76.50 95.5L76.75 95.1L77.00 94.5L77.25 93.4L77.50 91.5L77.75 88.4L78.00 83.7L78.25 77.8L78.50 72.2L78.75 69.8L79.00 72.6L79.25 78.5L79.50 84.3L79.75 88.8L80.00 91.7L80.25 93.5L80.50 94.6L80.75 95.2L81.00 95.6L81.25 95.9L81.50 96.1L81.75 96.2L82.00 96.3L82.25 96.4L82.50 96.5L82.75 96.6L83.00 96.6L83.25 96.6L83.50 96.6L83.75 96.7L84.00 96.7L84.25 96.7L84.50 96.6L84.75 96.6L85.00 96.6L85.25 96.5L85.50 96.5L85.75 96.4L86.00 96.3L86.25 96.1L86.50 96.0L86.75 95.8L87.00 95.5L87.25 95.1L87.50 94.5L87.75 93.6L88.00 92.0L88.25 89.3L88.50 84.9L88.75 78.7L89.00 71.0L89.25 63.7L89.50 60.9L89.75 64.7L90.00 72.3L90.25 79.9L90.50 85.8L90.75 89.9L91.00 92.4L91.25 93.8L91.50 94.7L91.75 95.3L92.00 95.7L92.25 96.0L92.50 96.2L92.75 96.4L93.00 96.5L93.25 96.6L93.50 96.7L93.75 96.8L94.00 96.9L94.25 97.0L94.50 97.0L94.75 97.1L95.00 97.1L95.25 97.1L95.50 97.2L95.75 97.2L96.00 97.2L96.25 97.2L96.50 97.3L96.75 97.3L97.00 97.3L97.25 97.3L97.50 97.3L97.75 97.4L98.00 97.4L98.25 97.4L98.50 97.4L98.75 97.4L99.00 97.4L99.25 97.4L99.50 97.4L99.75 97.4L100.00 97.4"/></svg><svg class="w2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 93.5L0.25 93.5L0.50 93.5L0.75 93.6L1.00 93.6L1.25 93.6L1.50 93.6L1.75 93.5L2.00 93.5L2.25 93.5L2.50 93.4L2.75 93.3L3.00 93.0L3.25 92.6L3.50 91.7L3.75 90.3L4.00 88.6L4.25 87.0L4.50 86.9L4.75 88.3L5.00 90.1L5.25 91.6L5.50 92.6L5.75 93.2L6.00 93.5L6.25 93.7L6.50 93.8L6.75 93.9L7.00 94.0L7.25 94.1L7.50 94.1L7.75 94.2L8.00 94.2L8.25 94.2L8.50 94.3L8.75 94.3L9.00 94.3L9.25 94.4L9.50 94.4L9.75 94.4L10.00 94.4L10.25 94.5L10.50 94.5L10.75 94.5L11.00 94.5L11.25 94.5L11.50 94.6L11.75 94.6L12.00 94.6L12.25 94.6L12.50 94.6L12.75 94.7L13.00 94.7L13.25 94.7L13.50 94.7L13.75 94.7L14.00 94.8L14.25 94.8L14.50 94.8L14.75 94.8L15.00 94.8L15.25 94.8L15.50 94.8L15.75 94.9L16.00 94.9L16.25 94.9L16.50 94.9L16.75 94.9L17.00 94.9L17.25 94.9L17.50 95.0L17.75 95.0L18.00 95.0L18.25 95.0L18.50 95.0L18.75 95.0L19.00 95.0L19.25 95.0L19.50 95.0L19.75 95.0L20.00 95.0L20.25 95.0L20.50 95.0L20.75 95.0L21.00 95.0L21.25 95.0L21.50 95.0L21.75 95.0L22.00 95.0L22.25 95.0L22.50 95.0L22.75 94.9L23.00 94.9L23.25 94.9L23.50 94.8L23.75 94.7L24.00 94.6L24.25 94.5L24.50 94.4L24.75 94.2L25.00 93.9L25.25 93.5L25.50 92.8L25.75 91.5L26.00 89.2L26.25 85.4L26.50 79.7L26.75 73.1L27.00 68.4L27.25 69.6L27.50 75.6L27.75 82.1L28.00 87.1L28.25 90.3L28.50 92.1L28.75 93.1L29.00 93.7L29.25 94.0L29.50 94.3L29.75 94.4L30.00 94.6L30.25 94.7L30.50 94.7L30.75 94.8L31.00 94.8L31.25 94.8L31.50 94.8L31.75 94.8L32.00 94.8L32.25 94.7L32.50 94.7L32.75 94.6L33.00 94.5L33.25 94.4L33.50 94.2L33.75 94.0L34.00 93.8L34.25 93.4L34.50 93.0L34.75 92.5L35.00 91.8L35.25 90.9L35.50 89.5L35.75 87.3L36.00 83.4L36.25 76.2L36.50 64.2L36.75 46.2L37.00 24.3L37.25 7.1L37.50 7.8L37.75 25.7L38.00 47.5L38.25 65.0L38.50 76.6L38.75 83.4L39.00 86.9L39.25 88.7L39.50 89.3L39.75 89.1L40.00 88.1L40.25 87.0L40.50 86.6L40.75 87.7L41.00 89.6L41.25 91.5L41.50 92.9L41.75 93.8L42.00 94.3L42.25 94.7L42.50 94.9L42.75 95.1L43.00 95.3L43.25 95.4L43.50 95.5L43.75 95.6L44.00 95.6L44.25 95.7L44.50 95.8L44.75 95.8L45.00 95.8L45.25 95.9L45.50 95.9L45.75 95.9L46.00 96.0L46.25 96.0L46.50 96.0L46.75 96.0L47.00 96.0L47.25 96.0L47.50 96.0L47.75 96.0L48.00 96.0L48.25 96.0L48.50 96.0L48.75 95.9L49.00 95.9L49.25 95.8L49.50 95.7L49.75 95.5L50.00 95.3L50.25 95.0L50.50 94.5L50.75 93.5L51.00 91.7L51.25 88.9L51.50 85.0L51.75 80.8L52.00 78.4L52.25 79.8L52.50 83.8L52.75 87.9L53.00 91.1L53.25 93.1L53.50 94.3L53.75 95.0L54.00 95.4L54.25 95.7L54.50 95.9L54.75 96.0L55.00 96.1L55.25 96.2L55.50 96.3L55.75 96.3L56.00 96.4L56.25 96.4L56.50 96.5L56.75 96.5L57.00 96.5L57.25 96.6L57.50 96.6L57.75 96.6L58.00 96.6L58.25 96.7L58.50 96.7L58.75 96.7L59.00 96.7L59.25 96.7L59.50 96.7L59.75 96.7L60.00 96.7L60.25 96.8L60.50 96.8L60.75 96.8L61.00 96.8L61.25 96.8L61.50 96.8L61.75 96.8L62.00 96.8L62.25 96.8L62.50 96.8L62.75 96.8L63.00 96.8L63.25 96.8L63.50 96.9L63.75 96.9L64.00 96.9L64.25 96.9L64.50 96.9L64.75 96.9L65.00 96.9L65.25 96.9L65.50 96.9L65.75 96.9L66.00 96.9L66.25 96.9L66.50 96.9L66.75 96.9L67.00 96.9L67.25 96.8L67.50 96.8L67.75 96.8L68.00 96.8L68.25 96.8L68.50 96.8L68.75 96.7L69.00 96.7L69.25 96.6L69.50 96.6L69.75 96.5L70.00 96.3L70.25 96.1L70.50 95.7L70.75 95.1L71.00 94.0L71.25 92.4L71.50 90.3L71.75 88.5L72.00 87.8L72.25 89.0L72.50 91.0L72.75 92.9L73.00 94.3L73.25 95.2L73.50 95.7L73.75 96.0L74.00 96.2L74.25 96.3L74.50 96.3L74.75 96.3L75.00 96.3L75.25 96.2L75.50 96.2L75.75 96.1L76.00 95.9L76.25 95.8L76.50 95.5L76.75 95.1L77.00 94.5L77.25 93.4L77.50 91.5L77.75 88.4L78.00 83.7L78.25 77.8L78.50 72.2L78.75 69.8L79.00 72.6L79.25 78.5L79.50 84.3L79.75 88.8L80.00 91.7L80.25 93.5L80.50 94.6L80.75 95.2L81.00 95.6L81.25 95.9L81.50 96.1L81.75 96.2L82.00 96.3L82.25 96.4L82.50 96.5L82.75 96.6L83.00 96.6L83.25 96.6L83.50 96.6L83.75 96.7L84.00 96.7L84.25 96.7L84.50 96.6L84.75 96.6L85.00 96.6L85.25 96.5L85.50 96.5L85.75 96.4L86.00 96.3L86.25 96.1L86.50 96.0L86.75 95.8L87.00 95.5L87.25 95.1L87.50 94.5L87.75 93.6L88.00 92.0L88.25 89.3L88.50 84.9L88.75 78.7L89.00 71.0L89.25 63.7L89.50 60.9L89.75 64.7L90.00 72.3L90.25 79.9L90.50 85.8L90.75 89.9L91.00 92.4L91.25 93.8L91.50 94.7L91.75 95.3L92.00 95.7L92.25 96.0L92.50 96.2L92.75 96.4L93.00 96.5L93.25 96.6L93.50 96.7L93.75 96.8L94.00 96.9L94.25 97.0L94.50 97.0L94.75 97.1L95.00 97.1L95.25 97.1L95.50 97.2L95.75 97.2L96.00 97.2L96.25 97.2L96.50 97.3L96.75 97.3L97.00 97.3L97.25 97.3L97.50 97.3L97.75 97.4L98.00 97.4L98.25 97.4L98.50 97.4L98.75 97.4L99.00 97.4L99.25 97.4L99.50 97.4L99.75 97.4L100.00 97.4"/></svg></span><svg class="nl-hex" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="4.2" fill="currentColor"/></svg><span class="nl-t"><b><span class="ar">افتح <bdi>NanoLab</bdi> أونلاين</span><span class="en">Open NanoLab Online</span></b><small><span class="ar">دون تنزيل</span><span class="en">Nothing to install</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          <a class="nl-more" href="nanolab.html"><span class="ar">نسخة <bdi>Windows</bdi> وصور البرنامج</span><span class="en">Windows version and screenshots</span></a>
+        </div>
+      </div>
+      <figure class="scan">
+        <canvas id="scanCv" role="img" aria-label="مثال: نمط حيود أشعة سينية لأكسيد الحديد Fe₃O₄ مع قرائن القمم — Example: an X-ray diffraction pattern of Fe₃O₄ with indexed peaks"></canvas>
+        <figcaption><span><span class="ar">مثال: نمط <bdi dir="ltr">XRD</bdi> لجسيمات <bdi dir="ltr">Fe₃O₄</bdi></span><span class="en">Example: XRD pattern of Fe₃O₄ particles</span></span>
+          <span class="scan-r"><bdi dir="ltr">2θ = 35.4°</bdi><bdi dir="ltr">d₃₁₁ = 2.53 Å</bdi><bdi dir="ltr">D ≈ 12 nm</bdi></span></figcaption>
+      </figure>
+      <ul class="tech" dir="ltr"><li>XRD</li><li>FTIR</li><li>UV-Vis</li><li>Raman</li><li>XPS</li><li>SEM</li><li>AFM</li><li>DLS</li><li>TGA</li><li>VSM</li><li>Mössbauer</li><li>CV · EIS · GCD</li></ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6. reading -->
+  <section class="read" id="articles" aria-labelledby="readT">
+    <div class="wrap read-grid">
+      <div><header class="sh sm"><h2 id="readT"><span class="ar">مقالات</span><span class="en">Articles</span></h2><a href="articles.html"><span class="ar">كل المقالات</span><span class="en">All articles</span></a></header><div class="read-a" id="latestArticles"></div></div>
+      <div><header class="sh sm"><h2><span class="ar">أحدث الملفات</span><span class="en">Latest files</span></h2><a href="lectures.html"><span class="ar">كل الملفات</span><span class="en">All files</span></a></header><div id="latestFiles"></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="rail" id="rail" aria-hidden="true" hidden><div class="rail-t"></div><b id="railV">1 m</b></div>
+
+<script src="data/content.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
-  if (window.NANOLAB) location.replace(window.NANOLAB.replace(/\/+$/, '') + '/');
-  else document.getElementById('t').innerHTML = 'سيتوفر NanoLab أونلاين قريباً. <a href="../nanolab.html">العودة</a>';
+// Magnetite, Fe3O4: space group Fd-3m (origin 2), a = 8.396 Å, oxygen at u = 0.2549. Used by the page and by the build check.
+// Types: 0 = tetrahedral iron, 1 = octahedral iron, 2 = oxygen. Positions in ångström.
+const MAG_A = 8.396;
+function magnetiteCell() {
+  const u = 0.2549, F = [[0, 0, 0], [0, .5, .5], [.5, 0, .5], [.5, .5, 0]];
+  const base = [
+    [.125, .125, .125, 0], [.875, .375, .375, 0],
+    [.5, .5, .5, 1], [.25, .75, 0, 1], [.75, 0, .25, 1], [0, .25, .75, 1],
+    [u, u, u, 2], [.75 - u, .25 - u, u + .5, 2], [.25 - u, u + .5, .75 - u, 2], [u + .5, .75 - u, .25 - u, 2],
+    [u + .75, u + .25, .5 - u, 2], [-u, -u, -u, 2], [u + .25, .5 - u, u + .75, 2], [.5 - u, u + .75, u + .25, 2],
+  ];
+  const out = [], w = (x) => ((x % 1) + 1) % 1;
+  for (const b of base) for (const f of F) out.push([w(b[0] + f[0]), w(b[1] + f[1]), w(b[2] + f[2]), b[3]]);
+  return out;
+}
+/** every atom of the crystal for which keep(x, y, z) is true, x y z in ångström from the centre of a cell */
+function magnetite(R, keep) {
+  const cell = magnetiteCell(), n = Math.ceil(R / MAG_A) + 1, out = [];
+  for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) for (let k = -n; k <= n; k++) for (const c of cell) {
+    const x = (i + c[0] - .5) * MAG_A, y = (j + c[1] - .5) * MAG_A, z = (k + c[2] - .5) * MAG_A;
+    if (keep(x, y, z)) out.push([x, y, z, c[3]]);
+  }
+  return out;
+}
+// Cu Kα1 powder pattern of magnetite: d from a, relative intensities of the reference card (19-0629)
+const XRD_L = 1.5406;
+const XRD = [[1, 1, 1, 8], [2, 2, 0, 30], [3, 1, 1, 100], [2, 2, 2, 8], [4, 0, 0, 20], [4, 2, 2, 10], [5, 1, 1, 30], [4, 4, 0, 40]].map(([h, k, l, I]) => {
+  const d = MAG_A / Math.hypot(h, k, l); return { hkl: `${h}${k}${l}`, I, d, tt: 2 * Math.asin(XRD_L / (2 * d)) * 180 / Math.PI };
+});
+/** intensity at 2θ (0…1): peaks broadened as for 12 nm crystallites (Scherrer, K = 0.9) on a falling background */
+function xrdAt(tt) {
+  let s = 0;
+  for (const p of XRD) { const w = .9 * XRD_L / (120 * Math.cos(p.tt * Math.PI / 360)) * 180 / Math.PI, x = (tt - p.tt) / (w / 2); s += p.I / 100 * (.6 / (1 + x * x) + .4 * Math.exp(-.693 * x * x)); }
+  return s + .05 * Math.exp(-(tt - 15) / 22);
+}
+// Omar Yousef — home page. Everything here only adds to the page: without it every text, link and image is already there.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement, rtl = () => html.dir === 'rtl', ar = () => html.lang === 'ar';
+  const t = (a, e) => `<span class="ar">${a}</span><span class="en">${e}</span>`;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, sm = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+  const DPR = () => Math.min(1.75, devicePixelRatio || 1);
+  const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+  // ================================================================ motion: full, calm (Windows asks for less motion), off
+  const calmPref = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let saved = null; try { saved = localStorage.getItem('oyMotion'); } catch { /* private mode */ }
+  let M = saved === 'full' || saved === 'off' ? saved : calmPref ? 'calm' : 'full';
+  const onMode = [], mBtn = $('#motionBtn');
+  function setMode(m, keep) {
+    M = m; html.dataset.m = m; if (keep) try { localStorage.setItem('oyMotion', m); } catch { /* */ }
+    mBtn.hidden = false; mBtn.querySelector('path').setAttribute('d', m === 'full' ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+    mBtn.querySelector('span').innerHTML = m === 'full' ? t('أوقف الحركة', 'Stop motion') : m === 'calm' ? t('شغّل الحركة كاملة', 'Full motion') : t('شغّل الحركة', 'Start motion');
+    onMode.forEach((f) => f());
+  }
+  mBtn.addEventListener('click', () => setMode(M === 'full' ? 'off' : 'full', true));
+
+  /** a loop that runs only while its element is on screen, the tab is visible and motion is allowed */
+  function stage(el, draw, margin = '0px') {
+    let seen = !('IntersectionObserver' in window), raf = 0, last = 0;
+    const f = (now) => { raf = 0; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; draw(dt, now / 1000); kick(); };
+    const kick = () => { if (!raf && seen && !document.hidden && M !== 'off') raf = requestAnimationFrame(f); else if (!raf) last = 0; };
+    if (!seen) new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) draw(0, performance.now() / 1000); kick(); }, { rootMargin: margin }).observe(el);
+    document.addEventListener('visibilitychange', kick); onMode.push(() => { if (seen) draw(0, performance.now() / 1000); kick(); });
+    return { kick, once: () => { if (!raf) requestAnimationFrame((n) => draw(0, n / 1000)); } };
+  }
+
+  // ---------------------------------------------------------------- shaded spheres, drawn once at several depths
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, u) => a.map((x, i) => Math.round(lerp(x, b[i], u))), css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const BG = hex('#07131B');
+  function sphere(color, r, fade = 0) {
+    const s = Math.max(4, Math.ceil(r * 2 + 2)), c = document.createElement('canvas'); c.width = c.height = s;
+    const x = c.getContext('2d'), m = s / 2, base = hex(color), g = x.createRadialGradient(m - r * .36, m - r * .4, r * .05, m, m, r);
+    g.addColorStop(0, css(mix(mix(base, [255, 255, 255], .72), BG, fade))); g.addColorStop(.32, css(mix(base, BG, fade)));
+    g.addColorStop(.78, css(mix(mix(base, [6, 10, 16], .5), BG, fade))); g.addColorStop(1, css(mix(mix(base, [6, 10, 16], .74), BG, fade)));
+    x.fillStyle = g; x.beginPath(); x.arc(m, m, r, 0, 7); x.fill(); return c;
+  }
+  function glow(color, r) {
+    const c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2); const x = c.getContext('2d'), b = hex(color), g = x.createRadialGradient(r, r, 0, r, r, r);
+    g.addColorStop(0, css(b, .8)); g.addColorStop(.25, css(b, .3)); g.addColorStop(1, css(b, 0)); x.fillStyle = g; x.fillRect(0, 0, 2 * r, 2 * r); return c;
+  }
+  const FE1 = '#FFAA76', FE2 = '#D8683A', OX = '#5FD3C2', NA = '#FFC93C', C6 = '#8794A0';
+
+  // ================================================================ 1. hero: the crystal around the photo, the name in atoms
+  (() => {
+    const hero = $('.h-hero'), cv = $('#atoms'), ctx = cv.getContext('2d'), h1 = $('#heroName'), photo = $('#photo'); if (!ctx) return;
+    // a truncated octahedron, the habit of magnetite crystals; the inside is left open for the photo
+    const RO = 19.2, ATOMS = magnetite(RO + 2, (x, y, z) => { const X = Math.abs(x), Y = Math.abs(y), Z = Math.abs(z); return X + Y + Z <= RO * 1.42 && Math.max(X, Y, Z) <= RO * .93 && x * x + y * y + z * z > 81; });
+    const LV = 7, ZR = RO;
+    let W = 0, H = 0, d = 1, k = 1, cx = 0, cy = 0, Rp = 0, spr = [], naG, naS, yaw = .55, px = 0, py = 0, tx = 0, ty = 0;
+    let N = [], nm = null, sc = 6, nSpr = [], born = -1, rest = null, inkBox = null, ptr = { x: -1e4, y: -1e4, on: false }, live = false;
+    const order = ATOMS.map((_, i) => i), P = new Float32Array(ATOMS.length * 4);
+    function size() {
+      d = DPR(); W = hero.clientWidth; H = hero.clientHeight; if (!W || !H) return false;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      const h = hero.getBoundingClientRect(), p = photo.getBoundingClientRect(); Rp = p.width / 2; cx = p.left - h.left + Rp; cy = p.top - h.top + Rp;
+      k = Rp * 1.52 / RO;                                                           // pixels per ångström
+      const bar = $('#heroBar'); if (bar) bar.style.width = (10 * k).toFixed(1) + 'px';   // the bar under the photo is one nanometre at this scale
+      spr = [[FE1, .98], [FE2, .98], [OX, .74]].map(([c, r]) => Array.from({ length: LV }, (_, i) => sphere(c, r * k * d, (1 - i / (LV - 1)) * .8)));
+      naG = glow(NA, 3.2 * k * d); naS = sphere(NA, .86 * k * d);
+      return true;
+    }
+    function crystal(time) {
+      const a = yaw + px * .5, b = .42 + py * .35, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), D = RO * 6.5;
+      for (let i = 0; i < ATOMS.length; i++) {
+        const q = ATOMS[i], x = q[0] * ca + q[2] * sa, z0 = -q[0] * sa + q[2] * ca, y = q[1] * cb - z0 * sb, z = q[1] * sb + z0 * cb, f = D / (D - z), j = i * 4;
+        P[j] = cx + x * k * f; P[j + 1] = cy + y * k * f; P[j + 2] = z; P[j + 3] = f;
+      }
+      order.sort((i, j) => P[i * 4 + 2] - P[j * 4 + 2]);
+      const ions = Array.from({ length: 6 }, (_, i) => { const w = .21 + i * .035, f = time * w + i * 2.1, r = RO * (1.02 + .1 * Math.sin(time * .3 + i)), inc = .5 + i * .5; return [r * Math.cos(f), r * Math.sin(f) * Math.sin(inc), r * Math.sin(f) * Math.cos(inc)]; }).sort((m, n) => m[2] - n[2]);
+      let ii = 0; const ion = (q) => { const s = naG.width / d, S = naS.width / d, X = cx + q[0] * k, Y = cy + q[1] * k; if (q[2] < 0 && Math.hypot(X - cx, Y - cy) < Rp * .98) return; ctx.globalAlpha = q[2] < 0 ? .55 : 1; ctx.drawImage(naG, X - s / 2, Y - s / 2, s, s); ctx.drawImage(naS, X - S / 2, Y - S / 2, S, S); ctx.globalAlpha = 1; };
+      for (const i of order) {
+        const j = i * 4, X = P[j], Y = P[j + 1], z = P[j + 2]; while (ii < 6 && ions[ii][2] < z) ion(ions[ii++]);
+        // behind the photo: hidden by it. In front: an opening around the face, so only the lower edge of the photo sits inside the crystal
+        const dx = X - cx, dy = Y - cy; let s = 1;
+        if (z < 0) { if (dx * dx + dy * dy < Rp * Rp * .93) continue; }
+        else { const e = Math.hypot(dx / (Rp * .99), (dy + Rp * .12) / (Rp * .97)); if (e < 1) continue; s = clamp((e - 1) * 9 + .35, 0, 1); }
+        const T = ATOMS[i][3], im = spr[T][clamp(Math.round((z / ZR + 1) / 2 * (LV - 1)), 0, LV - 1)], w = im.width / d * P[j + 3] * s; ctx.drawImage(im, X - w / 2, Y - w / 2, w, w);
+      }
+      while (ii < 6) ion(ions[ii++]);
+    }
+
+    // ---------------------------------------------------------------- the name: atoms placed on the sites of a hexagonal surface
+    function name(from) {
+      const vis = h1.querySelector(ar() ? '.ar' : '.en'), st = getComputedStyle(h1), fs = parseFloat(st.fontSize), hr = hero.getBoundingClientRect(), r = vis.getBoundingClientRect(), text = vis.textContent.trim(); if (!r.width) return;
+      sc = clamp(fs / 18.5, 3.1, 9.2); const pad = sc * 2, ow = Math.ceil(r.width + pad * 2), oh = Math.ceil(r.height + pad * 2), oc = document.createElement('canvas'), q = 2; oc.width = ow * q; oc.height = oh * q;
+      const o = oc.getContext('2d', { willReadFrequently: true }); o.scale(q, q); o.font = `700 ${fs}px ${st.fontFamily}`; o.direction = html.dir; o.textAlign = 'center'; o.textBaseline = 'alphabetic'; if ('letterSpacing' in o && st.letterSpacing !== 'normal') o.letterSpacing = st.letterSpacing;
+      const m = o.measureText(text), y0 = oh / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2; o.fillText(text, ow / 2, y0);
+      const data = o.getImageData(0, 0, oc.width, oc.height).data, cover = (x, y) => { let c = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const X = Math.round((x + i * sc * .2) * q), Y = Math.round((y + j * sc * .2) * q); if (X >= 0 && Y >= 0 && X < oc.width && Y < oc.height) c += data[(Y * oc.width + X) * 4 + 3]; } return c / 6375; };
+      const ox = r.left - hr.left - pad, oy = r.top - hr.top - pad, sites = [], bare = [], key = new Map(), dy = sc * .8660254; let row = 0;
+      for (let y = 0; y < oh; y += dy, row++) for (let x = (row & 1) * sc / 2, c = 0; x < ow; x += sc, c++) { if (cover(x, y) > .46) { key.set(row + ',' + c, sites.length); sites.push({ x: ox + x, y: oy + y, row, c, g: -1 }); } else bare.push([ox + x, oy + y]); }
+      // connected groups of atoms: the small ones are the dots of the letters, written in copper
+      let g = 0; const sizes = []; sites.forEach((s) => { if (s.g >= 0) return; const q2 = [s]; s.g = g; let n = 0; while (q2.length) { const u = q2.pop(); n++; const o2 = u.row & 1 ? 0 : -1; for (const [a, b] of [[0, 1], [0, -1], [1, o2], [1, o2 + 1], [-1, o2], [-1, o2 + 1]]) { const i = key.get((u.row + a) + ',' + (u.c + b)); if (i !== undefined && sites[i].g < 0) { sites[i].g = g; q2.push(sites[i]); } } } sizes[g++] = n; });
+      const big = Math.max(...sizes), old = N; N = sites.map((s) => ({ hx: s.x, hy: s.y, x: s.x, y: s.y, vx: 0, vy: 0, dot: sizes[s.g] < big * .16 && ar() ? 1 : 0, sx: 0, sy: 0, dl: 0, ph: 0 }));
+      nSpr = [sphere('#F2E6D2', sc * .54 * d), sphere(FE1, sc * .6 * d)];
+      inkBox = [ox, oy, ow, oh];
+      nm = document.createElement('canvas'); nm.width = Math.ceil((ow + 240) * d); nm.height = Math.ceil((oh + 160) * d); const b = nm.getContext('2d'); b.setTransform(d, 0, 0, d, 0, 0);
+      const mx = ow / 2 + 120, my = oh / 2 + 80; b.fillStyle = 'rgba(190,220,225,1)';                          // the bare surface around the letters, fading out
+      for (let y = 0, rw = 0; y < oh + 160; y += dy, rw++) for (let x = (rw & 1) * sc / 2; x < ow + 240; x += sc) { const e = Math.hypot((x - mx) / mx, (y - my) / my), al = .13 * (1 - e * e); if (al <= .008) continue; b.globalAlpha = al; b.beginPath(); b.arc(x + ((120 - pad) % sc), y + ((80 - pad) % dy), Math.max(.55, sc * .11), 0, 7); b.fill(); } b.globalAlpha = 1;
+      rest = null; hero.classList.add('lit');
+      if (M === 'full' && from) {
+        const mid = ox + ow / 2; N.forEach((p, i) => { const s = from === 'old' && old.length ? old[(i * 7) % old.length] : null; if (s) { p.sx = s.x; p.sy = s.y; } else { const a = Math.random() * 6.283, rr = Rp * (1.05 + Math.random() * .45); p.sx = cx + rr * Math.cos(a); p.sy = cy + rr * Math.sin(a); } p.dl = s ? Math.random() * .25 : .1 + Math.abs(p.hx - (cx > mid ? ox + ow : ox)) / ow * .8 + Math.random() * .25; p.ph = (Math.random() - .5) * (s ? 40 : 170); }); born = -2;
+      } else born = -1;
+    }
+    function bake() { rest = document.createElement('canvas'); rest.width = nm.width; rest.height = nm.height; const b = rest.getContext('2d'); b.drawImage(nm, 0, 0); b.setTransform(d, 0, 0, d, -(inkBox[0] - 120) * d, -(inkBox[1] - 80) * d); for (const p of N) { const im = nSpr[p.dot], w = im.width / d; b.drawImage(im, p.hx - w / 2, p.hy - w / 2, w, w); } }
+    function drawName(dt, time) {
+      if (!nm) return; const X = inkBox[0] - 120, Y = inkBox[1] - 80;
+      if (born === -2) born = time;
+      const el = born >= 0 ? time - born : 9, fly = born >= 0 && el < 2.4; if (born >= 0 && !fly) born = -1;
+      const near = ptr.on && M === 'full' && ptr.x > inkBox[0] - 80 && ptr.x < inkBox[0] + inkBox[2] + 80 && ptr.y > inkBox[1] - 80 && ptr.y < inkBox[1] + inkBox[3] + 80;
+      if (!fly && !near && !live) { if (!rest) bake(); ctx.drawImage(rest, X, Y, rest.width / d, rest.height / d); return; }
+      ctx.drawImage(nm, X, Y, nm.width / d, nm.height / d); live = false;
+      const R = Math.max(54, sc * 9);
+      for (const p of N) {
+        let x = p.hx, y = p.hy;
+        if (fly) { const u = clamp((el - p.dl) / 1.15), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; x = lerp(p.sx, p.hx, e); y = lerp(p.sy, p.hy, e) + Math.sin(e * 3.1416) * p.ph; p.x = x; p.y = y; }
+        else {
+          let gx = p.hx, gy = p.hy; if (near) { const a = p.hx - ptr.x, b = p.hy - ptr.y, l = Math.hypot(a, b); if (l < R) { const f = (1 - l / R) ** 2 * R * .62 / (l || 1); gx += a * f; gy += b * f; } }
+          p.vx = (p.vx + (gx - p.x) * 190 * dt) * Math.exp(-13 * dt); p.vy = (p.vy + (gy - p.y) * 190 * dt) * Math.exp(-13 * dt); p.x += p.vx * dt; p.y += p.vy * dt; x = p.x; y = p.y;
+          if (Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) > .25 || Math.abs(p.vx) + Math.abs(p.vy) > 3) live = true;
+        }
+        const im = nSpr[p.dot], w = im.width / d; ctx.drawImage(im, x - w / 2, y - w / 2, w, w);
+      }
+    }
+    let slow = 0, seenF = 0;
+    const S = stage(hero, (dt, time) => {
+      if (!W) return; const t0 = performance.now();
+      px += (tx - px) * Math.min(1, dt * 4); py += (ty - py) * Math.min(1, dt * 4); if (M !== 'off') yaw += dt * (M === 'full' ? .16 : .07);
+      ctx.clearRect(0, 0, W + 2, H + 2); crystal(time); drawName(dt, time);
+      if (dt && seenF < 60) { seenF++; slow += performance.now() - t0; if (seenF === 60 && slow / 60 > 14 && d > 1) { cap = 1; refit(); } }   // a slow machine gets a lighter picture
+    });
+    let cap = 2; const fit = (from) => { if (size()) { if (cap < d) { d = 1; cv.width = W; cv.height = H; ctx.setTransform(1, 0, 0, 1, 0, 0); } name(from); S.once(); S.kick(); } };
+    let rt; const refit = () => { clearTimeout(rt); rt = setTimeout(() => fit(false), 140); };
+    hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top, on: true }; if (M === 'full') { tx = (ptr.x / W - .5); ty = (ptr.y / H - .5); } }, { passive: true });
+    hero.addEventListener('pointerleave', () => { ptr.on = false; tx = ty = 0; });
+    const F = document.fonts ? Promise.race([document.fonts.load('700 100px "IBM Plex Sans Arabic"', 'عمر Omar').then(() => document.fonts.ready), new Promise((r) => setTimeout(r, 1800))]) : Promise.resolve();
+    F.then(() => { fit('crystal'); let w0 = hero.clientWidth, h0 = hero.clientHeight; new ResizeObserver(() => { if (hero.clientWidth !== w0 || Math.abs(hero.clientHeight - h0) > 2) { w0 = hero.clientWidth; h0 = hero.clientHeight; refit(); } }).observe(hero); document.fonts?.addEventListener?.('loadingdone', refit); });
+    addEventListener('oy:lang', () => requestAnimationFrame(() => fit('old')));
+  })();
+
+  // ================================================================ 2. the bench: five strips, the open one runs
+  (() => {
+    const box = $('#strips'), items = $$('.strip', box), eng = {}, IDS = Object.fromEntries(items.map((s) => [s.id, s.dataset.lab])), narrow = matchMedia('(max-width: 860px)');
+    let active = 'ns', loading = null, inView = false;
+    const item = (k) => items.find((s) => s.dataset.lab === k);
+    const measure = () => { if (!narrow.matches) box.style.setProperty('--sw', Math.max(320, box.clientWidth - 4 * 90) + 'px'); };   // the open width is fixed first, so the drawing is not resized while the strips move
+    const load = () => loading || (loading = new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/js/previews.js'; s.onload = () => { res(); run(); }; s.onerror = res; document.body.append(s); }));
+    const ensure = (k) => { if (!window.OYPreviews) return null; return eng[k] || (eng[k] = window.OYPreviews[k]($('canvas', item(k)), false)); };
+    function run() { for (const k in eng) if (k !== active) eng[k].stop(); const e = ensure(active); if (!e) return; if (inView && !document.hidden && M !== 'off') e.start(); else e.stop(); }
+    function select(k) { active = k; items.forEach((s) => { const on = s.dataset.lab === k; s.classList.toggle('on', on); $('.st-tab', s).setAttribute('aria-expanded', on); }); run(); }
+    items.forEach((s) => $('.st-tab', s).addEventListener('click', () => { load(); select(s.dataset.lab); }));
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-act]'); if (!b) return; await load(); const s = b.closest('.strip'), en = ensure(s.dataset.lab); if (!en) return;
+      const out = en.act(b.dataset.act, b); if (out) $('.st-a', s).innerHTML = out; if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', en.pressed ? en.pressed(b.dataset.act) : 'false'); run();
+    });
+    addEventListener('oy:reading', (e) => { const s = item(e.detail.lab); if (s && s.classList.contains('on')) $(e.detail.slot === 'r' ? '.st-r' : '.st-a', s).innerHTML = e.detail.html; });
+    if ('IntersectionObserver' in window) { new IntersectionObserver((es) => { if (es[0].isIntersecting) load(); }, { rootMargin: '600px 0px' }).observe(box); new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; run(); }).observe(box); } else { inView = true; load(); }
+    document.addEventListener('visibilitychange', run); onMode.push(run); addEventListener('resize', measure); measure();
+    const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)), k = IDS[id]; if (k) { load(); select(k); requestAnimationFrame(() => item(k).scrollIntoView({ block: 'start' })); } };
+    fromHash(); addEventListener('hashchange', fromHash);
+  })();
+
+  // ================================================================ 3. the zoom: one drawing, from a coin cell (2 cm) to the atoms (2 Å). Lengths in metres.
+  let zoomW = null;
+  (() => {
+    const sec = $('#research'), st = $('.z-stage', sec), cv = $('#zoomCv'), ctx = cv.getContext('2d'), steps = $$('.z-step', sec), bar = $('#zBar'); if (!ctx) return;
+    const um = 1e-6, nm = 1e-9, A = 1e-10, rnd = rng(7), IO = Array.from({ length: 30 }, () => [rnd(), rnd(), .7 + rnd() * .6]);
+    const VW = [.036, .025, 185 * um, 210 * nm, 25 * nm, 2.3 * nm].map(Math.log10), LS = [.03, .02, 1e-4, 1e-7, 1e-8, 2e-10].map(Math.log10);   // the width of the view at each station, and the size named beside it
+    let W = 0, H = 0, d = 1, cx = 0, cy = 0, ref = 1, lw = VW[0], goal = VW[0], tiles = null, big = null, atoms = null, S;
+    const PR = 6 * nm, PC = [-5.55 * nm, -.9 * nm];                                    // the particle we end on: 12 nm across; the focus (0,0) is on its surface
+    const vis = (w, a, b, c, e) => Math.min(a ? sm((Math.log10(a) - w) / (Math.log10(a) - Math.log10(b))) : 1, c ? 1 - sm((Math.log10(c) - w) / (Math.log10(c) - Math.log10(e))) : 1);   // fades in from view a to b, out from c to e
+    function make() {
+      const T = {}, mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+      const balls = (c, x, w, h, n, r0, r1, cols, wrapY) => { const sp = cols.map((q) => sphere(q[0], 40, q[1])); for (let i = 0; i < n; i++) { const r = lerp(r0, r1, rnd() ** 1.6), X = rnd() * w, Y = wrapY ? rnd() * h : r * .6 + rnd() * (h - r * 1.2), im = sp[Math.floor(rnd() * sp.length)]; for (const a of [-w, 0, w]) for (const b of wrapY ? [-h, 0, h] : [0]) if (X + a > -r && X + a < w + r && Y + b > -r && Y + b < h + r) x.drawImage(im, X + a - r, Y + b - r, r * 2, r * 2); } };
+      let c, x;
+      [c, x] = mk(1400, 700); x.fillStyle = '#160D09'; x.fillRect(0, 0, 1400, 700); balls(c, x, 1400, 700, 900, 6, 17, [['#3C444C', .35], ['#8A4A2B', .45]]); balls(c, x, 1400, 700, 1500, 9, 30, [['#C8683C', .06], ['#A95430', .12], ['#E08A5C', .04], ['#56616B', .1]]); T.coat = c;      // the anode film, 100 × 50 µm
+      [c, x] = mk(900, 540); x.fillStyle = '#0C1216'; x.fillRect(0, 0, 900, 540); balls(c, x, 900, 540, 900, 7, 24, [['#41586A', .2], ['#2F4557', .2], ['#5C788C', .15]]); T.cath = c;                                                                  // the cathode film, 100 × 60 µm
+      [c, x] = mk(1400, 350); x.strokeStyle = 'rgba(160,226,216,.32)'; for (let i = 0; i < 210; i++) { x.lineWidth = 1 + rnd() * 3.4; const X = rnd() * 1400, Y = rnd() * 350, L = 160 + rnd() * 420, a = (rnd() - .5) * 1.1; for (const s of [-1400, 0, 1400]) { x.beginPath(); x.moveTo(X + s, Y); x.quadraticCurveTo(X + s + L / 2, Y + a * L * .6 + (rnd() - .5) * 40, X + s + L, Y + a * L * .4); x.stroke(); } } T.sep = c;      // the separator, 100 × 25 µm
+      // nanoparticles, 300 × 300 nm, 4 px per nm; the place of the last particle stays free
+      const n = 1200, q = 4; [c, x] = mk(n, n); x.fillStyle = '#0B0807'; x.fillRect(0, 0, n, n);
+      const bk = [sphere('#7A4028', 40, .4), sphere('#5E3322', 40, .45)], fr = [sphere('#D9764A', 64), sphere('#C4623A', 64), sphere('#E8935F', 64), sphere('#B85A3A', 64)], cb = sphere('#4A555F', 24, .1), put = (im, X, Y, r) => { for (const a of [-n, 0, n]) for (const b of [-n, 0, n]) if (X + a > -r && X + a < n + r && Y + b > -r && Y + b < n + r) x.drawImage(im, X + a - r, Y + b - r, r * 2, r * 2); };
+      for (let i = 0; i < 700; i++) put(bk[i & 1], rnd() * n, rnd() * n, (4.6 + rnd() * 2.4) * q);
+      for (let i = 0; i < 46; i++) { let X = rnd() * n, Y = rnd() * n, a = rnd() * 6.28; for (let j = 0; j < 26; j++) { put(cb, X, Y, (1.7 + rnd()) * q); a += (rnd() - .5) * 1.1; X = (X + Math.cos(a) * 2.6 * q + n) % n; Y = (Y + Math.sin(a) * 2.6 * q + n) % n; } }
+      const F = [[n / 2 + PC[0] / nm * q, n / 2 - PC[1] / nm * q, 8.6 * q]]; T.near = [];
+      for (let i = 0; i < 9000 && F.length < 330; i++) { const r = (5 + rnd() * 2) * q, X = rnd() * n, Y = rnd() * n; if (F.some(([a, b, s]) => { const u = Math.min(Math.abs(a - X), n - Math.abs(a - X)), v = Math.min(Math.abs(b - Y), n - Math.abs(b - Y)); return u * u + v * v < (r + s) ** 2 * .84; })) continue; F.push([X, Y, r]); put(fr[i & 3], X, Y, r); }
+      T.np = c; T.q = q; tiles = T;
+      big = { fe1: sphere(FE1, 110), fe2: sphere(FE2, 110), o: sphere(OX, 90), c: sphere(C6, 40), na: sphere(NA, 90), naG: glow(NA, 120), oG: glow('#5FD3C2', 90), part: sphere('#D9764A', 420) };
+      // the crystal seen along [1-10]: u = [111], v = [11-2]; one repeat deep
+      const R = PR / A + 1, s3 = Math.sqrt(3), s6 = Math.sqrt(6), s2 = Math.SQRT2, an = .42, ca = Math.cos(an), sa = Math.sin(an), pc = [PC[0] / A, PC[1] / A];
+      const L = magnetite(46, (X, Y, Z) => { const w = (X - Y) / s2; if (w < -.4 || w >= 5.5) return false; const u = (X + Y + Z) / s3, v = (X + Y - 2 * Z) / s6; return u * u + v * v < 44 * 44; }).map(([X, Y, Z, T0]) => { const u = (X + Y + Z) / s3, v = (X + Y - 2 * Z) / s6; return [u * ca - v * sa, u * sa + v * ca, (X - Y) / s2, T0]; }).filter(([x0, y0]) => (x0 - pc[0]) ** 2 + (y0 - pc[1]) ** 2 < (R - 1.2) ** 2 && x0 > -30 && x0 < 6 && Math.abs(y0) < 26).sort((p, r) => p[2] - r[2]);
+      const near = L.filter(([x0, y0]) => x0 > -22 && Math.abs(y0) < 16), B = []; for (let i = 0; i < near.length; i++) if (near[i][3] !== 2) for (let j = 0; j < near.length; j++) if (near[j][3] === 2) { const l = Math.hypot(near[i][0] - near[j][0], near[i][1] - near[j][1], near[i][2] - near[j][2]); if (l < 2.25) B.push([near[i], near[j]]); }
+      const nn = [(5 / (Math.sqrt(11) * s3)), ((1 + 1 - 6) / (Math.sqrt(11) * s6))], nv = [nn[0] * ca - nn[1] * sa, nn[0] * sa + nn[1] * ca];       // the normal of the (113) planes in the drawing
+      atoms = { L, B, nv };
+    }
+    function fit() { d = DPR(); W = st.clientWidth; H = st.clientHeight; if (!W || !H) return; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); const nar = W <= 860; cx = nar ? W / 2 : rtl() ? W * .34 : W * .66; cy = nar ? H * .33 : H * .5; ref = nar ? W * .94 : Math.min(W * .6, H * 1.05); }
+    const X = (x, k) => cx + x * k, Y = (y, k) => cy - y * k;
+    function rect(k, x0, x1, y0, y1, fill, r = 0) { const a = Math.max(-40, X(x0, k)), b = Math.min(W + 40, X(x1, k)), c = Math.max(-40, Y(y1, k)), e = Math.min(H + 40, Y(y0, k)); if (b <= a || e <= c) return; ctx.fillStyle = fill; ctx.beginPath(); if (r) ctx.roundRect(a, c, b - a, e - c, r); else ctx.rect(a, c, b - a, Math.max(.6, e - c)); ctx.fill(); }
+    function tile(im, k, x0, w0, y1, pxm, x9 = 8e-3, h0 = 0) { const s = k / pxm; if (s < .004) return; const p = ctx.createPattern(im, h0 ? 'repeat' : 'repeat-x'); p.setTransform(new DOMMatrix([s, 0, 0, s, X(x0, k), Y(y1, k)])); ctx.fillStyle = p; const a = h0 ? 0 : Math.max(0, X(-x9, k)), b = h0 ? W : Math.min(W, X(x9, k)), c = h0 ? 0 : Math.max(0, Y(y1, k)), e = h0 ? H : Math.min(H, Y(y1 - w0, k)); if (b > a && e > c) ctx.fillRect(a, c, b - a, e - c); }
+    function label(txt, x, y, al = 1, col = '#F6F3EB', align = 'left') { ctx.globalAlpha = al; ctx.font = '600 14px "IBM Plex Sans Arabic", "Segoe UI", sans-serif'; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.direction = 'ltr'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(7,19,27,.85)'; ctx.strokeText(txt, x, y); ctx.fillStyle = col; ctx.fillText(txt, x, y); ctx.globalAlpha = 1; }
+    function cell(k, w) {                                                               // a coin cell cut through the middle, at its true proportions
+      const mm = 1e-3, m1 = ctx.createLinearGradient(0, Y(1.9 * mm, k), 0, Y(-1.3 * mm, k)); m1.addColorStop(0, '#C9D3D8'); m1.addColorStop(.5, '#6F7E87'); m1.addColorStop(1, '#A9B5BC');
+      if (w > -4.3) {
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 40; rect(k, -10 * mm, 10 * mm, -1.302 * mm, 1.9 * mm, m1, Math.min(18, .7 * mm * k)); ctx.restore();
+        rect(k, -9.72 * mm, 9.72 * mm, -1.052 * mm, 1.65 * mm, '#0B1218', Math.min(12, .45 * mm * k)); rect(k, -9.72 * mm, -9.1 * mm, -1.0 * mm, 1.65 * mm, '#1E5A55', 4); rect(k, 9.1 * mm, 9.72 * mm, -1.0 * mm, 1.65 * mm, '#1E5A55', 4);
+        ctx.strokeStyle = '#9FB0B8'; ctx.lineWidth = Math.max(1.5, .13 * mm * k); ctx.lineJoin = 'round'; ctx.beginPath(); for (let i = 0; i <= 28; i++) { const x0 = -7 * mm + i * .5 * mm; ctx[i ? 'lineTo' : 'moveTo'](X(x0, k), Y((i & 1 ? 1.52 : .72) * mm, k)); } ctx.stroke();
+      }
+      const s1 = ctx.createLinearGradient(0, Y(-52 * um, k), 0, Y(-1052 * um, k)); s1.addColorStop(0, '#8D9AA3'); s1.addColorStop(.05, '#3E4A53'); s1.addColorStop(.3, '#56636C'); s1.addColorStop(1, '#6B7982'); rect(k, -7.75 * mm, 7.75 * mm, -1.052 * mm, -52 * um, s1);
+      rect(k, -7.75 * mm, 7.75 * mm, 108 * um, .608 * mm, '#87949D');
+      const cu = ctx.createLinearGradient(0, Y(-42 * um, k), 0, Y(-52 * um, k)); cu.addColorStop(0, '#FFC79C'); cu.addColorStop(.4, '#D9824F'); cu.addColorStop(1, '#8F4D2B');
+      rect(k, -8 * mm, 8 * mm, -52 * um, -42 * um, cu); rect(k, -8 * mm, 8 * mm, -42 * um, 8 * um, '#A95A36'); rect(k, -8 * mm, 8 * mm, 8 * um, 33 * um, '#12302F'); rect(k, -8 * mm, 8 * mm, 33 * um, 93 * um, '#33495A'); rect(k, -8 * mm, 8 * mm, 93 * um, 108 * um, '#C9D3D8');
+      if (w < -2.9) { ctx.globalAlpha = sm((-2.9 - w) / .5); tile(tiles.sep, k, 0, 25 * um, 33 * um, 14 / um); tile(tiles.cath, k, 0, 60 * um, 93 * um, 9 / um); tile(tiles.coat, k, 0, 50 * um, 8 * um, 14 / um); ctx.globalAlpha = 1; }
+      const g = vis(w, 0, 0, 1.2e-2, 4e-3);
+      if (g > .02) { coin(k, g); const y = Y(-2.3 * mm, k); ctx.globalAlpha = g; ctx.strokeStyle = 'rgba(246,243,235,.6)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(-10 * mm, k), y - 6); ctx.lineTo(X(-10 * mm, k), y + 6); ctx.moveTo(X(-10 * mm, k), y); ctx.lineTo(X(10 * mm, k), y); ctx.moveTo(X(10 * mm, k), y - 6); ctx.lineTo(X(10 * mm, k), y + 6); ctx.stroke(); label('20 mm', cx, y + 18, g, '#F6F3EB', 'center'); }
+      const b = vis(w, 5e-4, 2.6e-4, 9e-5, 4e-5);
+      if (b > .02) { const x = W <= 860 ? 14 : rtl() ? Math.max(26, (W - 1200) / 2) : Math.min(W - 26, (W + 1200) / 2), al = W <= 860 || rtl() ? 'left' : 'right'; [[-47, 'رقاقة نحاس', 'Copper foil'], [-17, 'الأنود', 'Anode'], [20, 'الفاصل', 'Separator'], [63, 'المهبط', 'Cathode']].forEach(([y, a1, e1]) => label(ar() ? a1 : e1, x, Y(y * um, k), b, '#F6F3EB', al)); }
+    }
+    function coin(k, g) {                                                               // the whole cell above its section, as in an engineering drawing
+      const mm = 1e-3, a = 10 * mm * k, b = 3.1 * mm * k, h = 3.04 * mm * k, y0 = Y(6.6 * mm, k), y1 = y0 - h, el = (y, s = 1) => { ctx.beginPath(); ctx.ellipse(cx, y, a * s, b * s, 0, 0, 7); };
+      ctx.save(); ctx.globalAlpha = g; ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(246,243,235,.28)'; ctx.lineWidth = 1; ctx.beginPath(); for (const s of [-1, 1]) { ctx.moveTo(cx + s * a, y0); ctx.lineTo(cx + s * a, Y(1.9 * mm, k)); } ctx.stroke(); ctx.setLineDash([]);
+      const side = ctx.createLinearGradient(cx - a, 0, cx + a, 0); [[0, '#3B474F'], [.12, '#AEBAC1'], [.24, '#6C7A83'], [.5, '#8D9AA3'], [.7, '#DCE4E8'], [.8, '#8E9BA4'], [1, '#2E3940']].forEach(([p, c]) => side.addColorStop(p, c));
+      ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 12; ctx.fillStyle = side; ctx.beginPath(); ctx.ellipse(cx, y0, a, b, 0, 0, Math.PI); ctx.lineTo(cx - a, y1); ctx.ellipse(cx, y1, a, b, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent';
+      const face = ctx.createConicGradient ? ctx.createConicGradient(-.6, cx, y1) : null; if (face) [[0, '#EDF2F4'], [.1, '#A3B0B8'], [.22, '#E3EAED'], [.36, '#87949D'], [.5, '#EDF2F4'], [.62, '#9AA7AF'], [.76, '#DDE5E9'], [.88, '#808E97'], [1, '#EDF2F4']].forEach(([p, c]) => face.addColorStop(p, c));
+      ctx.fillStyle = face || '#B9C4CA'; el(y1); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; el(y1, .985); ctx.stroke(); ctx.strokeStyle = 'rgba(20,30,38,.35)'; el(y1, .86); ctx.stroke();
+      ctx.save(); ctx.translate(cx, y1); ctx.scale(1, b / a); ctx.strokeStyle = 'rgba(20,30,38,.55)'; ctx.lineWidth = a * .035; ctx.lineCap = 'round'; const q = a * .13; ctx.beginPath(); ctx.moveTo(-q, -a * .5); ctx.lineTo(q, -a * .5); ctx.moveTo(0, -a * .5 - q); ctx.lineTo(0, -a * .5 + q); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = '#B4481F'; ctx.lineWidth = 2; ctx.setLineDash([12, 5, 3, 5]); ctx.beginPath(); ctx.moveTo(cx - a * 1.06, y1); ctx.lineTo(cx + a * 1.06, y1); ctx.stroke(); ctx.restore();   // the cut
+    }
+    function ions(k, time, w) {                                                          // sodium ions crossing the separator into the anode
+      const a = vis(w, 5e-4, 2e-4, 3e-5, 1e-5); if (a < .02) return; ctx.globalAlpha = a; const v = W / k;
+      for (let i = 0; i < IO.length; i++) { const u = ((time * .07 * IO[i][2] + IO[i][0]) % 1), x = (IO[i][1] - .5) * v * 1.05 + Math.sin(time * .8 + i) * 2 * um, y = lerp(96, -30, u) * um, r = 15 * Math.sin(u * 3.14); ctx.drawImage(big.naG, X(x, k) - r, Y(y, k) - r, r * 2, r * 2); const q = r * .28; ctx.drawImage(big.na, X(x, k) - q, Y(y, k) - q, q * 2, q * 2); } ctx.globalAlpha = 1;
+    }
+    function particles(k, w) {
+      const a = vis(w, 9e-6, 1.6e-6, 0, 0); if (a < .02) return; ctx.globalAlpha = a; ctx.fillStyle = '#0B0807'; ctx.fillRect(0, 0, W, H); tile(tiles.np, k, -150 * nm, 0, 150 * nm, tiles.q / nm, 1, 1);
+      const f = vis(w, 1.1e-7, 1.9e-8, 0, 0); if (f > 0) { ctx.globalAlpha = a * f * .8; ctx.fillStyle = '#07131B'; ctx.fillRect(0, 0, W, H); } ctx.globalAlpha = 1;   // the rest goes out of focus as we come closer
+      const px = X(PC[0], k), py = Y(PC[1], k), R = PR * k; ctx.globalAlpha = a;
+      if (R < 5000) ctx.drawImage(big.part, px - R, py - R, R * 2, R * 2);
+      const deep = vis(w, 1.4e-8, 4e-9, 0, 0); if (deep > 0) { ctx.globalAlpha = deep * .9; ctx.fillStyle = '#180E0A'; ctx.beginPath(); ctx.arc(px, py, R, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+      const fr = vis(w, 5e-8, 2.2e-8, 7e-9, 3.4e-9);                                       // lattice fringes: the (111) planes, 4.85 Å apart
+      if (fr > .02) { ctx.save(); ctx.beginPath(); ctx.arc(px, py, R * .985, 0, 7); ctx.clip(); ctx.globalAlpha = fr * .5; ctx.strokeStyle = '#3A1709'; const s = 4.847 * A * k, an = .42; ctx.lineWidth = s * .42; ctx.translate(px, py); ctx.rotate(-an); ctx.beginPath(); for (let i = -Math.ceil(R / s); i <= R / s; i++) { ctx.moveTo(i * s, -R); ctx.lineTo(i * s, R); } ctx.stroke(); ctx.restore(); }
+      const wob = (th, j) => (.012 + j * .004) * (Math.sin(th * 5 + j * 1.7) + .7 * Math.sin(th * 13 + j * 2.9) + .5 * Math.sin(th * 23 + j)) * nm;
+      const sh = vis(w, 9e-8, 2.8e-8, 0, 0); if (sh > .02) {                                 // the carbon shell: graphitic layers 3.35 Å apart, not quite parallel
+        ctx.globalAlpha = sh; ctx.lineCap = 'round'; const at = vis(w, 6e-9, 3e-9, 0, 0);
+        for (let j = 0; j < 6; j++) { const r0 = PR + (.24 + j * .335) * nm; ctx.strokeStyle = css(mix(hex(C6), BG, j * .1), 1 - at * .55); ctx.lineWidth = Math.max(1, .13 * nm * k * (1 - at * .7)); ctx.beginPath(); const n = R > 1500 ? 1600 : 260, lo = R > 1500 ? -.5 : 0, hi = R > 1500 ? .8 : 6.2832; for (let i = 0; i <= n; i++) { const th = lerp(lo, hi, i / n), r = (r0 + wob(th, j)) * k; ctx[i ? 'lineTo' : 'moveTo'](px + r * Math.cos(th), py - r * Math.sin(th)); } ctx.stroke(); }
+        if (at > .02) { ctx.globalAlpha = at; const cr = .036 * nm * k; for (let j = 0; j < 6; j++) { const r0 = PR + (.24 + j * .335) * nm, dth = .123 * nm / r0; for (let i = Math.floor(-.42 / dth); i < .62 / dth; i++) { const th = i * dth + j * .009, r = (r0 + wob(th, j) + (i & 1 ? .018 : -.018) * nm) * k, x = px + r * Math.cos(th), y = py - r * Math.sin(th); if (x > -20 && x < W + 20 && y > -20 && y < H + 20) ctx.drawImage(big.c, x - cr, y - cr, cr * 2, cr * 2); } } }
+        ctx.globalAlpha = 1;
+      }
+    }
+    function lattice(k, w, time) {
+      const a = vis(w, 7e-9, 3.6e-9, 0, 0); if (a < .02) return; const q = A * k, b = vis(w, 4e-9, 2.6e-9, 0, 0);
+      if (b > .02) { ctx.globalAlpha = b * .75; ctx.strokeStyle = '#7C5A48'; ctx.lineWidth = .16 * q; ctx.lineCap = 'round'; ctx.beginPath(); for (const [p, r] of atoms.B) { ctx.moveTo(cx + p[0] * q, cy - p[1] * q); ctx.lineTo(cx + r[0] * q, cy - r[1] * q); } ctx.stroke();
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = b * .2; const g = 1.55 * q; for (const p of atoms.L) if (p[3] === 2 && p[0] > -22) ctx.drawImage(big.oG, cx + p[0] * q - g, cy - p[1] * q - g, g * 2, g * 2); ctx.globalCompositeOperation = 'source-over'; }   // the electron cloud sits on the oxygen
+      ctx.globalAlpha = a; for (const p of atoms.L) { const r = (p[3] === 2 ? .5 : .62) * q * (.9 + p[2] * .02), x = cx + p[0] * q, y = cy - p[1] * q; if (x < -r || y < -r || x > W + r || y > H + r) continue; ctx.drawImage(p[3] === 2 ? big.o : p[3] ? big.fe2 : big.fe1, x - r, y - r, r * 2, r * 2); }
+      for (let i = 0; i < 3; i++) { const u = (time * .1 + i / 3) % 1, h = Math.floor(u * 7) + sm((u * 7 % 1) * 1.8), th = lerp(.33, -.02, i / 2) , r = (PR / A + lerp(19, -3.2, h / 7)), x = cx + (PC[0] / A + r * Math.cos(th)) * q, y = cy - (PC[1] / A + r * Math.sin(th)) * q, f = Math.sin(u * 3.1416) ** .5, s = 1.02 * q * .75; ctx.globalAlpha = a * f; ctx.drawImage(big.naG, x - s * 2.6, y - s * 2.6, s * 5.2, s * 5.2); ctx.drawImage(big.na, x - s, y - s, s * 2, s * 2); if (b > .5 && s > 14) { ctx.fillStyle = '#1A1200'; ctx.font = '700 14px "IBM Plex Sans Arabic", "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr'; ctx.fillText('Na⁺', x, y); } }
+      const e = vis(w, 3.2e-9, 2.45e-9, 0, 0); if (e > .02) {                                 // two neighbouring (113) planes: 2.53 Å
+        const [nx, ny] = atoms.nv, D = 8.396 / Math.sqrt(11), o = [-6.4, 1.2], L = 7.5; ctx.globalAlpha = e; ctx.strokeStyle = '#FFF1C4'; ctx.lineWidth = 1.8; ctx.setLineDash([7, 6]); ctx.beginPath(); for (const s of [-.5, .5]) { const a0 = o[0] + nx * D * s, b0 = o[1] + ny * D * s; ctx.moveTo(cx + (a0 - ny * L) * q, cy - (b0 + nx * L) * q); ctx.lineTo(cx + (a0 + ny * L) * q, cy - (b0 - nx * L) * q); } ctx.stroke(); ctx.setLineDash([]);
+        ctx.lineWidth = 2.4; ctx.beginPath(); const m = [o[0] - ny * -5.4, o[1] + nx * -5.4]; ctx.moveTo(cx + (m[0] - nx * D / 2) * q, cy - (m[1] - ny * D / 2) * q); ctx.lineTo(cx + (m[0] + nx * D / 2) * q, cy - (m[1] + ny * D / 2) * q); ctx.stroke(); label('d₃₁₁ = 2.53 Å', cx + m[0] * q, cy - m[1] * q + 26, e, '#FFE9A8', 'center'); }
+      ctx.globalAlpha = 1;
+    }
+    const UN = [[1e-2, 'cm'], [1e-3, 'mm'], [1e-6, 'µm'], [1e-9, 'nm'], [1e-10, 'Å']];
+    const fmt = (v) => { const [u, s] = UN.find(([x]) => v >= x * .999) || UN[4], n = v / u; return `${n >= 10 ? Math.round(n) : +n.toFixed(1)} ${s}`; };
+    function draw(dt, time) {
+      if (!W) fit(); if (!W) return; if (!tiles) make();
+      if (M === 'full') lw += (goal - lw) * (dt ? 1 - Math.exp(-dt * 7) : 1); else { const s = VW.reduce((p, q) => (Math.abs(q - goal) < Math.abs(p - goal) ? q : p)); lw = s; }   // calm: from station to station, no travelling
+      const w = lw, k = ref / 10 ** w, tm = M === 'off' ? 3.4 : time; ctx.clearRect(0, 0, W + 2, H + 2);
+      if (w > -5.7) { cell(k, w); ions(k, tm, w); }
+      if (w < -5) particles(k, w); if (w < -8.1) lattice(k, w, tm);
+      const want = 130 / k, p = 10 ** Math.floor(Math.log10(want)), n = [5, 2, 1].find((q) => q * p <= want) * p; bar.firstElementChild.style.width = (n * k).toFixed(1) + 'px'; bar.lastElementChild.textContent = fmt(n);
+      let i = 0; while (i < VW.length - 2 && w < VW[i + 1]) i++; zoomW = 10 ** lerp(LS[i], LS[i + 1], clamp((VW[i] - w) / (VW[i] - VW[i + 1])));
+    }
+    function aim() {                                                                      // which station the reader is at, and how far on the way to the next
+      const mid = innerHeight / 2, c = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; }); let i = 0; while (i < c.length - 1 && c[i + 1] < mid) i++;
+      const f = i >= c.length - 1 ? 0 : clamp((mid - c[i]) / (c[i + 1] - c[i])); goal = lerp(VW[i], VW[Math.min(i + 1, VW.length - 1)], sm((f - .16) / .68)); if (M !== 'full' && S) S.once();
+    }
+    S = stage(st, draw); addEventListener('scroll', aim, { passive: true }); new ResizeObserver(() => { fit(); aim(); S.once(); }).observe(st); addEventListener('oy:lang', () => { fit(); S.once(); }); aim(); window.__zoom = { get w() { return zoomW; } };
+  })();
+
+  // ================================================================ 4. NanoLab: a diffraction pattern being measured
+  (() => {
+    const cv = $('#scanCv'), ctx = cv.getContext('2d'); if (!ctx) return; let W = 0, H = 0, u = 1; const T0 = 16, T1 = 68, rnd = rng(3), noise = Array.from({ length: 1400 }, () => (rnd() - .5));
+    const xs = (tt) => 6 + (tt - T0) / (T1 - T0) * (W - 12);
+    function fit() { const d = DPR(); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function draw(dt, time) {
+      if (!W) fit(); if (!W) return; if (M === 'off') u = 1; else u = (time / (M === 'full' ? 11 : 18)) % 1.22; const head = Math.min(1, u), fade = u > 1 ? clamp((u - 1) / .22) : 0, tt = T0 + head * (T1 - T0), base = H - 34, hh = H - 84, y = (x) => { const a = lerp(T0, T1, (x - 6) / (W - 12)); return base - hh * Math.min(1.02, xrdAt(a) * .96) - noise[Math.round(x) % 1400] * 3.4; };
+      ctx.clearRect(0, 0, W + 2, H + 2); ctx.font = '600 13px ui-monospace, Consolas, monospace'; ctx.textBaseline = 'top'; ctx.direction = 'ltr';
+      ctx.strokeStyle = 'rgba(158,172,177,.4)'; ctx.fillStyle = '#9EACB1'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(6, base + 6); ctx.lineTo(W - 6, base + 6); for (let a = 20; a <= 65; a += 5) { ctx.moveTo(xs(a), base + 6); ctx.lineTo(xs(a), base + (a % 10 ? 10 : 14)); } ctx.stroke(); ctx.textAlign = 'center'; for (let a = 20; a <= 60; a += 10) ctx.fillText(a + '°', xs(a), base + 16);
+      ctx.lineJoin = 'round'; const line = (x0, x1) => { ctx.beginPath(); for (let x = x0; x <= x1; x += 1) ctx[x === x0 ? 'moveTo' : 'lineTo'](x, y(x)); };
+      line(6, W - 6); ctx.strokeStyle = 'rgba(255,201,60,.2)'; ctx.lineWidth = 1.4; ctx.stroke();                       // what will be found, faint
+      const X = xs(tt); line(6, X); const g = ctx.createLinearGradient(6, 0, Math.max(7, X), 0); g.addColorStop(0, 'rgba(255,201,60,.75)'); g.addColorStop(1, '#FFF1C4'); ctx.strokeStyle = M === 'off' ? '#FFC93C' : g; ctx.lineWidth = 2.2; ctx.shadowColor = 'rgba(255,201,60,.8)'; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.lineTo(X, base + 6); ctx.lineTo(6, base + 6); ctx.closePath(); const f = ctx.createLinearGradient(0, base - hh, 0, base); f.addColorStop(0, 'rgba(255,201,60,.28)'); f.addColorStop(1, 'rgba(255,201,60,0)'); ctx.fillStyle = f; ctx.fill();
+      ctx.textBaseline = 'alphabetic'; for (const p of XRD) { const on = clamp((tt - p.tt) / 1.3); if (on <= 0 || (W < 620 && p.I < 20)) continue; const x = xs(p.tt), yy = base - hh * Math.min(1.02, xrdAt(p.tt) * .96) - 12; ctx.globalAlpha = on; ctx.fillStyle = p.I === 100 ? '#FFE9A8' : '#D3D8D4'; ctx.font = `${p.I === 100 ? 700 : 600} ${p.I === 100 ? 16 : 13}px ui-monospace, Consolas, monospace`; ctx.fillText(`(${p.hkl})`, x + (p.hkl === '222' ? 12 : 0), yy - (1 - on) * 8); ctx.globalAlpha = 1; }
+      if (M !== 'off' && u < 1) { ctx.globalAlpha = 1 - fade; const r = 44, G = ctx.createRadialGradient(X, y(X), 0, X, y(X), r); G.addColorStop(0, 'rgba(255,241,196,.9)'); G.addColorStop(.2, 'rgba(255,201,60,.4)'); G.addColorStop(1, 'rgba(255,201,60,0)'); ctx.fillStyle = G; ctx.fillRect(X - r, y(X) - r, r * 2, r * 2); ctx.strokeStyle = 'rgba(255,233,168,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, 10); ctx.lineTo(X, base + 6); ctx.stroke(); ctx.globalAlpha = 1; }
+    }
+    const S = stage(cv, draw); new ResizeObserver(() => { fit(); S.once(); }).observe(cv);
+  })();
+
+  // ================================================================ 5. the rail on wide screens, and the NanoLab light in the bar
+  (() => {
+    const rail = $('#rail'), v = $('#railV'), tr = $('.rail-t', rail), secs = $$('[data-scale], #research'); rail.hidden = false; for (let i = 0; i <= 10; i++) { const m = document.createElement('i'); m.style.top = i * 10 + '%'; if (i % 5) m.style.opacity = .7; tr.append(m); }
+    const LAB = { classroom: '1 m', labs: '10 cm', nanolab: '2.53 Å' }; let raf = 0;
+    function upd() { raf = 0; if (innerWidth < 1400) return; const mid = innerHeight / 2 + 20, s = secs.find((x) => { const r = x.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }); rail.classList.toggle('on', !!s); if (!s) return; rail.classList.toggle('dark', s.classList.contains('night')); rail.classList.toggle('na', s.id === 'nanolab');
+      let e = +s.dataset.scale, txt = LAB[s.id]; if (s.id === 'research') { const w = zoomW || .036; e = Math.log10(w); const [u, n] = [[1e-2, 'cm'], [1e-3, 'mm'], [1e-6, 'µm'], [1e-9, 'nm']].find(([x]) => w >= x) || [1e-10, 'Å'], q = w / u; txt = `${+q.toPrecision(q >= 100 ? 1 : q >= 10 ? 2 : 1)} ${n}`; }
+      v.style.top = clamp(-e / 10) * 100 + '%'; if (v.textContent !== txt) v.textContent = txt; }
+    const ask = () => { if (!raf) raf = requestAnimationFrame(upd); }; addEventListener('scroll', () => { ask(); setTimeout(ask, 350); }, { passive: true }); addEventListener('resize', ask); upd();
+    const tools = $('.site-header .tools'), src = $('#nlHero'); if (tools && src) { const a = document.createElement('a'); a.className = 'nl-pill'; a.href = src.href; a.innerHTML = `<span class="nl-edge" aria-hidden="true"></span>${$('.nl-hex', src).outerHTML}<span>${t('NanoLab أونلاين', 'NanoLab Online')}</span>`; tools.prepend(a); }
+  })();
+
+  setMode(M);
+})();
 </script>
 </body>
 </html>

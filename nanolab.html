@@ -11,6 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<style>
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@media (max-width: 700px) { .page-head .wrap:has(.btns) { padding-bottom: 76px; } }
+.btn.nl-on { position: relative; background: linear-gradient(180deg, #FFD968, #FFC93C); border-color: transparent; color: #1A1200; font-weight: 700; }
+.btn.nl-on:hover { background: #FFE08A; color: #1A1200; }
+.btn.nl-on::after { content: ""; position: absolute; inset: -5px; border-radius: 16px; padding: 2px; pointer-events: none; background: conic-gradient(from var(--a), transparent 0 52%, #FFC93C 72%, #B8860B 84%, transparent 92%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: nlEdge 4.6s linear infinite !important; }
+@keyframes nlEdge { to { --a: 360deg; } }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +43,7 @@
       <h1>NanoLab</h1>
       <p><span class="ar">من بيانات الجهاز الخام إلى نتائج جاهزة للنشر: تحليل تلقائي موثّق بالمراجع لأطياف وأنماط المواد النانوية، مع إدارة المشاريع والعينات والمختبر.</span><span class="en">From raw instrument data to publication-ready results: automatic, referenced analysis of nanomaterials spectra and patterns, with project, sample and laboratory management.</span></p>
       <div class="btns" style="margin-top:22px">
-        <a class="btn primary" href="nanolab-online/"><span class="ar">NanoLab أونلاين</span><span class="en">NanoLab online</span></a>
+        <a class="btn primary nl-on" href="https://nanolab.phomsy94.workers.dev/"><span class="ar">NanoLab أونلاين</span><span class="en">NanoLab online</span></a>
         <a class="btn ghost" href="#get"><span class="ar">نسخة Windows</span><span class="en">Windows version</span></a>
         <a class="btn ghost" href="#shots"><span class="ar">صور من البرنامج</span><span class="en">Screenshots</span></a>
       </div>
@@ -96,7 +104,7 @@
         </ul>
         <a class="btn primary" href="https://github.com/omar-yousef-sy/nanolab/releases/latest" rel="noopener" style="width:100%;justify-content:center"><span class="ar">تنزيل NanoLab لنظام Windows</span><span class="en">Download NanoLab for Windows</span></a>
         <a class="btn outline" href="https://wa.me/963945250822" rel="noopener" style="width:100%;justify-content:center;margin-top:10px"><span class="ar">طلب الرقم التسلسلي وكود التفعيل (واتساب)</span><span class="en">Request serial and unlock code (WhatsApp)</span></a>
-        <a class="btn outline" href="nanolab-online/" style="width:100%;justify-content:center;margin-top:10px"><span class="ar">أو استعمله في المتصفح: NanoLab أونلاين</span><span class="en">Or use it in the browser: NanoLab online</span></a>
+        <a class="btn outline" href="https://nanolab.phomsy94.workers.dev/" style="width:100%;justify-content:center;margin-top:10px"><span class="ar">أو استعمله في المتصفح: NanoLab أونلاين</span><span class="en">Or use it in the browser: NanoLab online</span></a>
         <p style="margin-top:14px;font-size:13.5px;color:var(--muted)"><span class="ar">تصميم: عمر يوسف (فيزياء) ومحمد طلحة (هندسة) · مختبر المواد النانوية، جامعة دمشق.</span><span class="en">Designed by Omar Yousef (Physics) &amp; Mohammad Talha (Engineer) · Nanomaterials Laboratory, Damascus University.</span></p>
       </aside>
     </div>
