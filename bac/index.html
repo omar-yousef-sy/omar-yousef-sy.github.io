@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>البكالوريا — عمر يوسف | Baccalaureate — Omar Yousef</title>
 <meta name="description" content="قسم البكالوريا: نوطة «المُيسَّر في الفيزياء»، ومنصّة محاكاة لدروس الفيزياء في المنهاج السوري، ومراسلة الأستاذ.">
+<meta name="theme-color" content="#07131B">
 <link rel="canonical" href="https://omar-yousef-sy.github.io/bac/">
 <meta property="og:title" content="البكالوريا — عمر يوسف"><meta property="og:url" content="https://omar-yousef-sy.github.io/bac/"><meta property="og:image" content="https://omar-yousef-sy.github.io/assets/img/og-image.jpg">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -12,47 +13,517 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
-.bac .card { display: flex; flex-direction: column; align-items: flex-start; }
-.bac .card p { flex: 1; margin-bottom: 18px; }
-.bac .btn.gold { background: var(--accent); color: var(--on-accent); }
-.msgf .btn { font-family: var(--font); }
-.msgf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; }
-.msgf .full { grid-column: 1 / -1; }
+/* Omar Yousef — home page. The page is one zoom: a metre (the classroom) down to an ångström (the atom), then NanoLab.
+   Colours: copper = iron, teal = oxygen, sodium yellow (the 589 nm line) = NanoLab only. */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+body[data-page="bac"] { --na: #FFC93C; --na-2: #FFE9A8; --na-ink: #1A1200; }
+body[data-page="bac"] .thread { display: none; }
+body[data-page="bac"] .night { --bg: #07131B; --surface: #0D1F2A; --surface-2: #0A1A24; }
+body[data-page="bac"] .site-header.over-night { --bg: #07131B; }
+body[data-page="bac"] bdi { unicode-bidi: isolate; }
+.js [data-m] { visibility: visible; }
+
+/* ---------------------------------------------------------------- the NanoLab button: a diffraction pattern under a moving light */
+.nl-btn { position: relative; display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 12px 20px 20px; border-radius: 18px; color: #FFF8E4; text-decoration: none; isolation: isolate; overflow: visible;
+  background: linear-gradient(180deg, #221A08, #120E05); box-shadow: inset 0 0 0 1px rgba(255, 201, 60, .38), inset 0 -22px 34px -20px rgba(255, 201, 60, .34); }
+.nl-btn:hover { text-decoration: none; }
+.nl-btn::before { content: ""; position: absolute; inset: -30px -26px; z-index: -2; background: radial-gradient(closest-side, rgba(255, 201, 60, .5) 40%, transparent); animation: nlGlow 3.4s ease-in-out infinite alternate; }
+.nl-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(180deg, #FFD968, var(--na)); opacity: 0; transition: opacity .25s; }
+.nl-edge { position: absolute; inset: -2px; border-radius: 20px; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 52%, rgba(255, 201, 60, .5) 66%, #FFE9A8 80%, #fff 84%, rgba(255, 201, 60, .2) 87%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nlEdge 4.6s linear infinite; }
+.nl-wave { position: absolute; inset-inline: 10px; bottom: 5px; height: 46%; pointer-events: none; z-index: -1; direction: ltr; }
+.nl-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nl-wave path { fill: none; stroke: var(--na); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.nl-wave .w1 { opacity: .26; }
+.nl-wave .w2 { filter: drop-shadow(0 0 5px rgba(255, 201, 60, .95)); -webkit-mask: linear-gradient(90deg, transparent, #000 86%, #000 94%, transparent) no-repeat 0 0 / 60% 100%; mask: linear-gradient(90deg, transparent, #000 86%, #000 94%, transparent) no-repeat 0 0 / 60% 100%;
+  animation: nlScan 4.6s linear infinite; }
+.nl-wave .w2 path { stroke: #FFF1C4; stroke-width: 2; }
+.nl-hex { width: 46px; height: 46px; flex: none; color: var(--na); filter: drop-shadow(0 0 10px rgba(255, 201, 60, .55)); }
+.nl-t { flex: 1; min-width: 0; text-shadow: 0 1px 10px #120E05, 0 0 4px #120E05; }
+.nl-t b { display: block; font-size: 1.42rem; line-height: 1.3; font-weight: 700; }
+.nl-t small { display: block; font-size: .9rem; line-height: 1.4; color: #EBDDB4; }
+.nl-btn .arr, .rows .arr, .st-act .arr { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+html[dir="rtl"] .arr { transform: scaleX(-1); }
+.nl-btn:hover .arr, .rows a:hover .arr, .st-act a:hover .arr { transform: translateX(5px); }
+html[dir="rtl"] .nl-btn:hover .arr, html[dir="rtl"] .rows a:hover .arr, html[dir="rtl"] .st-act a:hover .arr { transform: translateX(-5px) scaleX(-1); }
+.nl-btn:hover, .nl-btn:focus-visible { color: var(--na-ink); }
+.nl-btn:hover::after, .nl-btn:focus-visible::after { opacity: 1; }
+.nl-btn:hover .nl-t, .nl-btn:focus-visible .nl-t { text-shadow: none; } .nl-btn:hover small, .nl-btn:focus-visible small { color: #4A3600; }
+.nl-btn:hover .nl-hex, .nl-btn:focus-visible .nl-hex { color: var(--na-ink); filter: none; }
+.nl-btn:hover .nl-wave path, .nl-btn:focus-visible .nl-wave path { stroke: #7A5A00; }
+.nl-btn:focus-visible { outline-color: #fff; border-radius: 18px; }
+.nl-btn.xl { min-height: 112px; padding: 16px 26px 26px; } .nl-btn.xl .nl-t b { font-size: clamp(1.4rem, 2.4vw, 1.8rem); } .nl-btn.xl .nl-hex { width: 56px; height: 56px; }
+@keyframes nlEdge { to { --a: 360deg; } }
+@keyframes nlScan { from { -webkit-mask-position: -150% 0; mask-position: -150% 0; } to { -webkit-mask-position: 250% 0; mask-position: 250% 0; } }
+@keyframes nlGlow { from { opacity: .45; } to { opacity: 1; } }
+
+/* the same light, small, in the bar at the top of the page */
+.nl-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; border-radius: 10px; color: #FFF8E4; background: linear-gradient(180deg, #221A08, #120E05); font: 600 .9rem var(--font); text-decoration: none; white-space: nowrap; }
+.nl-pill:hover { color: var(--na-ink); background: var(--na); text-decoration: none; }
+.nl-pill .nl-edge { inset: -1px; border-radius: 11px; padding: 1.5px; }
+.nl-pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 201, 60, .4); }
+.nl-pill .nl-hex { width: 22px; height: 22px; filter: none; } .nl-pill:hover .nl-hex { color: var(--na-ink); }
+@media (max-width: 860px) { body[data-page="bac"] .site-header .brand { min-width: 0; flex-shrink: 1; overflow: hidden; } }
+@media (max-width: 1320px) { .nl-pill { width: 44px; padding: 0; justify-content: center; } .nl-pill > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* ---------------------------------------------------------------- 1. hero */
+.h-hero { position: relative; overflow: hidden; isolation: isolate; min-height: min(920px, calc(100svh - 70px)); display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(46% 60% at 24% 44%, rgba(255, 170, 118, .13), transparent 70%), radial-gradient(60% 70% at 80% 100%, rgba(120, 228, 210, .08), transparent 70%), var(--bg); }
+html[dir="ltr"] .h-hero { background: radial-gradient(46% 60% at 76% 44%, rgba(255, 170, 118, .13), transparent 70%), radial-gradient(60% 70% at 20% 100%, rgba(120, 228, 210, .08), transparent 70%), var(--bg); }
+.h-atoms { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.h-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 40px; padding-top: clamp(26px, 4.6vh, 56px); align-content: start;
+  grid-template-areas: "eb fig" "nm fig" "rl fig" "ld fig" "go fig"; }
+.h-grid > :not(.h-fig) { position: relative; z-index: 2; }
+.h-eb { grid-area: eb; margin: 0; color: var(--sci); font-weight: 600; font-size: 1rem; }
+.h-hero h1 { grid-area: nm; margin: 2px 0 6px; font-size: clamp(4.6rem, 11.4vw, 10.4rem); line-height: 1.34; font-weight: 700; white-space: nowrap; }
+html[lang="en"] .h-hero h1 { font-size: clamp(3.4rem, 8.1vw, 7.4rem); line-height: 1.5; letter-spacing: -.02em; }
+.h-hero.lit h1 { color: transparent; }
+.h-role { grid-area: rl; margin: 0 0 8px; font-size: clamp(1.1rem, 1.6vw, 1.36rem); font-weight: 600; line-height: 1.6; }
+.h-lead { grid-area: ld; margin: 0 0 24px; color: var(--ink-2); max-width: 56ch; }
+.h-go { grid-area: go; max-width: 640px; display: grid; gap: 14px; }
+.h-two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+.h-two a { display: block; padding: 12px 18px 14px; border-radius: 14px; text-decoration: none; min-height: 72px; transition: background .22s, border-color .22s; }
+.h-two b { display: block; font-size: 1.04rem; line-height: 1.45; } .h-two small { display: block; font-size: .86rem; line-height: 1.4; }
+.h-b1 { background: var(--accent); color: var(--on-accent); border: 1.5px solid var(--accent); } .h-b1:hover { background: #FFC39C; } .h-b1 small { color: #46250F; }
+.h-b2 { border: 1.5px solid var(--line-2); color: var(--ink); background: rgba(7, 19, 27, .6); } .h-b2:hover { border-color: var(--ink); } .h-b2 small { color: var(--muted); }
+.h-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.h-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-size: .95rem; text-decoration-color: var(--line-2); } .h-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.h-fig { grid-area: fig; margin: 0; align-self: center; justify-self: center; position: relative; padding: 74px 0 0; }
+.h-photo { position: relative; width: clamp(220px, 24vw, 330px); aspect-ratio: 1; margin: auto; border-radius: 50%; }
+.h-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.h-photo::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: radial-gradient(closest-side, transparent 74%, rgba(7, 19, 27, .55) 90%, var(--bg) 100%); }
+.h-fig figcaption { position: relative; z-index: 2; margin-top: clamp(84px, 8.4vw, 118px); display: flex; justify-content: center; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); }
+.h-fig figcaption > bdi { font: 600 .8rem var(--mono); color: var(--ink-2); }
+.h-bar { display: inline-block; width: 60px; height: 7px; border: 1.5px solid var(--ink-2); border-top: 0; }
+.h-fig figcaption > span { padding-inline-start: 8px; border-inline-start: 1px solid var(--line-2); }
+
+/* the ruler: every section of the page at its own scale */
+.h-foot { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 28px; padding: 26px 0 22px; }
+.ruler { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1.7fr 1fr; border-top: 1px solid var(--line-2);
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 14px) 0 0 / 100% 7px no-repeat; }
+.ruler a { position: relative; display: block; padding: 16px 4px 4px; color: var(--ink-2); text-decoration: none; font-size: .96rem; line-height: 1.5; min-height: 64px; }
+.ruler a::before { content: ""; position: absolute; top: -1px; inset-inline-start: 0; width: 2px; height: 16px; background: var(--trace); transition: height .22s var(--ease); }
+.ruler a bdi { display: block; font: 600 .84rem var(--mono); color: var(--trace); text-align: left; } html[dir="rtl"] .ruler a bdi { text-align: right; }
+.ruler a { padding-inline-start: 12px; } .ruler a:hover { color: var(--ink); } .ruler a:hover::before { height: 60px; }
+.ruler a:last-child::before { background: var(--na); } .ruler a:last-child bdi { color: var(--na); }
+.mo { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(7, 19, 27, .6); color: var(--ink); font-size: .88rem; font-weight: 600; cursor: pointer; }
+.mo:hover { border-color: var(--ink); } .mo svg { width: 14px; height: 14px; fill: currentColor; }
+html[data-m="calm"] .mo { border-color: var(--trace); color: var(--trace); }
+
+/* ---------------------------------------------------------------- section headings: the scale, then the place */
+.sh { margin: 0 0 clamp(28px, 4vw, 52px); }
+.sh h2 { margin: 0; font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height: 1.22; font-weight: 700; }
+html[lang="en"] .sh h2 { letter-spacing: -.025em; line-height: 1.08; }
+.sh-s { display: block; width: 74px; white-space: nowrap; font: 600 1rem var(--mono); color: var(--accent); padding: 0 0 8px; text-align: center; }
+.sh-s::before { content: ""; display: block; width: 74px; box-sizing: border-box; height: 9px; border: 2px solid currentColor; border-top: 0; margin-bottom: 8px; }
+.sh p { margin: 10px 0 0; font-size: 1.12rem; color: var(--ink-2); max-width: 56ch; } .sh p a { white-space: nowrap; }
+.sh.sm { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; } .sh.sm h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); } .sh.sm a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------------------------------------------------------------- 2. classroom */
+.cls { padding: clamp(64px, 9vw, 128px) 0; }
+.cls-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 6vw, 84px); align-items: start; }
+.cls-text .big { margin: 0 0 18px; font-size: clamp(1.3rem, 2.1vw, 1.72rem); line-height: 1.65; font-weight: 600; color: var(--ink); }
+.cls-text p { margin: 0; color: var(--ink-2); max-width: 54ch; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.rows li { border-bottom: 1px solid var(--line-2); }
+.rows a { position: relative; display: flex; align-items: center; gap: 18px; padding: 20px 6px; min-height: 92px; color: var(--ink); text-decoration: none; transition: padding .3s var(--ease), color .2s; isolation: isolate; }
+.rows a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .32s var(--ease); }
+.rows .r-t { flex: 1; } .rows b { display: block; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; } .rows small { display: block; font-size: .95rem; color: var(--muted); transition: color .2s; }
+.rows a:hover, .rows a:focus-visible { padding-inline: 24px; color: var(--bg); } .rows a:hover::before, .rows a:focus-visible::before { transform: none; }
+.rows a:hover small, .rows a:focus-visible small { color: color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+.rows .hot a { padding-inline: 24px; color: var(--on-accent); background: var(--accent); } .rows .hot small { color: color-mix(in srgb, var(--on-accent) 88%, var(--accent)); }
+.rows .hot a:hover, .rows .hot a:focus-visible { color: var(--bg); }
+
+/* ---------------------------------------------------------------- 3. the bench: five strips, one open */
+.bench { padding: clamp(56px, 6vw, 84px) 0 clamp(64px, 8vw, 112px); } .bench .sh { margin-bottom: 28px; }
+.strips { display: flex; gap: 8px; height: clamp(440px, 60vh, 580px); }
+.strip { position: relative; flex: 0 0 82px; min-width: 0; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--c) 12%, #081720); transition: flex-grow .6s cubic-bezier(.3, .8, .2, 1), flex-basis .3s var(--ease); }
+.strip.on { flex-grow: 1; background: #06101a; }
+.strip:not(.on):hover { flex-basis: 104px; }
+.strip h3 { margin: 0; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.st-tab { pointer-events: auto; position: absolute; inset: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 0 22px; font-weight: 700; font-size: 1.1rem; }
+.st-tab i { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); flex: none; }
+.st-tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-tab > span { writing-mode: vertical-rl; white-space: nowrap; }
+html[dir="rtl"] .st-tab > span { transform: rotate(180deg); }
+.strip::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--c); }
+.strip.on .st-tab { inset: 16px 16px auto; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0; cursor: default; pointer-events: none; font-size: 1.3rem; }
+.strip.on .st-tab > span { writing-mode: horizontal-tb; transform: none; text-shadow: 0 1px 8px #000; }
+.strip.on .st-tab i { background: rgba(6, 16, 26, .72); }
+.st-body { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--sw, 100%); opacity: 0; transition: opacity .35s; visibility: hidden; }
+.strip.on .st-body { opacity: 1; visibility: visible; }
+.st-in, .st-in canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-eq { position: absolute; top: 20px; left: 18px; direction: ltr; padding: 5px 12px; border-radius: 8px; color: #E6ECEF; background: rgba(5, 12, 18, .66); font: 1.02rem 'Cambria Math', Cambria, 'Times New Roman', serif; white-space: nowrap; }
+html[dir="ltr"] .st-eq { left: auto; right: 18px; }
+.st-txt { position: absolute; inset: auto 0 0; padding: 90px 24px 24px; background: linear-gradient(transparent, rgba(4, 11, 17, .82) 46%, rgba(4, 11, 17, .94)); }
+.st-txt p { margin: 0; } .st-q { font-size: clamp(1.1rem, 1.8vw, 1.36rem); font-weight: 700; line-height: 1.5; }
+.st-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.st-act button, .st-act a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 10px; font-weight: 600; font-size: .97rem; text-decoration: none; cursor: pointer; }
+.st-act button { border: 1.5px solid var(--c); background: rgba(4, 11, 17, .6); color: var(--c); } .st-act button:hover, .st-act button[aria-pressed="true"] { background: var(--c); color: #06101a; }
+.st-act a { background: var(--ink); color: #07131B; margin-inline-start: auto; } .st-act a:hover { background: #fff; } .st-act .arr { width: 19px; height: 19px; }
+.st-a, .st-r { font-size: .97rem; line-height: 1.6; color: var(--ink); } .st-a:not(:empty), .st-r:not(:empty) { margin-top: 10px; }
+
+/* ---------------------------------------------------------------- 4. the zoom */
+.zoom { position: relative; background: var(--bg); }
+.z-stage { display: none; }
+.z-steps { width: min(var(--max), 100% - 40px); margin-inline: auto; padding: 64px 0; }
+.z-step h2 { margin: 0 0 14px; font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.24; font-weight: 700; } html[lang="en"] .z-step h2 { letter-spacing: -.025em; line-height: 1.08; }
+.z-step h3 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.3; font-weight: 700; }
+.z-step p { margin: 0; font-size: 1.1rem; line-height: 1.85; color: var(--ink-2); }
+.z-s { display: inline-block; font: 600 1rem var(--mono); color: var(--trace); margin-bottom: 6px; }
+.z-eq { margin-top: 14px !important; font: 600 1rem var(--mono); color: var(--ink) !important; }
+.z-hint { display: none; }
+.z-step + .z-step { margin-top: 48px; }
+.js .z-stage { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.js .z-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.js .z-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, var(--bg) 4%, rgba(7, 19, 27, .84) 26%, transparent 46%); }
+html[dir="ltr"].js .z-stage::after { background: linear-gradient(to right, var(--bg) 4%, rgba(7, 19, 27, .84) 26%, transparent 46%); }
+.js .z-steps { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; padding: 0; pointer-events: none; }
+.js .z-step { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; margin: 0; }
+.js .z-step > div { max-width: 410px; pointer-events: auto; }
+.js .z-step:first-child > div { max-width: 520px; }
+.js .z-hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: var(--trace); font-weight: 600; font-size: 1rem; }
+.js .z-hint::before { content: ""; width: 2px; height: 34px; background: linear-gradient(var(--trace), transparent); animation: zDown 1.8s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes zDown { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.z-bar { position: absolute; z-index: 3; bottom: 28px; left: max(24px, calc((100% - var(--max)) / 2)); direction: ltr; display: grid; justify-items: center; gap: 4px; color: var(--ink); padding: 14px 18px 8px; border-radius: 12px; background: rgba(7, 19, 27, .78); }
+html[dir="ltr"] .z-bar { left: auto; right: max(24px, calc((100% - var(--max)) / 2)); }
+.z-bar i { display: block; height: 9px; width: 120px; border: 2px solid currentColor; border-top: 0; } .z-bar b { font: 700 1.35rem var(--mono); }
+.z-note { position: absolute; z-index: 3; bottom: 38px; inset-inline-start: max(20px, calc((100% - var(--max)) / 2)); font-size: .82rem; color: var(--muted); }
+
+/* ---------------------------------------------------------------- 5. NanoLab */
+.nl { position: relative; padding: clamp(72px, 9vw, 128px) 0; overflow: hidden; background: radial-gradient(70% 60% at 50% 108%, rgba(255, 201, 60, .17), transparent 70%), var(--bg); }
+.nl .sh-s { color: var(--na); } .nl .sh { margin: 0; } .nl .sh h2 { font-size: clamp(3.4rem, 10vw, 8rem); line-height: 1; letter-spacing: -.045em; }
+.nl .sh p { font-size: 1.16rem; margin-top: 18px; }
+.nl-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px 56px; align-items: end; }
+.nl-cta { display: grid; gap: 10px; } .nl-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); justify-self: start; }
+.scan { margin: 44px 0 0; }
+.scan canvas { display: block; width: 100%; height: clamp(260px, 38vh, 400px); }
+.scan figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding-top: 12px; font-size: .92rem; color: var(--muted); }
+.scan-r { display: flex; flex-wrap: wrap; gap: 4px 26px; } .scan-r bdi { font: 600 .95rem var(--mono); color: var(--na); }
+.tech { list-style: none; display: flex; flex-wrap: wrap; gap: 0 26px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); font: 600 1rem var(--mono); color: var(--ink-2); }
+html[dir="rtl"] .tech { justify-content: flex-end; }
+
+/* ---------------------------------------------------------------- 6. reading */
+.read { padding: clamp(64px, 8vw, 112px) 0; }
+.read-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 72px); align-items: start; }
+.read-a { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.read #latestFiles .file-row { grid-template-columns: 46px minmax(0, 1fr); } .read #latestFiles .btn { grid-column: 2; justify-self: start; }
+
+/* ---------------------------------------------------------------- the rail: where the page is between a metre and an ångström */
+.rail { position: fixed; z-index: 30; top: 50%; left: calc((100vw - var(--max)) / 4 - 14px); height: min(62vh, 520px); width: 28px; margin-top: calc(min(62vh, 520px) / -2 + 20px); color: var(--ink); opacity: 0; transition: opacity .35s, color .35s; pointer-events: none; direction: ltr; }
+html[dir="rtl"] .rail { left: auto; right: calc((100vw - var(--max)) / 4 - 20px); }
+.rail.on { opacity: 1; } .rail.dark { color: #F6F3EB; }
+.rail-t { position: absolute; inset: 0 13px; background: currentColor; opacity: .4; width: 1.5px; }
+.rail-t i { position: absolute; left: -4px; width: 9px; height: 1.5px; background: currentColor; }
+.rail b { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 6px; background: var(--trace); color: #fff; font: 700 .8rem/1.6 var(--mono); white-space: nowrap; }
+.rail.dark b { background: #FFAA76; color: #0B1922; } .rail.na b { background: var(--na); color: var(--na-ink); }
+@media (max-width: 1399px) { .rail { display: none; } }
+
+/* ---------------------------------------------------------------- narrow screens */
+@media (max-width: 1100px) { .h-two { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .h-hero { min-height: 0; }
+  .h-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eb" "nm" "rl" "go" "fig" "ld"; padding-top: 18px; }
+  .h-hero h1, html[lang="ar"] .h-hero h1 { font-size: min(20.6vw, 8rem); } html[lang="en"] .h-hero h1 { font-size: min(15.4vw, 6rem); }
+  .h-role { margin-bottom: 18px; } .h-go { max-width: none; }
+  .h-photo { width: min(46vw, 260px); } .h-fig { padding-top: min(17vw, 96px); } .h-fig figcaption { margin-top: min(15vw, 84px); } .h-lead { margin: 22px 0 0; }
+  .h-foot { flex-direction: column; align-items: stretch; gap: 18px; } .ruler { grid-template-columns: 1fr 1fr; row-gap: 10px; background-size: 100% 7px; } .mo { align-self: center; }
+  .cls-grid, .nl-top, .read-grid { grid-template-columns: minmax(0, 1fr); }
+  .strips { flex-direction: column; height: auto; } .strip, .strip:not(.on):hover { flex: none; }
+  .strip h3 { position: relative; inset: auto; } .st-tab, .strip.on .st-tab { position: relative; inset: auto; width: 100%; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 10px 14px; min-height: 68px; font-size: 1.12rem; pointer-events: auto; }
+  .st-tab > span, html[dir="rtl"] .st-tab > span { writing-mode: horizontal-tb; transform: none; }
+  .st-body { position: relative; inset: auto; width: auto; display: none; } .strip.on .st-body { display: block; }
+  .st-in { position: relative; height: auto; } .st-in canvas { position: relative; inset: auto; height: 58vw; max-height: 380px; } .st-eq { top: 10px; font-size: .92rem; }
+  .st-txt { position: relative; padding: 16px 16px 22px; background: none; } .st-act a { margin-inline-start: 0; }
+  .js .z-step { align-items: flex-end; } .js .z-step > div, .js .z-step:first-child > div { max-width: none; width: 100%; margin-bottom: 84px; padding: 18px 20px 20px; border-radius: 18px; background: rgba(7, 19, 27, .86); }
+  .js .z-stage::after { display: none; } .z-step p { font-size: 1.02rem; line-height: 1.75; } .z-note { display: none; } .z-bar, html[dir="ltr"] .z-bar { bottom: 14px; left: 50%; right: auto; transform: translateX(-50%); padding: 10px 16px 6px; } .z-bar b { font-size: 1.1rem; }
+  .scan canvas { height: 250px; } .nl-btn.xl { padding: 14px 18px 24px; } .nl-btn.xl .nl-t b { font-size: 1.24rem; } .nl-btn.xl .nl-hex { width: 46px; height: 46px; }
+}
+
+/* the visitor's choice (or Windows' "animation effects" switch): calm keeps the light and the slow turning, off keeps nothing */
+html[data-m="off"] .nl-edge, html[data-m="off"] .nl-btn::before, html[data-m="off"] .nl-wave .w2, html[data-m="off"] .z-hint::before { animation: none !important; }
+html[data-m="off"] .nl-wave .w2 { -webkit-mask: none; mask: none; opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-m="off"]) .nl-edge { animation: nlEdge 7s linear infinite !important; }
+  html:not([data-m="off"]) .nl-wave .w2 { animation: nlScan 7s linear infinite !important; }
+  html:not([data-m="off"]) .nl-btn::before { animation: nlGlow 4s ease-in-out infinite alternate !important; }
+  html[data-m="full"] .strip { transition-duration: .6s !important; } html[data-m="full"] .rows a, html[data-m="full"] .rows a::before { transition-duration: .3s !important; }
+  html[data-m="full"] .z-hint::before { animation: zDown 1.8s ease-in-out infinite !important; }
+}
+@media print { .h-atoms, .z-stage, .ruler, .mo, .rail, .nl-pill, .scan, .strips { display: none !important; } .h-hero.lit h1 { color: #000; } .js .z-steps { margin-top: 0; } .js .z-step { min-height: 0; } }
+
+/* without scripts: every experiment is listed, with its link */
+html:not(.js) .strips { display: block; height: auto; } html:not(.js) .strip { padding: 18px; margin-bottom: 10px; } html:not(.js) .strip h3, html:not(.js) .st-tab, html:not(.js) .st-body, html:not(.js) .st-in, html:not(.js) .st-txt { position: static; width: auto; }
+html:not(.js) .st-tab, html:not(.js) .strip.on .st-tab { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0; } html:not(.js) .st-tab > span { writing-mode: horizontal-tb; transform: none !important; } html:not(.js) .st-body { opacity: 1; visibility: visible; display: block; } html:not(.js) .st-txt { padding: 12px 0 0; background: none; }
+html:not(.js) .st-in canvas, html:not(.js) .st-eq, html:not(.js) .st-act button, html:not(.js) .scan canvas { display: none; }
+
+/* added to the home page's styles for the CV and the baccalaureate page.
+   The big button keeps its moving light, in copper: sodium yellow stays with NanoLab. */
+.nl-btn.cu { --na: #FFAA76; --na-ink: #1C0D04; color: #FFF3EA; background: linear-gradient(180deg, #2A160B, #150B05); box-shadow: inset 0 0 0 1px rgba(255, 170, 118, .42), inset 0 -22px 34px -20px rgba(255, 170, 118, .34); }
+.nl-btn.cu::before { background: radial-gradient(closest-side, rgba(255, 150, 92, .46) 40%, transparent); }
+.nl-btn.cu::after { background: linear-gradient(180deg, #FFC39C, #FFAA76); }
+.cu .nl-edge { background: conic-gradient(from var(--a), transparent 0 52%, rgba(255, 170, 118, .5) 66%, #FFD9C0 80%, #fff 84%, rgba(255, 170, 118, .2) 87%, transparent 92%); }
+.cu .nl-wave .w2 { filter: drop-shadow(0 0 5px rgba(255, 150, 92, .95)); } .cu .nl-wave .w2 path { stroke: #FFE3D0; }
+.nl-btn.cu .nl-t { text-shadow: 0 1px 10px #150B05, 0 0 4px #150B05; } .nl-btn.cu .nl-t small { color: #F0D3C0; }
+.nl-btn.cu:hover, .nl-btn.cu:focus-visible { color: var(--na-ink); } .nl-btn.cu:hover .nl-t, .nl-btn.cu:focus-visible .nl-t { text-shadow: none; } .nl-btn.cu:hover small, .nl-btn.cu:focus-visible small { color: #46250F; }
+.nl-btn.cu:hover .nl-wave path, .nl-btn.cu:focus-visible .nl-wave path { stroke: #A4562B; }
+.nl-btn .ic { width: 44px; height: 44px; flex: none; fill: none; stroke: var(--na); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(255, 170, 118, .5)); }
+.nl-btn:hover .ic, .nl-btn:focus-visible .ic { stroke: var(--na-ink); filter: none; }
+
+/* the wave stays behind the words: faint under the text, clear beside it */
+.nl-btn.cu .nl-wave { -webkit-mask: linear-gradient(to left, rgba(0, 0, 0, .3) 0 46%, #000 72%); mask: linear-gradient(to left, rgba(0, 0, 0, .3) 0 46%, #000 72%); }
+html[lang="en"] .nl-btn.cu .nl-wave { transform: scaleX(-1); }
+.num sub { font-size: .72em; line-height: 0; }
+
+/* very large text on a phone: long words may break, nothing leaves the page */
+@media (max-width: 860px) { .h-grid { grid-template-columns: minmax(0, 1fr); } .h-go, .h-go > *, .nl-btn .nl-t, .h-b2 { min-width: 0; } .nl-btn .nl-t, .h-b2, .z-step, .k-t { overflow-wrap: anywhere; } }
+
+.h-two .h-b2 + .h-b2 { margin: 0; }
+.ruler a:last-child::before { background: var(--trace); } .ruler a:last-child bdi { color: var(--trace); }
+.sh.on-dark { margin-bottom: 0; }
+
+/* lines of a list: they come in one after another when the list is reached */
+.io [data-in] > * { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease) calc(var(--i, 0) * 70ms), transform .5s var(--ease) calc(var(--i, 0) * 70ms); }
+.io [data-in].in > * { opacity: 1; transform: none; }
+html[data-m="off"] [data-in] > * { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { html:not([data-m="full"]) [data-in] > * { opacity: 1; transform: none; } }
+
+@media print { .io [data-in] > * { opacity: 1 !important; transform: none !important; } .h-hero { min-height: 0; } .h-go, .h-foot, .h-fig figcaption { display: none !important; } .h-hero h1 { font-size: 24pt !important; line-height: 1.3; } .sh h2, .z-step h2 { font-size: 15pt !important; } .z-step, .js .z-step { min-height: 0 !important; margin: 0 0 8pt !important; display: block !important; } .js .z-steps { margin-top: 0 !important; } .cls, .read, .nl { padding: 8pt 0 !important; } .sh { margin-bottom: 8pt !important; } }
+
+/* the baccalaureate page */
+.h-hero h1 { font-size: clamp(4rem, 9.6vw, 8.8rem); line-height: 1.4; }
+html[lang="en"] .h-hero h1 { font-size: clamp(2.8rem, 6.6vw, 6.1rem); line-height: 1.55; }
+.h-role { margin-bottom: 24px; max-width: 34ch; }
+.h-two { grid-template-columns: 1fr 1fr; }
+.ruler { grid-template-columns: 1fr 1.7fr 1.3fr .9fr .9fr; }
+.h-fig { padding: 0; } .h-room { width: clamp(320px, 33vw, 470px); aspect-ratio: 1 / 1.08; }
+.h-fig figcaption { margin-top: 8px; } .h-fig figcaption > span { max-width: 30ch; }
+.again { visibility: hidden; } .js .again { visibility: visible; }   /* its place is kept, so nothing jumps while the page loads */
+.again { position: relative; z-index: 2; display: flex; margin: 10px auto 0; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line-2); border-radius: 999px; background: rgba(7, 19, 27, .6); color: var(--ink); font-weight: 600; font-size: .92rem; cursor: pointer; } .again:hover { border-color: var(--trace); color: var(--trace); }
+
+/* five units: as long as their lessons */
+.band { display: flex; gap: 3px; margin-top: 30px; max-width: 460px; } .band i { flex: var(--n) 1 0; height: 12px; background: repeating-linear-gradient(to left, transparent 0 calc(100% / var(--n) - 1.5px), var(--bg) calc(100% / var(--n) - 1.5px) calc(100% / var(--n))) var(--c); }
+.rows small { line-height: 1.65; margin-top: 2px; }
+
+/* the lessons beside the drawing */
+.units .z-step h3 { font-size: clamp(1.7rem, 2.9vw, 2.5rem); margin-bottom: 12px; } .units .z-s { color: var(--c); font-family: var(--font); font-size: 1.02rem; }
+.js .units .z-step > div { max-width: 430px; width: 100%; } .js .units .z-step:first-child > div { max-width: 540px; }
+.les { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.les a { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 5px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.45; transition: padding .22s var(--ease), background .22s; }
+.les bdi { flex: none; width: 34px; font: 600 1rem var(--mono); color: var(--c); text-align: center; }
+.les .arr { width: 18px; height: 18px; margin-inline-start: auto; flex: none; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .55; transition: opacity .2s; }
+.les a:hover, .les a:focus-visible { padding-inline: 12px; background: color-mix(in srgb, var(--c) 17%, transparent); } .les a:hover .arr { opacity: 1; }
+
+.st-eq sub { font-size: .7em; }
+
+.nl.cu-s { background: radial-gradient(70% 60% at 50% 108%, rgba(255, 150, 92, .2), transparent 70%), var(--bg); border-top: 1px solid var(--line); }
+.cu-s .sh h2 { font-size: clamp(3rem, 8vw, 6.4rem); line-height: 1.3; letter-spacing: 0; } html[lang="en"] .cu-s .sh h2 { line-height: 1.05; letter-spacing: -.035em; }
+.cu-s .sh p { margin-top: 10px; }
+.kinds { list-style: none; counter-reset: k; margin: clamp(36px, 5vw, 60px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink-2); }
+.kinds li { counter-increment: k; display: flex; align-items: center; gap: 16px; padding: 22px 0; } .kinds li + li { padding-inline-start: 26px; border-inline-start: 1px solid var(--line-2); }
+.kinds li::before { content: counter(k); font: 700 clamp(1.9rem, 3vw, 2.6rem) / 1 var(--mono); color: var(--trace); } .kinds b { font-size: clamp(1.14rem, 1.9vw, 1.42rem); }
+
+.msg-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 28px clamp(32px, 6vw, 84px); align-items: start; } .msg-grid .sh { margin: 0; } .msg-grid .sh h2 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); }
+.msgf { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; } .msgf .full { grid-column: 1 / -1; }
 .msgf label { display: block; font-weight: 600; margin-bottom: 6px; }
-.msgf input, .msgf textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; background: var(--surface); color: var(--ink); font: 16px/1.7 var(--font); }
-.msgf textarea { resize: vertical; min-height: 150px; }
-.msgf input:focus, .msgf textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.msgf .hp { position: absolute; inset-inline-start: -9999px; width: 1px; }
-.msgf [role=status] { min-height: 28px; margin: 0; font-weight: 600; }
-.msgf .good { color: var(--teal); } .msgf .bad { color: var(--coral); }
-.sub { color: var(--muted); max-width: 70ch; margin: 8px 0 0; }
-@media (max-width: 640px) { .msgf { grid-template-columns: 1fr; } }
+.msgf input, .msgf textarea { width: 100%; border: 1.5px solid var(--line-2); border-radius: 12px; padding: 11px 14px; min-height: 50px; background: var(--surface); color: var(--ink); font: 16px/1.7 var(--font); }
+.msgf textarea { resize: vertical; min-height: 170px; display: block; } .msgf input:focus, .msgf textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.msgf .hp { position: absolute; inset-inline-start: -9999px; width: 1px; min-height: 0; } .msgf [role=status] { min-height: 28px; margin: 0; font-weight: 600; }
+.msgf .good { color: var(--sci); } .msgf .bad { color: var(--accent); } .msgf .btn { font-family: var(--font); min-width: 140px; }
+
+@media (max-width: 1100px) { .h-two { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .h-hero h1, html[lang="ar"] .h-hero h1 { font-size: min(18.6vw, 7.4rem); } html[lang="en"] .h-hero h1 { font-size: min(12.4vw, 5.4rem); }
+  .h-grid { grid-template-areas: "eb" "nm" "rl" "go" "fig"; } .h-role { max-width: none; }
+  .h-fig { margin-top: 26px; } .h-room { width: min(86vw, 400px); } .ruler { grid-template-columns: 1fr 1fr; }
+  .msg-grid, .kinds { grid-template-columns: minmax(0, 1fr); } .kinds li { padding: 16px 0; } .kinds li + li { padding-inline-start: 0; border: 0; border-top: 1px solid var(--line); }
+  .js .units .z-step > div, .js .units .z-step:first-child > div { max-width: none; margin-bottom: 22px; padding: 14px 16px 10px; } .units .z-step h3 { margin-bottom: 6px; font-size: 1.5rem; } .les a { font-size: .98rem; min-height: 44px; padding-block: 3px; }
+}
+@media (max-width: 860px) { .st-tab, .st-tab span { white-space: normal; min-width: 0; overflow-wrap: anywhere; } }
+@media (max-width: 560px) { .msgf { grid-template-columns: 1fr; } }
+@media (max-width: 440px) { .h-two { grid-template-columns: minmax(0, 1fr); } }
+@media print { .again, .msgf { display: none !important; } .les a { min-height: 0; } }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="bac" data-root="../">
 <main id="main">
-  <header class="page-head" data-lattice>
-    <div class="wrap">
-      <span class="eyebrow"><span class="ar">الصف الثالث الثانوي العلمي</span><span class="en">Syrian grade 12</span></span>
-      <h1><span class="ar">البكالوريا</span><span class="en">Baccalaureate</span></h1>
-      <p><span class="ar">نوطة الفيزياء، ومنصّة المحاكاة، واختبار البكالوريا، ومراسلة الأستاذ، في مكان واحد.</span><span class="en">The physics booklet, the simulation platform, the exam and a message to the teacher, in one place.</span></p>
-    </div>
-  </header>
 
-  <section class="block">
+  <!-- ============================================================ 1. the title in atoms, beside a row of simple pendulums -->
+  <section class="h-hero night" id="top" aria-labelledby="heroName">
+    <canvas class="h-atoms" id="atoms" aria-hidden="true"></canvas>
+    <div class="wrap h-grid">
+      <p class="h-eb"><span class="ar">الصف الثالث الثانوي العلمي</span><span class="en">Syrian grade 12</span></p>
+      <h1 id="heroName"><span class="ar">البكالوريا</span><span class="en">Baccalaureate</span></h1>
+      <p class="h-role"><span class="ar">فيزياء المنهاج السوري: الدروس والتجارب والنوطة والاختبار</span><span class="en">Physics of the Syrian syllabus: lessons, experiments, booklet and exam</span></p>
+
+      <div class="h-go">
+        <a class="nl-btn cu" id="bacHero" href="../m/"><span class="nl-edge" aria-hidden="true"></span><span class="nl-wave" aria-hidden="true"><svg class="w1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 50.0L0.42 46.5L0.83 43.1L1.25 39.7L1.67 36.4L2.08 33.2L2.50 30.0L2.92 27.0L3.33 24.1L3.75 21.4L4.17 18.9L4.58 16.5L5.00 14.4L5.42 12.5L5.83 10.8L6.25 9.3L6.67 8.2L7.08 7.2L7.50 6.5L7.92 6.1L8.33 6.0L8.75 6.1L9.17 6.5L9.58 7.2L10.00 8.2L10.42 9.3L10.83 10.8L11.25 12.5L11.67 14.4L12.08 16.5L12.50 18.9L12.92 21.4L13.33 24.1L13.75 27.0L14.17 30.0L14.58 33.2L15.00 36.4L15.42 39.7L15.83 43.1L16.25 46.5L16.67 50.0L17.08 53.5L17.50 56.9L17.92 60.3L18.33 63.6L18.75 66.8L19.17 70.0L19.58 73.0L20.00 75.9L20.42 78.6L20.83 81.1L21.25 83.5L21.67 85.6L22.08 87.5L22.50 89.2L22.92 90.7L23.33 91.8L23.75 92.8L24.17 93.5L24.58 93.9L25.00 94.0L25.42 93.9L25.83 93.5L26.25 92.8L26.67 91.8L27.08 90.7L27.50 89.2L27.92 87.5L28.33 85.6L28.75 83.5L29.17 81.1L29.58 78.6L30.00 75.9L30.42 73.0L30.83 70.0L31.25 66.8L31.67 63.6L32.08 60.3L32.50 56.9L32.92 53.5L33.33 50.0L33.75 46.5L34.17 43.1L34.58 39.7L35.00 36.4L35.42 33.2L35.83 30.0L36.25 27.0L36.67 24.1L37.08 21.4L37.50 18.9L37.92 16.5L38.33 14.4L38.75 12.5L39.17 10.8L39.58 9.3L40.00 8.2L40.42 7.2L40.83 6.5L41.25 6.1L41.67 6.0L42.08 6.1L42.50 6.5L42.92 7.2L43.33 8.2L43.75 9.3L44.17 10.8L44.58 12.5L45.00 14.4L45.42 16.5L45.83 18.9L46.25 21.4L46.67 24.1L47.08 27.0L47.50 30.0L47.92 33.2L48.33 36.4L48.75 39.7L49.17 43.1L49.58 46.5L50.00 50.0L50.42 53.5L50.83 56.9L51.25 60.3L51.67 63.6L52.08 66.8L52.50 70.0L52.92 73.0L53.33 75.9L53.75 78.6L54.17 81.1L54.58 83.5L55.00 85.6L55.42 87.5L55.83 89.2L56.25 90.7L56.67 91.8L57.08 92.8L57.50 93.5L57.92 93.9L58.33 94.0L58.75 93.9L59.17 93.5L59.58 92.8L60.00 91.8L60.42 90.7L60.83 89.2L61.25 87.5L61.67 85.6L62.08 83.5L62.50 81.1L62.92 78.6L63.33 75.9L63.75 73.0L64.17 70.0L64.58 66.8L65.00 63.6L65.42 60.3L65.83 56.9L66.25 53.5L66.67 50.0L67.08 46.5L67.50 43.1L67.92 39.7L68.33 36.4L68.75 33.2L69.17 30.0L69.58 27.0L70.00 24.1L70.42 21.4L70.83 18.9L71.25 16.5L71.67 14.4L72.08 12.5L72.50 10.8L72.92 9.3L73.33 8.2L73.75 7.2L74.17 6.5L74.58 6.1L75.00 6.0L75.42 6.1L75.83 6.5L76.25 7.2L76.67 8.2L77.08 9.3L77.50 10.8L77.92 12.5L78.33 14.4L78.75 16.5L79.17 18.9L79.58 21.4L80.00 24.1L80.42 27.0L80.83 30.0L81.25 33.2L81.67 36.4L82.08 39.7L82.50 43.1L82.92 46.5L83.33 50.0L83.75 53.5L84.17 56.9L84.58 60.3L85.00 63.6L85.42 66.8L85.83 70.0L86.25 73.0L86.67 75.9L87.08 78.6L87.50 81.1L87.92 83.5L88.33 85.6L88.75 87.5L89.17 89.2L89.58 90.7L90.00 91.8L90.42 92.8L90.83 93.5L91.25 93.9L91.67 94.0L92.08 93.9L92.50 93.5L92.92 92.8L93.33 91.8L93.75 90.7L94.17 89.2L94.58 87.5L95.00 85.6L95.42 83.5L95.83 81.1L96.25 78.6L96.67 75.9L97.08 73.0L97.50 70.0L97.92 66.8L98.33 63.6L98.75 60.3L99.17 56.9L99.58 53.5L100.00 50.0"/><path d="M0.00 50.0L0.42 53.5L0.83 56.9L1.25 60.3L1.67 63.6L2.08 66.8L2.50 70.0L2.92 73.0L3.33 75.9L3.75 78.6L4.17 81.1L4.58 83.5L5.00 85.6L5.42 87.5L5.83 89.2L6.25 90.7L6.67 91.8L7.08 92.8L7.50 93.5L7.92 93.9L8.33 94.0L8.75 93.9L9.17 93.5L9.58 92.8L10.00 91.8L10.42 90.7L10.83 89.2L11.25 87.5L11.67 85.6L12.08 83.5L12.50 81.1L12.92 78.6L13.33 75.9L13.75 73.0L14.17 70.0L14.58 66.8L15.00 63.6L15.42 60.3L15.83 56.9L16.25 53.5L16.67 50.0L17.08 46.5L17.50 43.1L17.92 39.7L18.33 36.4L18.75 33.2L19.17 30.0L19.58 27.0L20.00 24.1L20.42 21.4L20.83 18.9L21.25 16.5L21.67 14.4L22.08 12.5L22.50 10.8L22.92 9.3L23.33 8.2L23.75 7.2L24.17 6.5L24.58 6.1L25.00 6.0L25.42 6.1L25.83 6.5L26.25 7.2L26.67 8.2L27.08 9.3L27.50 10.8L27.92 12.5L28.33 14.4L28.75 16.5L29.17 18.9L29.58 21.4L30.00 24.1L30.42 27.0L30.83 30.0L31.25 33.2L31.67 36.4L32.08 39.7L32.50 43.1L32.92 46.5L33.33 50.0L33.75 53.5L34.17 56.9L34.58 60.3L35.00 63.6L35.42 66.8L35.83 70.0L36.25 73.0L36.67 75.9L37.08 78.6L37.50 81.1L37.92 83.5L38.33 85.6L38.75 87.5L39.17 89.2L39.58 90.7L40.00 91.8L40.42 92.8L40.83 93.5L41.25 93.9L41.67 94.0L42.08 93.9L42.50 93.5L42.92 92.8L43.33 91.8L43.75 90.7L44.17 89.2L44.58 87.5L45.00 85.6L45.42 83.5L45.83 81.1L46.25 78.6L46.67 75.9L47.08 73.0L47.50 70.0L47.92 66.8L48.33 63.6L48.75 60.3L49.17 56.9L49.58 53.5L50.00 50.0L50.42 46.5L50.83 43.1L51.25 39.7L51.67 36.4L52.08 33.2L52.50 30.0L52.92 27.0L53.33 24.1L53.75 21.4L54.17 18.9L54.58 16.5L55.00 14.4L55.42 12.5L55.83 10.8L56.25 9.3L56.67 8.2L57.08 7.2L57.50 6.5L57.92 6.1L58.33 6.0L58.75 6.1L59.17 6.5L59.58 7.2L60.00 8.2L60.42 9.3L60.83 10.8L61.25 12.5L61.67 14.4L62.08 16.5L62.50 18.9L62.92 21.4L63.33 24.1L63.75 27.0L64.17 30.0L64.58 33.2L65.00 36.4L65.42 39.7L65.83 43.1L66.25 46.5L66.67 50.0L67.08 53.5L67.50 56.9L67.92 60.3L68.33 63.6L68.75 66.8L69.17 70.0L69.58 73.0L70.00 75.9L70.42 78.6L70.83 81.1L71.25 83.5L71.67 85.6L72.08 87.5L72.50 89.2L72.92 90.7L73.33 91.8L73.75 92.8L74.17 93.5L74.58 93.9L75.00 94.0L75.42 93.9L75.83 93.5L76.25 92.8L76.67 91.8L77.08 90.7L77.50 89.2L77.92 87.5L78.33 85.6L78.75 83.5L79.17 81.1L79.58 78.6L80.00 75.9L80.42 73.0L80.83 70.0L81.25 66.8L81.67 63.6L82.08 60.3L82.50 56.9L82.92 53.5L83.33 50.0L83.75 46.5L84.17 43.1L84.58 39.7L85.00 36.4L85.42 33.2L85.83 30.0L86.25 27.0L86.67 24.1L87.08 21.4L87.50 18.9L87.92 16.5L88.33 14.4L88.75 12.5L89.17 10.8L89.58 9.3L90.00 8.2L90.42 7.2L90.83 6.5L91.25 6.1L91.67 6.0L92.08 6.1L92.50 6.5L92.92 7.2L93.33 8.2L93.75 9.3L94.17 10.8L94.58 12.5L95.00 14.4L95.42 16.5L95.83 18.9L96.25 21.4L96.67 24.1L97.08 27.0L97.50 30.0L97.92 33.2L98.33 36.4L98.75 39.7L99.17 43.1L99.58 46.5L100.00 50.0"/></svg><svg class="w2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 50.0L0.42 46.5L0.83 43.1L1.25 39.7L1.67 36.4L2.08 33.2L2.50 30.0L2.92 27.0L3.33 24.1L3.75 21.4L4.17 18.9L4.58 16.5L5.00 14.4L5.42 12.5L5.83 10.8L6.25 9.3L6.67 8.2L7.08 7.2L7.50 6.5L7.92 6.1L8.33 6.0L8.75 6.1L9.17 6.5L9.58 7.2L10.00 8.2L10.42 9.3L10.83 10.8L11.25 12.5L11.67 14.4L12.08 16.5L12.50 18.9L12.92 21.4L13.33 24.1L13.75 27.0L14.17 30.0L14.58 33.2L15.00 36.4L15.42 39.7L15.83 43.1L16.25 46.5L16.67 50.0L17.08 53.5L17.50 56.9L17.92 60.3L18.33 63.6L18.75 66.8L19.17 70.0L19.58 73.0L20.00 75.9L20.42 78.6L20.83 81.1L21.25 83.5L21.67 85.6L22.08 87.5L22.50 89.2L22.92 90.7L23.33 91.8L23.75 92.8L24.17 93.5L24.58 93.9L25.00 94.0L25.42 93.9L25.83 93.5L26.25 92.8L26.67 91.8L27.08 90.7L27.50 89.2L27.92 87.5L28.33 85.6L28.75 83.5L29.17 81.1L29.58 78.6L30.00 75.9L30.42 73.0L30.83 70.0L31.25 66.8L31.67 63.6L32.08 60.3L32.50 56.9L32.92 53.5L33.33 50.0L33.75 46.5L34.17 43.1L34.58 39.7L35.00 36.4L35.42 33.2L35.83 30.0L36.25 27.0L36.67 24.1L37.08 21.4L37.50 18.9L37.92 16.5L38.33 14.4L38.75 12.5L39.17 10.8L39.58 9.3L40.00 8.2L40.42 7.2L40.83 6.5L41.25 6.1L41.67 6.0L42.08 6.1L42.50 6.5L42.92 7.2L43.33 8.2L43.75 9.3L44.17 10.8L44.58 12.5L45.00 14.4L45.42 16.5L45.83 18.9L46.25 21.4L46.67 24.1L47.08 27.0L47.50 30.0L47.92 33.2L48.33 36.4L48.75 39.7L49.17 43.1L49.58 46.5L50.00 50.0L50.42 53.5L50.83 56.9L51.25 60.3L51.67 63.6L52.08 66.8L52.50 70.0L52.92 73.0L53.33 75.9L53.75 78.6L54.17 81.1L54.58 83.5L55.00 85.6L55.42 87.5L55.83 89.2L56.25 90.7L56.67 91.8L57.08 92.8L57.50 93.5L57.92 93.9L58.33 94.0L58.75 93.9L59.17 93.5L59.58 92.8L60.00 91.8L60.42 90.7L60.83 89.2L61.25 87.5L61.67 85.6L62.08 83.5L62.50 81.1L62.92 78.6L63.33 75.9L63.75 73.0L64.17 70.0L64.58 66.8L65.00 63.6L65.42 60.3L65.83 56.9L66.25 53.5L66.67 50.0L67.08 46.5L67.50 43.1L67.92 39.7L68.33 36.4L68.75 33.2L69.17 30.0L69.58 27.0L70.00 24.1L70.42 21.4L70.83 18.9L71.25 16.5L71.67 14.4L72.08 12.5L72.50 10.8L72.92 9.3L73.33 8.2L73.75 7.2L74.17 6.5L74.58 6.1L75.00 6.0L75.42 6.1L75.83 6.5L76.25 7.2L76.67 8.2L77.08 9.3L77.50 10.8L77.92 12.5L78.33 14.4L78.75 16.5L79.17 18.9L79.58 21.4L80.00 24.1L80.42 27.0L80.83 30.0L81.25 33.2L81.67 36.4L82.08 39.7L82.50 43.1L82.92 46.5L83.33 50.0L83.75 53.5L84.17 56.9L84.58 60.3L85.00 63.6L85.42 66.8L85.83 70.0L86.25 73.0L86.67 75.9L87.08 78.6L87.50 81.1L87.92 83.5L88.33 85.6L88.75 87.5L89.17 89.2L89.58 90.7L90.00 91.8L90.42 92.8L90.83 93.5L91.25 93.9L91.67 94.0L92.08 93.9L92.50 93.5L92.92 92.8L93.33 91.8L93.75 90.7L94.17 89.2L94.58 87.5L95.00 85.6L95.42 83.5L95.83 81.1L96.25 78.6L96.67 75.9L97.08 73.0L97.50 70.0L97.92 66.8L98.33 63.6L98.75 60.3L99.17 56.9L99.58 53.5L100.00 50.0"/><path d="M0.00 50.0L0.42 53.5L0.83 56.9L1.25 60.3L1.67 63.6L2.08 66.8L2.50 70.0L2.92 73.0L3.33 75.9L3.75 78.6L4.17 81.1L4.58 83.5L5.00 85.6L5.42 87.5L5.83 89.2L6.25 90.7L6.67 91.8L7.08 92.8L7.50 93.5L7.92 93.9L8.33 94.0L8.75 93.9L9.17 93.5L9.58 92.8L10.00 91.8L10.42 90.7L10.83 89.2L11.25 87.5L11.67 85.6L12.08 83.5L12.50 81.1L12.92 78.6L13.33 75.9L13.75 73.0L14.17 70.0L14.58 66.8L15.00 63.6L15.42 60.3L15.83 56.9L16.25 53.5L16.67 50.0L17.08 46.5L17.50 43.1L17.92 39.7L18.33 36.4L18.75 33.2L19.17 30.0L19.58 27.0L20.00 24.1L20.42 21.4L20.83 18.9L21.25 16.5L21.67 14.4L22.08 12.5L22.50 10.8L22.92 9.3L23.33 8.2L23.75 7.2L24.17 6.5L24.58 6.1L25.00 6.0L25.42 6.1L25.83 6.5L26.25 7.2L26.67 8.2L27.08 9.3L27.50 10.8L27.92 12.5L28.33 14.4L28.75 16.5L29.17 18.9L29.58 21.4L30.00 24.1L30.42 27.0L30.83 30.0L31.25 33.2L31.67 36.4L32.08 39.7L32.50 43.1L32.92 46.5L33.33 50.0L33.75 53.5L34.17 56.9L34.58 60.3L35.00 63.6L35.42 66.8L35.83 70.0L36.25 73.0L36.67 75.9L37.08 78.6L37.50 81.1L37.92 83.5L38.33 85.6L38.75 87.5L39.17 89.2L39.58 90.7L40.00 91.8L40.42 92.8L40.83 93.5L41.25 93.9L41.67 94.0L42.08 93.9L42.50 93.5L42.92 92.8L43.33 91.8L43.75 90.7L44.17 89.2L44.58 87.5L45.00 85.6L45.42 83.5L45.83 81.1L46.25 78.6L46.67 75.9L47.08 73.0L47.50 70.0L47.92 66.8L48.33 63.6L48.75 60.3L49.17 56.9L49.58 53.5L50.00 50.0L50.42 46.5L50.83 43.1L51.25 39.7L51.67 36.4L52.08 33.2L52.50 30.0L52.92 27.0L53.33 24.1L53.75 21.4L54.17 18.9L54.58 16.5L55.00 14.4L55.42 12.5L55.83 10.8L56.25 9.3L56.67 8.2L57.08 7.2L57.50 6.5L57.92 6.1L58.33 6.0L58.75 6.1L59.17 6.5L59.58 7.2L60.00 8.2L60.42 9.3L60.83 10.8L61.25 12.5L61.67 14.4L62.08 16.5L62.50 18.9L62.92 21.4L63.33 24.1L63.75 27.0L64.17 30.0L64.58 33.2L65.00 36.4L65.42 39.7L65.83 43.1L66.25 46.5L66.67 50.0L67.08 53.5L67.50 56.9L67.92 60.3L68.33 63.6L68.75 66.8L69.17 70.0L69.58 73.0L70.00 75.9L70.42 78.6L70.83 81.1L71.25 83.5L71.67 85.6L72.08 87.5L72.50 89.2L72.92 90.7L73.33 91.8L73.75 92.8L74.17 93.5L74.58 93.9L75.00 94.0L75.42 93.9L75.83 93.5L76.25 92.8L76.67 91.8L77.08 90.7L77.50 89.2L77.92 87.5L78.33 85.6L78.75 83.5L79.17 81.1L79.58 78.6L80.00 75.9L80.42 73.0L80.83 70.0L81.25 66.8L81.67 63.6L82.08 60.3L82.50 56.9L82.92 53.5L83.33 50.0L83.75 46.5L84.17 43.1L84.58 39.7L85.00 36.4L85.42 33.2L85.83 30.0L86.25 27.0L86.67 24.1L87.08 21.4L87.50 18.9L87.92 16.5L88.33 14.4L88.75 12.5L89.17 10.8L89.58 9.3L90.00 8.2L90.42 7.2L90.83 6.5L91.25 6.1L91.67 6.0L92.08 6.1L92.50 6.5L92.92 7.2L93.33 8.2L93.75 9.3L94.17 10.8L94.58 12.5L95.00 14.4L95.42 16.5L95.83 18.9L96.25 21.4L96.67 24.1L97.08 27.0L97.50 30.0L97.92 33.2L98.33 36.4L98.75 39.7L99.17 43.1L99.58 46.5L100.00 50.0"/></svg></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><path d="M2 12A10 4 0 1 1 22 12A10 4 0 1 1 2 12ZM7 3.34A10 4 60 1 1 17 20.66A10 4 60 1 1 7 3.34ZM17 3.34A10 4 120 1 1 7 20.66A10 4 120 1 1 17 3.34Z"/></svg><span class="nl-t"><b><span class="ar">منصة البكالوريا</span><span class="en">Baccalaureate platform</span></b><small><span class="ar">21 ظاهرة تفاعلية، تُفتح برمز النوطة</span><span class="en">21 interactive phenomena, opened with the booklet’s code</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <div class="h-two">
+          <a class="h-b2" href="nota/"><b><span class="ar">تحميل النوطة</span><span class="en">Download the booklet</span></b><small><span class="ar">«المُيسَّر في الفيزياء»، 226 صفحة</span><span class="en">“Al-Muyassar in Physics”, 226 pages</span></small></a>
+          <a class="h-b2" href="exam/"><b><span class="ar">ادخل الاختبار</span><span class="en">Start the exam</span></b><small><span class="ar">بمفتاح من الأستاذ</span><span class="en">With a key from the teacher</span></small></a>
+        </div>
+        <ul class="h-links">
+          <li><a href="sim/"><span class="ar">منصّة المحاكاة</span><span class="en">Simulations</span></a></li>
+          <li><a href="#msg"><span class="ar">راسل الأستاذ</span><span class="en">Write to the teacher</span></a></li>
+        </ul>
+      </div>
+
+      <figure class="h-fig" id="pend">
+        <div class="h-room" id="room"></div>
+        <figcaption><i class="h-bar" id="heroBar"></i><bdi dir="ltr">20 cm</bdi><span><span class="ar">15 نوّاساً بسيطاً، تعود معاً كل 30 ثانية</span><span class="en">15 simple pendulums, back together every 30 s</span></span></figcaption>
+        <button type="button" class="again" id="again"><span class="ar">أطلقها من جديد</span><span class="en">Release them again</span></button>
+      </figure>
+    </div>
+
+    <div class="wrap h-foot">
+      <nav class="ruler" id="ruler" aria-label="أقسام الصفحة — Page sections">
+        <a href="#study"><bdi dir="ltr">4</bdi><span class="ar">أدوات الدراسة</span><span class="en">Study tools</span></a>
+        <a href="#units"><bdi dir="ltr">1 → 21</bdi><span class="ar">دروس المنهاج</span><span class="en">The lessons</span></a>
+        <a href="#try"><bdi dir="ltr">5</bdi><span class="ar">تجارب الوحدات</span><span class="en">Unit experiments</span></a>
+        <a href="#exam"><bdi dir="ltr">3</bdi><span class="ar">الاختبار</span><span class="en">The exam</span></a>
+        <a href="#msg"><bdi dir="ltr">@</bdi><span class="ar">راسل الأستاذ</span><span class="en">Message</span></a>
+      </nav>
+      <button class="mo" id="motionBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg><span></span></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2. the four tools -->
+  <section class="cls" id="study" aria-labelledby="stT">
     <div class="wrap">
-      <div class="grid c2 bac">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div><h3><span class="ar">منصة البكالوريا</span><span class="en">Baccalaureate platform</span></h3><p><span class="ar">21 ظاهرة تفاعلية، واحدة لكل درس، مع أسئلة قصيرة. تُفتح برمز النوطة.</span><span class="en">21 interactive phenomena, one per lesson, with short questions. Opens with the code of the booklet.</span></p><a class="btn gold" href="../m/"><span class="ar">افتح منصة البكالوريا</span><span class="en">Open the platform</span></a></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13M9 8h6M9 11h4"/></svg></div><h3><span class="ar">نوطة «المُيسَّر في الفيزياء»</span><span class="en">The booklet “Al-Muyassar in Physics”</span></h3><p><span class="ar">شرح المنهاج كاملاً مع حلول أسئلة الكتاب، وفصل لحلّ أسئلة الدورات. 226 صفحة. التحميل بكود من الأستاذ.</span><span class="en">The whole syllabus with solutions to the textbook questions and a chapter of solved past papers (in Arabic). 226 pages. Download with a code from the teacher.</span></p><a class="btn primary" href="nota/"><span class="ar">تحميل النوطة</span><span class="en">Download the booklet</span></a></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></div><h3><span class="ar">منصّة المحاكاة لدروس البكالوريا</span><span class="en">Simulations for the baccalaureate lessons</span></h3><p><span class="ar">محاكاة لكل درس: توقّع النتيجة، ثم غيّر القيم وشاهد، ثم راجع القانون.</span><span class="en">A simulation for each lesson: predict, change the values and watch, then review the law (in Arabic).</span></p><a class="btn outline" href="sim/"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulations</span></a></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h2"/><path d="M9 13l2 2 4-4"/></svg></div><h3><span class="ar">اختبار البكالوريا في الفيزياء</span><span class="en">Baccalaureate physics exam</span></h3><p><span class="ar">ثلاثة أنماط: نموذج شامل، ونموذج مؤتمت، وتدريب على وحدة. مع العلامة والحلّ المفصّل. يُفتح بمفتاح من الأستاذ.</span><span class="en">Three kinds: a full paper, a multiple-choice paper and practice on one unit, with marks and full solutions. Opens with a key from the teacher (in Arabic).</span></p><a class="btn primary" href="exam/"><span class="ar">ادخل الاختبار</span><span class="en">Start the exam</span></a></div>
+      <header class="sh"><h2 id="stT"><span class="ar">أدوات الدراسة</span><span class="en">Study tools</span></h2></header>
+      <div class="cls-grid">
+        <div class="cls-text">
+          <p class="big"><span class="ar">21 درساً في خمس وحدات. لكل درس شرح في النوطة، وظاهرة تفاعلية، ومحاكاة.</span><span class="en">21 lessons in five units. Each has its explanation in the booklet, an interactive phenomenon and a simulation.</span></p>
+          <p><span class="ar">المحاكاة متاحة للجميع. تُفتح المنصّة برمز النوطة، والاختبار بمفتاح من الأستاذ.</span><span class="en">The simulations are open to all. The platform opens with the booklet’s code, the exam with a key from the teacher.</span></p>
+          <div class="band" id="band" aria-hidden="true"><i style="--n:5;--c:#0E7C86"></i><i style="--n:6;--c:#3D4DB7"></i><i style="--n:2;--c:#2F855A"></i><i style="--n:7;--c:#C2410C"></i><i style="--n:1;--c:#7B3FA0"></i></div>
+        </div>
+        <ul class="rows" data-in>
+          <li class="hot"><a href="../m/"><span class="r-t"><b><span class="ar">منصة البكالوريا</span><span class="en">Baccalaureate platform</span></b><small><span class="ar">21 ظاهرة تفاعلية، واحدة لكل درس، مع أسئلة قصيرة. تُفتح برمز النوطة.</span><span class="en">21 interactive phenomena, one per lesson, with short questions. Opens with the code of the booklet.</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="nota/"><span class="r-t"><b><span class="ar">نوطة «المُيسَّر في الفيزياء»</span><span class="en">The booklet “Al-Muyassar in Physics”</span></b><small><span class="ar">شرح المنهاج كاملاً مع حلول أسئلة الكتاب، وفصل لحلّ أسئلة الدورات. 226 صفحة. التحميل بكود من الأستاذ.</span><span class="en">The whole syllabus with solutions to the textbook questions and a chapter of solved past papers (in Arabic). 226 pages. Download with a code from the teacher.</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/"><span class="r-t"><b><span class="ar">منصّة المحاكاة لدروس البكالوريا</span><span class="en">Simulations for the lessons</span></b><small><span class="ar">محاكاة لكل درس: توقّع النتيجة، ثم غيّر القيم وشاهد، ثم راجع القانون.</span><span class="en">A simulation for each lesson: predict, change the values and watch, then review the law (in Arabic).</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="exam/"><span class="r-t"><b><span class="ar">اختبار البكالوريا في الفيزياء</span><span class="en">Baccalaureate physics exam</span></b><small><span class="ar">ثلاثة أنماط، مع العلامة والحلّ المفصّل. يُفتح بمفتاح من الأستاذ.</span><span class="en">Three kinds, with marks and full solutions. Opens with a key from the teacher (in Arabic).</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="block alt" id="msg">
+  <!-- ============================================================ 3. the syllabus: the same points take the shape of each unit -->
+  <section class="zoom units night" id="units" aria-labelledby="unT">
+    <div class="z-stage" aria-hidden="true"><canvas id="unitCv"></canvas><span class="z-note" id="unNote"></span></div>
+    <div class="z-steps">
+      <header class="z-step"><div><h2 id="unT"><span class="ar">من النوّاس إلى المجرّة</span><span class="en">From the pendulum to the galaxy</span></h2><p><span class="ar">خمس وحدات، و21 درساً. اختر درساً لتفتح محاكاته.</span><span class="en">Five units, 21 lessons. Pick one to open its simulation.</span></p><p class="z-hint"><span class="ar">مرّر لتنتقل بين الوحدات</span><span class="en">Scroll through the units</span></p></div></header>
+      <article class="z-step" style="--c:#3FC9D6" data-l="1–5"><div><span class="z-s"><span class="ar">الوحدة الأولى</span><span class="en">Unit 1</span></span><h3><span class="ar">الحركة والتحريك</span><span class="en">Motion and dynamics</span></h3>
+        <ol class="les">
+          <li><a href="sim/01-1.html"><bdi>1</bdi><span><span class="ar">الحركة التوافقية البسيطة</span><span class="en">Simple harmonic motion</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/02-1.html"><bdi>2</bdi><span><span class="ar">الاهتزازات الجيبية الدورانية</span><span class="en">Rotational oscillations</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/03-1.html"><bdi>3</bdi><span><span class="ar">الاهتزازات غير التوافقية</span><span class="en">Non-harmonic oscillations</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/04-1.html"><bdi>4</bdi><span><span class="ar">ميكانيك السوائل المتحرّكة</span><span class="en">Mechanics of moving fluids</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/05-1.html"><bdi>5</bdi><span><span class="ar">النسبية الخاصة</span><span class="en">Special relativity</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ol></div></article>
+      <article class="z-step" style="--c:#8E9BFF" data-l="6–11"><div><span class="z-s"><span class="ar">الوحدة الثانية</span><span class="en">Unit 2</span></span><h3><span class="ar">الكهرباء والمغناطيسية</span><span class="en">Electricity and magnetism</span></h3>
+        <ol class="les">
+          <li><a href="sim/06-1.html"><bdi>6</bdi><span><span class="ar">المغناطيسية</span><span class="en">Magnetism</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/07-1.html"><bdi>7</bdi><span><span class="ar">فعل الحقل المغناطيسي في التيار الكهربائي</span><span class="en">Magnetic force on a current</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/08-1.html"><bdi>8</bdi><span><span class="ar">التحريض الكهرطيسي</span><span class="en">Electromagnetic induction</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/09-1.html"><bdi>9</bdi><span><span class="ar">الدارة المهتزّة والتيارات عالية التواتر</span><span class="en">Oscillating circuits, high-frequency currents</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/10-1.html"><bdi>10</bdi><span><span class="ar">التيار المتناوب الجيبي</span><span class="en">Alternating current</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/11-1.html"><bdi>11</bdi><span><span class="ar">المحوّلات الكهربائية</span><span class="en">Transformers</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ol></div></article>
+      <article class="z-step" style="--c:#5FD39A" data-l="12–13"><div><span class="z-s"><span class="ar">الوحدة الثالثة</span><span class="en">Unit 3</span></span><h3><span class="ar">الأمواج المستقرّة</span><span class="en">Standing waves</span></h3>
+        <ol class="les">
+          <li><a href="sim/12-1.html"><bdi>12</bdi><span><span class="ar">الأمواج المستقرّة العرضية</span><span class="en">Transverse standing waves</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/13-1.html"><bdi>13</bdi><span><span class="ar">الأمواج المستقرّة الطولية</span><span class="en">Longitudinal standing waves</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ol></div></article>
+      <article class="z-step" style="--c:#FF9A6B" data-l="14–20"><div><span class="z-s"><span class="ar">الوحدة الرابعة</span><span class="en">Unit 4</span></span><h3><span class="ar">الفيزياء الذرّية والإلكترونية</span><span class="en">Atomic and electronic physics</span></h3>
+        <ol class="les">
+          <li><a href="sim/14-1.html"><bdi>14</bdi><span><span class="ar">نماذج الذرّة والطيوف الذرّية</span><span class="en">Models of the atom and atomic spectra</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/15-1.html"><bdi>15</bdi><span><span class="ar">انتزاع الإلكترونات وتسريعها</span><span class="en">Freeing and accelerating electrons</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/16-1.html"><bdi>16</bdi><span><span class="ar">الأشعة المهبطية</span><span class="en">Cathode rays</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/17-1.html"><bdi>17</bdi><span><span class="ar">الفعل الكهرحراري وراسم الاهتزاز</span><span class="en">Thermionic effect and the oscilloscope</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/18-1.html"><bdi>18</bdi><span><span class="ar">نظرية الكم والفعل الكهرضوئي</span><span class="en">Quantum theory and the photoelectric effect</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/19-1.html"><bdi>19</bdi><span><span class="ar">الأشعة السينية</span><span class="en">X-rays</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sim/20-1.html"><bdi>20</bdi><span><span class="ar">أشعة الليزر</span><span class="en">Lasers</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ol></div></article>
+      <article class="z-step" style="--c:#C79BFF" data-l="21"><div><span class="z-s"><span class="ar">الوحدة الخامسة</span><span class="en">Unit 5</span></span><h3><span class="ar">الفيزياء الفلكية</span><span class="en">Astrophysics</span></h3>
+        <ol class="les">
+          <li><a href="sim/21-1.html"><bdi>21</bdi><span><span class="ar">الفيزياء الفلكية</span><span class="en">Astrophysics</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        </ol></div></article>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4. one experiment from each unit, one of them open -->
+  <section class="bench night" id="try" aria-labelledby="tryT">
     <div class="wrap">
-      <div class="section-title"><div><span class="kicker"><span class="ar">تواصل</span><span class="en">Contact</span></span><h2><span class="ar">راسل الأستاذ</span><span class="en">Write to the teacher</span></h2><p class="sub"><span class="ar">سؤال في الفيزياء، أو ملاحظة على النوطة أو المنصّة؟ تصل رسالتك إلى الأستاذ وحده.</span><span class="en">A physics question, or a remark about the booklet or the platform? Only the teacher reads it.</span></p></div></div>
+      <header class="sh"><h2 id="tryT"><span class="ar">جرّب الآن</span><span class="en">Try it now</span></h2>
+        <p><span class="ar">تجربة من كل وحدة. توقّع أولاً، ثم شاهد.</span><span class="en">One experiment from each unit. Predict first, then watch.</span> <a href="sim/"><span class="ar">كل المحاكاة</span><span class="en">All simulations</span></a></p></header>
+      <div class="strips" id="strips">
+        <article class="strip on" data-lab="u1" id="try-1" style="--c:#3FC9D6">
+          <h3><button type="button" class="st-tab" aria-expanded="true" aria-controls="sb-u1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M12 3v2l-3 1.5 6 2.5-6 2.5 6 2.5-3 1.5V17"/><rect x="8.5" y="17" width="7" height="4.5" rx="1"/></svg></i><span><span class="ar">النوّاس المرن</span><span class="en">Spring pendulum</span></span></button></h3>
+          <div class="st-body" id="sb-u1"><div class="st-in"><canvas aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">T₀ = 2π√(m/k)</span>
+            <div class="st-txt"><p class="st-q"><span class="ar">نابضان متماثلان، وكتلة الثاني أربعة أمثال الأولى. كيف يصبح دوره؟</span><span class="en">Two identical springs; the second mass is four times the first. How does its period compare?</span></p>
+              <div class="st-act"><button type="button" data-act="2"><span class="ar">يتضاعف مرتين</span><span class="en">Twice as long</span></button><button type="button" data-act="4"><span class="ar">يتضاعف أربع مرات</span><span class="en">Four times as long</span></button><a href="sim/01-1.html"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulation</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="u2" id="try-2" style="--c:#8E9BFF">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-u2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v10M20 7v10M4 7c0-2 4-2 4 0v10c0 2 4 2 4 0V7c0-2 4-2 4 0v10c0 2 4 2 4 0"/></svg></i><span><span class="ar">التحريض الكهرطيسي</span><span class="en">Electromagnetic induction</span></span></button></h3>
+          <div class="st-body" id="sb-u2"><div class="st-in"><canvas aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">ε = −dΦ/dt</span>
+            <div class="st-txt"><p class="st-q"><span class="ar">مرّر المغناطيس في الوشيعة ببطء، ثم بسرعة. أيّهما يحرّف المقياس أكثر؟</span><span class="en">Pass the magnet through the coil slowly, then fast. Which deflects the meter more?</span></p>
+              <div class="st-act"><button type="button" data-act="slow"><span class="ar">ببطء</span><span class="en">Slowly</span></button><button type="button" data-act="fast"><span class="ar">بسرعة</span><span class="en">Fast</span></button><a href="sim/08-1.html"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulation</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="u3" id="try-3" style="--c:#5FD39A">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-u3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3.3-9 6.7-9 10 0s6.7 9 10 0M2 12c3.3 9 6.7 9 10 0s6.7-9 10 0"/></svg></i><span><span class="ar">الأمواج المستقرّة</span><span class="en">Standing waves</span></span></button></h3>
+          <div class="st-body" id="sb-u3"><div class="st-in"><canvas aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">L = n λ/2</span>
+            <div class="st-txt"><p class="st-q"><span class="ar">يهتزّ الوتر بمغزل واحد عند <bdi dir="ltr">10 Hz</bdi>. عند أيّ تواتر تظهر ثلاثة مغازل؟</span><span class="en">The string shows one loop at 10 Hz. At which frequency do three loops appear?</span></p>
+              <div class="st-act"><button type="button" data-act="25"><bdi dir="ltr">25 Hz</bdi></button><button type="button" data-act="30"><bdi dir="ltr">30 Hz</bdi></button><a href="sim/12-1.html"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulation</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="u4" id="try-4" style="--c:#FF9A6B">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-u4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M3 4l7 9M8 3l5 8"/><circle cx="17" cy="8" r="2.4"/><path d="M14 17l2-5"/></svg></i><span><span class="ar">الفعل الكهرضوئي</span><span class="en">Photoelectric effect</span></span></button></h3>
+          <div class="st-body" id="sb-u4"><div class="st-in"><canvas aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">E<sub>k</sub> = hf − W<sub>s</sub></span>
+            <div class="st-txt"><p class="st-q"><span class="ar">الضوء الأحمر لا ينتزع أيّ إلكترون من البوتاسيوم. ماذا تغيّر لتنتزعه؟</span><span class="en">Red light frees no electron from potassium. What would you change to free one?</span></p>
+              <div class="st-act"><button type="button" data-act="more"><span class="ar">أزيد شدّة الضوء</span><span class="en">More intense light</span></button><button type="button" data-act="violet"><span class="ar">أستعمل ضوءاً بنفسجياً</span><span class="en">Violet light</span></button><a href="sim/18-1.html"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulation</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+        <article class="strip" data-lab="u5" id="try-5" style="--c:#C79BFF">
+          <h3><button type="button" class="st-tab" aria-expanded="false" aria-controls="sb-u5"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10c5-3 9 1 7 5M12 14c-5 3-9-1-7-5"/><path d="M3 20h18" opacity=".5"/></svg></i><span><span class="ar">تأثير دوبلر</span><span class="en">Doppler effect</span></span></button></h3>
+          <div class="st-body" id="sb-u5"><div class="st-in"><canvas aria-hidden="true"></canvas>
+            <span class="st-eq" aria-hidden="true">Δλ/λ = v/c</span>
+            <div class="st-txt"><p class="st-q"><span class="ar">خطوط الهيدروجين في طيف المجرّة منزاحة نحو الأحمر. هل تقترب منّا أم تبتعد؟</span><span class="en">The hydrogen lines in a galaxy’s spectrum are shifted towards the red. Is it approaching or receding?</span></p>
+              <div class="st-act"><button type="button" data-act="near"><span class="ar">تقترب</span><span class="en">Approaching</span></button><button type="button" data-act="far"><span class="ar">تبتعد</span><span class="en">Receding</span></button><a href="sim/21-1.html"><span class="ar">افتح المحاكاة</span><span class="en">Open the simulation</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+              <p class="st-r"></p><p class="st-a" aria-live="polite"></p></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5. the exam -->
+  <section class="nl cu-s night" id="exam" aria-labelledby="exT">
+    <div class="wrap">
+      <div class="nl-top">
+        <header class="sh"><h2 id="exT"><span class="ar">الاختبار</span><span class="en">The exam</span></h2>
+          <p><span class="ar">أسئلة الدورات ومسائل الكتاب ومسائل التحدّي، مع العلامة والحلّ المفصّل بعد التسليم.</span><span class="en">Past-paper questions, textbook problems and challenge problems, with the mark and full solutions after you submit (in Arabic).</span></p></header>
+        <div class="nl-cta"><a class="nl-btn cu xl" href="exam/"><span class="nl-edge" aria-hidden="true"></span><span class="nl-wave" aria-hidden="true"><svg class="w1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 50.0L0.42 46.5L0.83 43.1L1.25 39.7L1.67 36.4L2.08 33.2L2.50 30.0L2.92 27.0L3.33 24.1L3.75 21.4L4.17 18.9L4.58 16.5L5.00 14.4L5.42 12.5L5.83 10.8L6.25 9.3L6.67 8.2L7.08 7.2L7.50 6.5L7.92 6.1L8.33 6.0L8.75 6.1L9.17 6.5L9.58 7.2L10.00 8.2L10.42 9.3L10.83 10.8L11.25 12.5L11.67 14.4L12.08 16.5L12.50 18.9L12.92 21.4L13.33 24.1L13.75 27.0L14.17 30.0L14.58 33.2L15.00 36.4L15.42 39.7L15.83 43.1L16.25 46.5L16.67 50.0L17.08 53.5L17.50 56.9L17.92 60.3L18.33 63.6L18.75 66.8L19.17 70.0L19.58 73.0L20.00 75.9L20.42 78.6L20.83 81.1L21.25 83.5L21.67 85.6L22.08 87.5L22.50 89.2L22.92 90.7L23.33 91.8L23.75 92.8L24.17 93.5L24.58 93.9L25.00 94.0L25.42 93.9L25.83 93.5L26.25 92.8L26.67 91.8L27.08 90.7L27.50 89.2L27.92 87.5L28.33 85.6L28.75 83.5L29.17 81.1L29.58 78.6L30.00 75.9L30.42 73.0L30.83 70.0L31.25 66.8L31.67 63.6L32.08 60.3L32.50 56.9L32.92 53.5L33.33 50.0L33.75 46.5L34.17 43.1L34.58 39.7L35.00 36.4L35.42 33.2L35.83 30.0L36.25 27.0L36.67 24.1L37.08 21.4L37.50 18.9L37.92 16.5L38.33 14.4L38.75 12.5L39.17 10.8L39.58 9.3L40.00 8.2L40.42 7.2L40.83 6.5L41.25 6.1L41.67 6.0L42.08 6.1L42.50 6.5L42.92 7.2L43.33 8.2L43.75 9.3L44.17 10.8L44.58 12.5L45.00 14.4L45.42 16.5L45.83 18.9L46.25 21.4L46.67 24.1L47.08 27.0L47.50 30.0L47.92 33.2L48.33 36.4L48.75 39.7L49.17 43.1L49.58 46.5L50.00 50.0L50.42 53.5L50.83 56.9L51.25 60.3L51.67 63.6L52.08 66.8L52.50 70.0L52.92 73.0L53.33 75.9L53.75 78.6L54.17 81.1L54.58 83.5L55.00 85.6L55.42 87.5L55.83 89.2L56.25 90.7L56.67 91.8L57.08 92.8L57.50 93.5L57.92 93.9L58.33 94.0L58.75 93.9L59.17 93.5L59.58 92.8L60.00 91.8L60.42 90.7L60.83 89.2L61.25 87.5L61.67 85.6L62.08 83.5L62.50 81.1L62.92 78.6L63.33 75.9L63.75 73.0L64.17 70.0L64.58 66.8L65.00 63.6L65.42 60.3L65.83 56.9L66.25 53.5L66.67 50.0L67.08 46.5L67.50 43.1L67.92 39.7L68.33 36.4L68.75 33.2L69.17 30.0L69.58 27.0L70.00 24.1L70.42 21.4L70.83 18.9L71.25 16.5L71.67 14.4L72.08 12.5L72.50 10.8L72.92 9.3L73.33 8.2L73.75 7.2L74.17 6.5L74.58 6.1L75.00 6.0L75.42 6.1L75.83 6.5L76.25 7.2L76.67 8.2L77.08 9.3L77.50 10.8L77.92 12.5L78.33 14.4L78.75 16.5L79.17 18.9L79.58 21.4L80.00 24.1L80.42 27.0L80.83 30.0L81.25 33.2L81.67 36.4L82.08 39.7L82.50 43.1L82.92 46.5L83.33 50.0L83.75 53.5L84.17 56.9L84.58 60.3L85.00 63.6L85.42 66.8L85.83 70.0L86.25 73.0L86.67 75.9L87.08 78.6L87.50 81.1L87.92 83.5L88.33 85.6L88.75 87.5L89.17 89.2L89.58 90.7L90.00 91.8L90.42 92.8L90.83 93.5L91.25 93.9L91.67 94.0L92.08 93.9L92.50 93.5L92.92 92.8L93.33 91.8L93.75 90.7L94.17 89.2L94.58 87.5L95.00 85.6L95.42 83.5L95.83 81.1L96.25 78.6L96.67 75.9L97.08 73.0L97.50 70.0L97.92 66.8L98.33 63.6L98.75 60.3L99.17 56.9L99.58 53.5L100.00 50.0"/><path d="M0.00 50.0L0.42 53.5L0.83 56.9L1.25 60.3L1.67 63.6L2.08 66.8L2.50 70.0L2.92 73.0L3.33 75.9L3.75 78.6L4.17 81.1L4.58 83.5L5.00 85.6L5.42 87.5L5.83 89.2L6.25 90.7L6.67 91.8L7.08 92.8L7.50 93.5L7.92 93.9L8.33 94.0L8.75 93.9L9.17 93.5L9.58 92.8L10.00 91.8L10.42 90.7L10.83 89.2L11.25 87.5L11.67 85.6L12.08 83.5L12.50 81.1L12.92 78.6L13.33 75.9L13.75 73.0L14.17 70.0L14.58 66.8L15.00 63.6L15.42 60.3L15.83 56.9L16.25 53.5L16.67 50.0L17.08 46.5L17.50 43.1L17.92 39.7L18.33 36.4L18.75 33.2L19.17 30.0L19.58 27.0L20.00 24.1L20.42 21.4L20.83 18.9L21.25 16.5L21.67 14.4L22.08 12.5L22.50 10.8L22.92 9.3L23.33 8.2L23.75 7.2L24.17 6.5L24.58 6.1L25.00 6.0L25.42 6.1L25.83 6.5L26.25 7.2L26.67 8.2L27.08 9.3L27.50 10.8L27.92 12.5L28.33 14.4L28.75 16.5L29.17 18.9L29.58 21.4L30.00 24.1L30.42 27.0L30.83 30.0L31.25 33.2L31.67 36.4L32.08 39.7L32.50 43.1L32.92 46.5L33.33 50.0L33.75 53.5L34.17 56.9L34.58 60.3L35.00 63.6L35.42 66.8L35.83 70.0L36.25 73.0L36.67 75.9L37.08 78.6L37.50 81.1L37.92 83.5L38.33 85.6L38.75 87.5L39.17 89.2L39.58 90.7L40.00 91.8L40.42 92.8L40.83 93.5L41.25 93.9L41.67 94.0L42.08 93.9L42.50 93.5L42.92 92.8L43.33 91.8L43.75 90.7L44.17 89.2L44.58 87.5L45.00 85.6L45.42 83.5L45.83 81.1L46.25 78.6L46.67 75.9L47.08 73.0L47.50 70.0L47.92 66.8L48.33 63.6L48.75 60.3L49.17 56.9L49.58 53.5L50.00 50.0L50.42 46.5L50.83 43.1L51.25 39.7L51.67 36.4L52.08 33.2L52.50 30.0L52.92 27.0L53.33 24.1L53.75 21.4L54.17 18.9L54.58 16.5L55.00 14.4L55.42 12.5L55.83 10.8L56.25 9.3L56.67 8.2L57.08 7.2L57.50 6.5L57.92 6.1L58.33 6.0L58.75 6.1L59.17 6.5L59.58 7.2L60.00 8.2L60.42 9.3L60.83 10.8L61.25 12.5L61.67 14.4L62.08 16.5L62.50 18.9L62.92 21.4L63.33 24.1L63.75 27.0L64.17 30.0L64.58 33.2L65.00 36.4L65.42 39.7L65.83 43.1L66.25 46.5L66.67 50.0L67.08 53.5L67.50 56.9L67.92 60.3L68.33 63.6L68.75 66.8L69.17 70.0L69.58 73.0L70.00 75.9L70.42 78.6L70.83 81.1L71.25 83.5L71.67 85.6L72.08 87.5L72.50 89.2L72.92 90.7L73.33 91.8L73.75 92.8L74.17 93.5L74.58 93.9L75.00 94.0L75.42 93.9L75.83 93.5L76.25 92.8L76.67 91.8L77.08 90.7L77.50 89.2L77.92 87.5L78.33 85.6L78.75 83.5L79.17 81.1L79.58 78.6L80.00 75.9L80.42 73.0L80.83 70.0L81.25 66.8L81.67 63.6L82.08 60.3L82.50 56.9L82.92 53.5L83.33 50.0L83.75 46.5L84.17 43.1L84.58 39.7L85.00 36.4L85.42 33.2L85.83 30.0L86.25 27.0L86.67 24.1L87.08 21.4L87.50 18.9L87.92 16.5L88.33 14.4L88.75 12.5L89.17 10.8L89.58 9.3L90.00 8.2L90.42 7.2L90.83 6.5L91.25 6.1L91.67 6.0L92.08 6.1L92.50 6.5L92.92 7.2L93.33 8.2L93.75 9.3L94.17 10.8L94.58 12.5L95.00 14.4L95.42 16.5L95.83 18.9L96.25 21.4L96.67 24.1L97.08 27.0L97.50 30.0L97.92 33.2L98.33 36.4L98.75 39.7L99.17 43.1L99.58 46.5L100.00 50.0"/></svg><svg class="w2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.00 50.0L0.42 46.5L0.83 43.1L1.25 39.7L1.67 36.4L2.08 33.2L2.50 30.0L2.92 27.0L3.33 24.1L3.75 21.4L4.17 18.9L4.58 16.5L5.00 14.4L5.42 12.5L5.83 10.8L6.25 9.3L6.67 8.2L7.08 7.2L7.50 6.5L7.92 6.1L8.33 6.0L8.75 6.1L9.17 6.5L9.58 7.2L10.00 8.2L10.42 9.3L10.83 10.8L11.25 12.5L11.67 14.4L12.08 16.5L12.50 18.9L12.92 21.4L13.33 24.1L13.75 27.0L14.17 30.0L14.58 33.2L15.00 36.4L15.42 39.7L15.83 43.1L16.25 46.5L16.67 50.0L17.08 53.5L17.50 56.9L17.92 60.3L18.33 63.6L18.75 66.8L19.17 70.0L19.58 73.0L20.00 75.9L20.42 78.6L20.83 81.1L21.25 83.5L21.67 85.6L22.08 87.5L22.50 89.2L22.92 90.7L23.33 91.8L23.75 92.8L24.17 93.5L24.58 93.9L25.00 94.0L25.42 93.9L25.83 93.5L26.25 92.8L26.67 91.8L27.08 90.7L27.50 89.2L27.92 87.5L28.33 85.6L28.75 83.5L29.17 81.1L29.58 78.6L30.00 75.9L30.42 73.0L30.83 70.0L31.25 66.8L31.67 63.6L32.08 60.3L32.50 56.9L32.92 53.5L33.33 50.0L33.75 46.5L34.17 43.1L34.58 39.7L35.00 36.4L35.42 33.2L35.83 30.0L36.25 27.0L36.67 24.1L37.08 21.4L37.50 18.9L37.92 16.5L38.33 14.4L38.75 12.5L39.17 10.8L39.58 9.3L40.00 8.2L40.42 7.2L40.83 6.5L41.25 6.1L41.67 6.0L42.08 6.1L42.50 6.5L42.92 7.2L43.33 8.2L43.75 9.3L44.17 10.8L44.58 12.5L45.00 14.4L45.42 16.5L45.83 18.9L46.25 21.4L46.67 24.1L47.08 27.0L47.50 30.0L47.92 33.2L48.33 36.4L48.75 39.7L49.17 43.1L49.58 46.5L50.00 50.0L50.42 53.5L50.83 56.9L51.25 60.3L51.67 63.6L52.08 66.8L52.50 70.0L52.92 73.0L53.33 75.9L53.75 78.6L54.17 81.1L54.58 83.5L55.00 85.6L55.42 87.5L55.83 89.2L56.25 90.7L56.67 91.8L57.08 92.8L57.50 93.5L57.92 93.9L58.33 94.0L58.75 93.9L59.17 93.5L59.58 92.8L60.00 91.8L60.42 90.7L60.83 89.2L61.25 87.5L61.67 85.6L62.08 83.5L62.50 81.1L62.92 78.6L63.33 75.9L63.75 73.0L64.17 70.0L64.58 66.8L65.00 63.6L65.42 60.3L65.83 56.9L66.25 53.5L66.67 50.0L67.08 46.5L67.50 43.1L67.92 39.7L68.33 36.4L68.75 33.2L69.17 30.0L69.58 27.0L70.00 24.1L70.42 21.4L70.83 18.9L71.25 16.5L71.67 14.4L72.08 12.5L72.50 10.8L72.92 9.3L73.33 8.2L73.75 7.2L74.17 6.5L74.58 6.1L75.00 6.0L75.42 6.1L75.83 6.5L76.25 7.2L76.67 8.2L77.08 9.3L77.50 10.8L77.92 12.5L78.33 14.4L78.75 16.5L79.17 18.9L79.58 21.4L80.00 24.1L80.42 27.0L80.83 30.0L81.25 33.2L81.67 36.4L82.08 39.7L82.50 43.1L82.92 46.5L83.33 50.0L83.75 53.5L84.17 56.9L84.58 60.3L85.00 63.6L85.42 66.8L85.83 70.0L86.25 73.0L86.67 75.9L87.08 78.6L87.50 81.1L87.92 83.5L88.33 85.6L88.75 87.5L89.17 89.2L89.58 90.7L90.00 91.8L90.42 92.8L90.83 93.5L91.25 93.9L91.67 94.0L92.08 93.9L92.50 93.5L92.92 92.8L93.33 91.8L93.75 90.7L94.17 89.2L94.58 87.5L95.00 85.6L95.42 83.5L95.83 81.1L96.25 78.6L96.67 75.9L97.08 73.0L97.50 70.0L97.92 66.8L98.33 63.6L98.75 60.3L99.17 56.9L99.58 53.5L100.00 50.0"/><path d="M0.00 50.0L0.42 53.5L0.83 56.9L1.25 60.3L1.67 63.6L2.08 66.8L2.50 70.0L2.92 73.0L3.33 75.9L3.75 78.6L4.17 81.1L4.58 83.5L5.00 85.6L5.42 87.5L5.83 89.2L6.25 90.7L6.67 91.8L7.08 92.8L7.50 93.5L7.92 93.9L8.33 94.0L8.75 93.9L9.17 93.5L9.58 92.8L10.00 91.8L10.42 90.7L10.83 89.2L11.25 87.5L11.67 85.6L12.08 83.5L12.50 81.1L12.92 78.6L13.33 75.9L13.75 73.0L14.17 70.0L14.58 66.8L15.00 63.6L15.42 60.3L15.83 56.9L16.25 53.5L16.67 50.0L17.08 46.5L17.50 43.1L17.92 39.7L18.33 36.4L18.75 33.2L19.17 30.0L19.58 27.0L20.00 24.1L20.42 21.4L20.83 18.9L21.25 16.5L21.67 14.4L22.08 12.5L22.50 10.8L22.92 9.3L23.33 8.2L23.75 7.2L24.17 6.5L24.58 6.1L25.00 6.0L25.42 6.1L25.83 6.5L26.25 7.2L26.67 8.2L27.08 9.3L27.50 10.8L27.92 12.5L28.33 14.4L28.75 16.5L29.17 18.9L29.58 21.4L30.00 24.1L30.42 27.0L30.83 30.0L31.25 33.2L31.67 36.4L32.08 39.7L32.50 43.1L32.92 46.5L33.33 50.0L33.75 53.5L34.17 56.9L34.58 60.3L35.00 63.6L35.42 66.8L35.83 70.0L36.25 73.0L36.67 75.9L37.08 78.6L37.50 81.1L37.92 83.5L38.33 85.6L38.75 87.5L39.17 89.2L39.58 90.7L40.00 91.8L40.42 92.8L40.83 93.5L41.25 93.9L41.67 94.0L42.08 93.9L42.50 93.5L42.92 92.8L43.33 91.8L43.75 90.7L44.17 89.2L44.58 87.5L45.00 85.6L45.42 83.5L45.83 81.1L46.25 78.6L46.67 75.9L47.08 73.0L47.50 70.0L47.92 66.8L48.33 63.6L48.75 60.3L49.17 56.9L49.58 53.5L50.00 50.0L50.42 46.5L50.83 43.1L51.25 39.7L51.67 36.4L52.08 33.2L52.50 30.0L52.92 27.0L53.33 24.1L53.75 21.4L54.17 18.9L54.58 16.5L55.00 14.4L55.42 12.5L55.83 10.8L56.25 9.3L56.67 8.2L57.08 7.2L57.50 6.5L57.92 6.1L58.33 6.0L58.75 6.1L59.17 6.5L59.58 7.2L60.00 8.2L60.42 9.3L60.83 10.8L61.25 12.5L61.67 14.4L62.08 16.5L62.50 18.9L62.92 21.4L63.33 24.1L63.75 27.0L64.17 30.0L64.58 33.2L65.00 36.4L65.42 39.7L65.83 43.1L66.25 46.5L66.67 50.0L67.08 53.5L67.50 56.9L67.92 60.3L68.33 63.6L68.75 66.8L69.17 70.0L69.58 73.0L70.00 75.9L70.42 78.6L70.83 81.1L71.25 83.5L71.67 85.6L72.08 87.5L72.50 89.2L72.92 90.7L73.33 91.8L73.75 92.8L74.17 93.5L74.58 93.9L75.00 94.0L75.42 93.9L75.83 93.5L76.25 92.8L76.67 91.8L77.08 90.7L77.50 89.2L77.92 87.5L78.33 85.6L78.75 83.5L79.17 81.1L79.58 78.6L80.00 75.9L80.42 73.0L80.83 70.0L81.25 66.8L81.67 63.6L82.08 60.3L82.50 56.9L82.92 53.5L83.33 50.0L83.75 46.5L84.17 43.1L84.58 39.7L85.00 36.4L85.42 33.2L85.83 30.0L86.25 27.0L86.67 24.1L87.08 21.4L87.50 18.9L87.92 16.5L88.33 14.4L88.75 12.5L89.17 10.8L89.58 9.3L90.00 8.2L90.42 7.2L90.83 6.5L91.25 6.1L91.67 6.0L92.08 6.1L92.50 6.5L92.92 7.2L93.33 8.2L93.75 9.3L94.17 10.8L94.58 12.5L95.00 14.4L95.42 16.5L95.83 18.9L96.25 21.4L96.67 24.1L97.08 27.0L97.50 30.0L97.92 33.2L98.33 36.4L98.75 39.7L99.17 43.1L99.58 46.5L100.00 50.0"/></svg></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M9 13l2 2 4-4"/></svg><span class="nl-t"><b><span class="ar">ادخل الاختبار</span><span class="en">Start the exam</span></b><small><span class="ar">بمفتاح من الأستاذ</span><span class="en">With a key from the teacher</span></small></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <ol class="kinds" data-in>
+        <li><b><span class="ar">نموذج شامل</span><span class="en">Full paper</span></b></li>
+        <li><b><span class="ar">نموذج مؤتمت</span><span class="en">Multiple-choice paper</span></b></li>
+        <li><b><span class="ar">تدريب على وحدة</span><span class="en">Practice on one unit</span></b></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6. a message to the teacher -->
+  <section class="read" id="msg" aria-labelledby="msT">
+    <div class="wrap msg-grid">
+      <header class="sh"><h2 id="msT"><span class="ar">راسل الأستاذ</span><span class="en">Write to the teacher</span></h2><p><span class="ar">سؤال في الفيزياء، أو ملاحظة على النوطة أو المنصّة؟ تصل رسالتك إلى الأستاذ وحده.</span><span class="en">A physics question, or a remark about the booklet or the platform? Only the teacher reads it.</span></p></header>
       <form class="msgf" id="mf" novalidate>
         <div><label for="mn"><span class="ar">الاسم (اختياري)</span><span class="en">Name (optional)</span></label><input id="mn" maxlength="60" autocomplete="name"></div>
         <div><label for="mc"><span class="ar">واتساب أو بريد للردّ (اختياري)</span><span class="en">WhatsApp or e-mail for a reply (optional)</span></label><input id="mc" maxlength="80"></div>
@@ -64,6 +535,9 @@
     </div>
   </section>
 </main>
+
+<div class="rail" id="rail" aria-hidden="true" hidden><div class="rail-t"></div><b id="railV">1</b></div>
+
 <script src="../data/content.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../m/target.js"></script>
@@ -84,6 +558,319 @@
     } catch { say('bad', 'bad'); }
     $('mb').disabled = false;
   };
+})();
+</script>
+<script>
+(() => {
+'use strict';
+// Omar Yousef — shared by the CV and the baccalaureate page, in the manner of the home page.
+// Everything here only adds to the page: without it every text, link and image is already there.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const html = document.documentElement, rtl = () => html.dir === 'rtl', ar = () => html.lang === 'ar';
+const t = (a, e) => `<span class="ar">${a}</span><span class="en">${e}</span>`, ltr = (s) => `<bdi dir="ltr">${s}</bdi>`;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, sm = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const DPR = () => Math.min(1.75, devicePixelRatio || 1);
+const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+// ================================================================ motion: full, calm (Windows asks for less motion), off — the same choice as on the home page
+const calmPref = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let saved = null; try { saved = localStorage.getItem('oyMotion'); } catch { /* private mode */ }
+let M = saved === 'full' || saved === 'off' ? saved : calmPref ? 'calm' : 'full';
+const onMode = [], mBtn = $('#motionBtn');
+function setMode(m, keep) {
+  M = m; html.dataset.m = m; if (keep) try { localStorage.setItem('oyMotion', m); } catch { /* */ }
+  mBtn.hidden = false; mBtn.querySelector('path').setAttribute('d', m === 'full' ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+  mBtn.querySelector('span').innerHTML = m === 'full' ? t('أوقف الحركة', 'Stop motion') : m === 'calm' ? t('شغّل الحركة كاملة', 'Full motion') : t('شغّل الحركة', 'Start motion');
+  onMode.forEach((f) => f());
+}
+mBtn.addEventListener('click', () => setMode(M === 'full' ? 'off' : 'full', true));
+
+/** a loop that runs only while its element is on screen, the tab is visible and motion is allowed */
+function stage(el, draw, gate = () => true) {
+  let seen = !('IntersectionObserver' in window), raf = 0, last = 0;
+  const f = (now) => { raf = 0; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; draw(dt, now / 1000); kick(); };
+  const kick = () => { if (!raf && seen && !document.hidden && M !== 'off' && gate()) raf = requestAnimationFrame(f); else if (!raf) last = 0; };
+  if (!seen) new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) draw(0, performance.now() / 1000); kick(); }).observe(el);
+  document.addEventListener('visibilitychange', kick); onMode.push(() => { if (seen) draw(0, performance.now() / 1000); kick(); });
+  return { kick, once: () => { if (!raf) requestAnimationFrame((n) => draw(0, n / 1000)); } };
+}
+/** a canvas kept at the size of its box */
+function board(cv, fit) {
+  const o = { cv, ctx: cv.getContext('2d'), W: 0, H: 0, d: 1 };
+  o.fit = () => { o.d = DPR(); o.W = cv.clientWidth; o.H = cv.clientHeight; if (!o.W || !o.H) return false; cv.width = Math.round(o.W * o.d); cv.height = Math.round(o.H * o.d); o.ctx.setTransform(o.d, 0, 0, o.d, 0, 0); fit && fit(o); return true; };
+  return o;
+}
+
+// ---------------------------------------------------------------- shaded spheres, drawn once at several depths
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, u) => a.map((x, i) => Math.round(lerp(x, b[i], u))), css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const BG = hex('#07131B');
+function sphere(color, r, fade = 0) {
+  const s = Math.max(4, Math.ceil(r * 2 + 2)), c = document.createElement('canvas'); c.width = c.height = s;
+  const x = c.getContext('2d'), m = s / 2, base = hex(color), g = x.createRadialGradient(m - r * .36, m - r * .4, r * .05, m, m, r);
+  g.addColorStop(0, css(mix(mix(base, [255, 255, 255], .72), BG, fade))); g.addColorStop(.32, css(mix(base, BG, fade)));
+  g.addColorStop(.78, css(mix(mix(base, [6, 10, 16], .5), BG, fade))); g.addColorStop(1, css(mix(mix(base, [6, 10, 16], .74), BG, fade)));
+  x.fillStyle = g; x.beginPath(); x.arc(m, m, r, 0, 7); x.fill(); return c;
+}
+function glow(color, r) {
+  const c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2); const x = c.getContext('2d'), b = hex(color), g = x.createRadialGradient(r, r, 0, r, r, r);
+  g.addColorStop(0, css(b, .8)); g.addColorStop(.25, css(b, .3)); g.addColorStop(1, css(b, 0)); x.fillStyle = g; x.fillRect(0, 0, 2 * r, 2 * r); return c;
+}
+const FE1 = '#FFAA76', FE2 = '#D8683A', OX = '#5FD3C2', NA = '#FFC93C', C6 = '#8794A0';
+const put = (ctx, im, x, y, w) => ctx.drawImage(im, x - w / 2, y - w / 2, w, w);
+
+// ================================================================ the title of the page, written in atoms on the sites of a hexagonal surface
+function atomTitle(hero, h1, source) {
+  let N = [], nm = null, sc = 6, spr = [], born = -1, rest = null, box = null, live = false, d = 1; const ptr = { x: -1e4, y: -1e4, on: false };
+  hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; }, { passive: true });
+  hero.addEventListener('pointerleave', () => { ptr.on = false; });
+  function fit(from, dpr) {
+    d = dpr; const vis = h1.querySelector(ar() ? '.ar' : '.en'), st = getComputedStyle(h1), fs = parseFloat(st.fontSize), hr = hero.getBoundingClientRect(), r = vis.getBoundingClientRect(), text = vis.textContent.trim(); if (!r.width) return;
+    sc = clamp(fs / 18.5, 2.9, 9.2); const pad = sc * 2, ow = Math.ceil(r.width + pad * 2), oh = Math.ceil(r.height + pad * 2), oc = document.createElement('canvas'), q = 2; oc.width = ow * q; oc.height = oh * q;
+    const o = oc.getContext('2d', { willReadFrequently: true }); o.scale(q, q); o.font = `700 ${fs}px ${st.fontFamily}`; o.direction = html.dir; o.textAlign = 'center'; o.textBaseline = 'alphabetic'; if ('letterSpacing' in o && st.letterSpacing !== 'normal') o.letterSpacing = st.letterSpacing;
+    const m = o.measureText(text), y0 = oh / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2; o.fillText(text, ow / 2, y0);
+    const data = o.getImageData(0, 0, oc.width, oc.height).data, cover = (x, y) => { let c = 0; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const X = Math.round((x + i * sc * .2) * q), Y = Math.round((y + j * sc * .2) * q); if (X >= 0 && Y >= 0 && X < oc.width && Y < oc.height) c += data[(Y * oc.width + X) * 4 + 3]; } return c / 6375; };
+    const ox = r.left - hr.left - pad, oy = r.top - hr.top - pad, sites = [], key = new Map(), dy = sc * .8660254; let row = 0;
+    for (let y = 0; y < oh; y += dy, row++) for (let x = (row & 1) * sc / 2, c = 0; x < ow; x += sc, c++) if (cover(x, y) > .46) { key.set(row + ',' + c, sites.length); sites.push({ x: ox + x, y: oy + y, row, c, g: -1 }); }
+    // connected groups of atoms: the small, low ones are the dots of the letters, written in copper
+    const gr = []; sites.forEach((s) => { if (s.g >= 0) return; const q2 = [s], G = { x0: s.x, x1: s.x, y0: s.y, y1: s.y }; s.g = gr.length; while (q2.length) { const u = q2.pop(); G.x0 = Math.min(G.x0, u.x); G.x1 = Math.max(G.x1, u.x); G.y0 = Math.min(G.y0, u.y); G.y1 = Math.max(G.y1, u.y); const o2 = u.row & 1 ? 0 : -1; for (const [a, b] of [[0, 1], [0, -1], [1, o2], [1, o2 + 1], [-1, o2], [-1, o2 + 1]]) { const i = key.get((u.row + a) + ',' + (u.c + b)); if (i !== undefined && sites[i].g < 0) { sites[i].g = s.g; q2.push(sites[i]); } } } gr.push(G); });
+    const dot = gr.map((G) => G.y1 - G.y0 < fs * .2 && G.x1 - G.x0 < fs * .36), old = N;
+    N = sites.map((s) => ({ hx: s.x, hy: s.y, x: s.x, y: s.y, vx: 0, vy: 0, dot: dot[s.g] ? 1 : 0, sx: 0, sy: 0, dl: 0, ph: 0 })); spr = [sphere('#F2E6D2', sc * .54 * d), sphere(FE1, sc * .6 * d)]; box = [ox, oy, ow, oh];
+    nm = document.createElement('canvas'); nm.width = Math.ceil((ow + 240) * d); nm.height = Math.ceil((oh + 160) * d); const b = nm.getContext('2d'); b.setTransform(d, 0, 0, d, 0, 0);
+    const mx = ow / 2 + 120, my = oh / 2 + 80; b.fillStyle = 'rgba(190,220,225,1)';                            // the bare surface around the letters, fading out
+    for (let y = 0, rw = 0; y < oh + 160; y += dy, rw++) for (let x = (rw & 1) * sc / 2; x < ow + 240; x += sc) { const e = Math.hypot((x - mx) / mx, (y - my) / my), al = .13 * (1 - e * e); if (al <= .008) continue; b.globalAlpha = al; b.beginPath(); b.arc(x + ((120 - pad) % sc), y + ((80 - pad) % dy), Math.max(.55, sc * .11), 0, 7); b.fill(); } b.globalAlpha = 1;
+    rest = null; hero.classList.add('lit');
+    if (M === 'full' && from) { const S = source(), mid = ox + ow / 2; N.forEach((p, i) => { const s = from === 'old' && old.length ? old[(i * 7) % old.length] : null; if (s) { p.sx = s.x; p.sy = s.y; } else { [p.sx, p.sy] = S.at(i); } p.dl = s ? Math.random() * .25 : .1 + Math.abs(p.hx - (S.x > mid ? ox + ow : ox)) / ow * .8 + Math.random() * .25; p.ph = (Math.random() - .5) * (s ? 40 : 170); }); born = -2; } else born = -1;
+  }
+  function bake() { rest = document.createElement('canvas'); rest.width = nm.width; rest.height = nm.height; const b = rest.getContext('2d'); b.drawImage(nm, 0, 0); b.setTransform(d, 0, 0, d, -(box[0] - 120) * d, -(box[1] - 80) * d); for (const p of N) put(b, spr[p.dot], p.hx, p.hy, spr[p.dot].width / d); }
+  function draw(ctx, dt, time) {
+    if (!nm) return; const X = box[0] - 120, Y = box[1] - 80; if (born === -2) born = time;
+    const el = born >= 0 ? time - born : 9, fly = born >= 0 && el < 2.4; if (born >= 0 && !fly) born = -1;
+    const near = ptr.on && M === 'full' && ptr.x > box[0] - 80 && ptr.x < box[0] + box[2] + 80 && ptr.y > box[1] - 80 && ptr.y < box[1] + box[3] + 80;
+    if (!fly && !near && !live) { if (!rest) bake(); ctx.drawImage(rest, X, Y, rest.width / d, rest.height / d); return; }
+    ctx.drawImage(nm, X, Y, nm.width / d, nm.height / d); live = false; const R = Math.max(54, sc * 9);
+    for (const p of N) {
+      let x = p.hx, y = p.hy;
+      if (fly) { const u = clamp((el - p.dl) / 1.15), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; x = lerp(p.sx, p.hx, e); y = lerp(p.sy, p.hy, e) + Math.sin(e * 3.1416) * p.ph; p.x = x; p.y = y; }
+      else {
+        let gx = p.hx, gy = p.hy; if (near) { const a = p.hx - ptr.x, b = p.hy - ptr.y, l = Math.hypot(a, b); if (l < R) { const f = (1 - l / R) ** 2 * R * .62 / (l || 1); gx += a * f; gy += b * f; } }
+        p.vx = (p.vx + (gx - p.x) * 190 * dt) * Math.exp(-13 * dt); p.vy = (p.vy + (gy - p.y) * 190 * dt) * Math.exp(-13 * dt); p.x += p.vx * dt; p.y += p.vy * dt; x = p.x; y = p.y;
+        if (Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) > .25 || Math.abs(p.vx) + Math.abs(p.vy) > 3) live = true;
+      }
+      put(ctx, spr[p.dot], x, y, spr[p.dot].width / d);
+    }
+  }
+  return { fit, draw, ptr };
+}
+/** the hero: the scene of the page behind, its title in front; a slow machine gets a lighter picture */
+function heroOf(scene) {
+  const hero = $('.h-hero'), cv = $('#atoms'), ctx = cv.getContext('2d'); if (!ctx) return; let W = 0, H = 0, d = 1, cap = 2, slow = 0, n = 0;
+  const title = atomTitle(hero, $('#heroName'), scene.source);
+  const size = () => { d = Math.min(cap, DPR()); W = hero.clientWidth; H = hero.clientHeight; if (!W || !H) return false; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); scene.fit(hero, W, H, d); return true; };
+  const S = stage(hero, (dt, time) => { if (!W) return; const t0 = performance.now(); ctx.clearRect(0, 0, W + 2, H + 2); scene.draw(ctx, dt, time, title.ptr, W, H); title.draw(ctx, dt, time); if (dt && n < 60) { n++; slow += performance.now() - t0; if (n === 60 && slow / 60 > 14 && d > 1) { cap = 1; refit(); } } });
+  const fit = (from) => { if (size()) { title.fit(from, d); S.once(); S.kick(); } }; let rt; const refit = () => { clearTimeout(rt); rt = setTimeout(() => fit(false), 140); };
+  const F = document.fonts ? Promise.race([document.fonts.load('700 100px "IBM Plex Sans Arabic"', 'عمر Omar').then(() => document.fonts.ready), new Promise((r) => setTimeout(r, 1800))]) : Promise.resolve();
+  F.then(() => { fit('scene'); let w0 = hero.clientWidth, h0 = hero.clientHeight; new ResizeObserver(() => { if (hero.clientWidth !== w0 || Math.abs(hero.clientHeight - h0) > 2) { w0 = hero.clientWidth; h0 = hero.clientHeight; refit(); } }).observe(hero); document.fonts?.addEventListener?.('loadingdone', refit); });
+  addEventListener('oy:lang', () => requestAnimationFrame(() => fit('old')));
+  return S;
+}
+
+// ================================================================ the NanoLab light in the bar, as on the home page
+(() => { const tools = $('.site-header .tools'); if (!tools) return; const a = document.createElement('a'); a.className = 'nl-pill'; a.href = 'https://nanolab.phomsy94.workers.dev/'; a.innerHTML = `<span class="nl-edge" aria-hidden="true"></span><svg class="nl-hex" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="4.2" fill="currentColor"/></svg><span>${t('NanoLab أونلاين', 'NanoLab Online')}</span>`; tools.prepend(a); })();
+
+// ---------------------------------------------------------------- lines of a list come in one after another, once
+(() => { if (!('IntersectionObserver' in window)) return; const ob = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' }); $$('[data-in]').forEach((l) => { [...l.children].forEach((c, i) => c.style.setProperty('--i', i)); ob.observe(l); }); html.classList.add('io'); })();
+
+const UC = ['#F2E6D2', '#3FC9D6', '#8E9BFF', '#5FD39A', '#FF9A6B', '#C79BFF'], g0 = 9.8;
+const font = (s, w = 600) => `${w} ${s}px "IBM Plex Sans Arabic", "Segoe UI", sans-serif`, mono = (s, w = 600) => `${w} ${s}px ui-monospace, "Cascadia Mono", Consolas, monospace`;
+
+// ================================================================ bac 1. hero: fifteen simple pendulums. The n-th makes 16 + n swings in 30 s, so ℓ = g (T/2π)²
+heroOf((() => {
+  const N = 15, G = 30, TH = 15 * Math.PI / 180, K = 1 + TH * TH / 16, P = Array.from({ length: N }, (_, i) => { const T = G / (16 + i); return { T: T * K, l: g0 * (T / 6.283185) ** 2, z: (7 - i) * .042, th: TH }; }), H = [];
+  let d = 1, s = 400, cx = 0, cy = 0, S = [], GL = [], t = 0, back = 0, px = 0, py = 0, lastH = 0, B = P.map(() => [0, 0]);
+  const btn = $('#again'); btn.hidden = false; btn.addEventListener('click', () => { P.forEach((p) => { p.from = p.th; }); back = .7; H.length = 0; if (M === 'off') setMode('full', true); });
+  return {
+    source: () => ({ x: cx, at: (i) => { const b = B[i % N]; return [b[0] + (Math.random() - .5) * 16, b[1] + (Math.random() - .5) * 16]; } }),
+    fit(hero, W, Hh, dpr) {
+      d = dpr; const h = hero.getBoundingClientRect(), r = $('#room').getBoundingClientRect(); s = r.height / 1.09; cx = r.left - h.left + r.width / 2; cy = r.top - h.top + r.height * .085; $('#heroBar').style.width = (.2 * s).toFixed(1) + 'px';
+      S = P.map((p, i) => sphere(css2(mix(hex(FE1), hex(OX), i / (N - 1))), .027 * s * d)); GL = P.map((p, i) => glow(css2(mix(hex(FE1), hex(OX), i / (N - 1))), .062 * s * d)); H.length = 0; this.step(0); this.place();
+    },
+    step(dt) { const amp = M === 'calm' ? .5 : 1; if (back > 0) { back -= dt; const u = sm(1 - Math.max(0, back) / .7); P.forEach((p) => { p.th = lerp(p.from, TH * amp, u); }); if (back <= 0) t = 0; return; } t += dt; const q = M === 'off' && !t ? 5.2 : t; P.forEach((p) => { p.th = TH * amp * Math.cos(6.283185 * q / p.T); }); },
+    place() { const f = (rtl() ? 1 : -1) * (.5 + px * .5), e = .2 + py * .25, cf = Math.cos(f), sf = Math.sin(f), ce = Math.cos(e), se = Math.sin(e), D = 3.2, pr = (x, y, z) => { const X = x * cf + z * sf, Z = -x * sf + z * cf, Y = y * ce - Z * se, q = y * se + Z * ce, k = D / (D - q); return [cx + X * s * k, cy - Y * s * k, k]; }; B = P.map((p) => [...pr(p.l * Math.sin(p.th), -p.l * Math.cos(p.th), p.z), ...pr(0, 0, p.z)]); this.rail = [pr(0, 0, .36), pr(0, 0, -.36)]; },
+    draw(ctx, dt, time, ptr, W, Hh) {
+      const tx = ptr.on && M === 'full' ? ptr.x / W - .5 : 0, ty = ptr.on && M === 'full' ? ptr.y / Hh - .5 : 0; px += (tx - px) * Math.min(1, dt * 4); py += (ty - py) * Math.min(1, dt * 4);
+      this.step(dt); this.place(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (dt && time - lastH > .045) { lastH = time; H.push(B.map((b) => [b[0], b[1]])); if (H.length > 16) H.shift(); }
+      const curve = (C) => { ctx.beginPath(); ctx.moveTo(C[0][0], C[0][1]); for (let i = 0; i < C.length - 1; i++) { const a = C[Math.max(0, i - 1)], b = C[i], c = C[i + 1], e = C[Math.min(C.length - 1, i + 2)]; ctx.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]); } };
+      const lg = ctx.createLinearGradient(B[0][0], B[0][1], B[N - 1][0], B[N - 1][1]); lg.addColorStop(0, FE1); lg.addColorStop(1, OX); ctx.strokeStyle = lg;
+      H.forEach((C, i) => { ctx.globalAlpha = .3 * ((i + 1) / 17) ** 2; ctx.lineWidth = 1.4; curve(C); ctx.stroke(); });                                                        // where the wave has just been
+      ctx.globalAlpha = 1; const [r1, r2] = this.rail; ctx.strokeStyle = '#3A5469'; ctx.lineWidth = Math.max(5, .017 * s); ctx.beginPath(); ctx.moveTo(r1[0], r1[1]); ctx.lineTo(r2[0], r2[1]); ctx.stroke(); ctx.strokeStyle = 'rgba(246,243,235,.75)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(r1[0], r1[1] - 2); ctx.lineTo(r2[0], r2[1] - 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(211,216,212,.42)'; ctx.lineWidth = 1; ctx.beginPath(); for (const b of B) { ctx.moveTo(b[3], b[4]); ctx.lineTo(b[0], b[1]); } ctx.stroke();
+      ctx.strokeStyle = lg; ctx.globalAlpha = .85; ctx.lineWidth = 2; curve(B); ctx.stroke(); ctx.globalAlpha = 1;
+      for (let i = N - 1; i >= 0; i--) { const b = B[i]; ctx.globalAlpha = .55; put(ctx, GL[i], b[0], b[1], GL[i].width / d * b[2]); ctx.globalAlpha = 1; put(ctx, S[i], b[0], b[1], S[i].width / d * b[2]); }
+    },
+  };
+})());
+function css2(c) { return '#' + c.map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''); }
+
+// ================================================================ bac 2. the syllabus: 1500 points that take the shape of each unit
+(() => {
+  const sec = $('#units'), st = $('.z-stage', sec), steps = $$('.z-step', sec), note = $('#unNote'), N = 1500, rnd = rng(5), R = Array.from({ length: N }, () => [rnd(), rnd(), rnd(), rnd()]); let S = null;
+  const NOTE = [['', ''], ['نوّاس مرن', 'A spring pendulum'], ['خطوط الحقل المغناطيسي لمغناطيس مستقيم', 'Field lines of a bar magnet'], ['موجة مستقرّة بثلاثة مغازل', 'A standing wave with three loops'], ['مدارات بور: نصف القطر متناسب مع n²', 'Bohr orbits: the radius grows as n²'], ['مجرّة حلزونية', 'A spiral galaxy']];
+  const TAU = 6.283185, V = [0, 0, 0, 1, 0];                                                    // x, y, z, size, colour (0 unit, 1 white, 2 copper, 3 teal)
+  // magnet: on each line r = R sin²θ the points are spread evenly in θ and move along it
+  const LINES = []; for (const [r, n] of [[.62, 9], [1.02, 10], [1.55, 11]]) for (let i = 0; i < n; i++) LINES.push([r, i / n * TAU + r]);
+  const RING = [1, 4, 9, 16], RN = RING.map((r) => Math.round(60 + r * 34)), RS = RN.map((_, i) => RN.slice(0, i).reduce((a, b) => a + b, 0) + 60);
+  const SHAPE = [
+    (i, t, p) => { const q = i / N, c = Math.floor(q * 25), a = (q * 25 - c) * 60; V[0] = (a - 29.5 + (c & 1) * .5) * .062; V[2] = (c - 12) * .0537 * 1.6; V[1] = .13 * Math.sin(V[0] * 2.4 - t * 1.1) * Math.cos(V[2] * 1.9 + t * .7); V[3] = .8; V[4] = (c * 7 + Math.floor(a)) % 11 === 0 ? 2 : 1; },
+    (i, t) => { const y = .27 * Math.cos(t * 3.1), L = 1.12 - y; if (i < 1050) { const u = i / 1050, a = u * TAU * 11, w = sm(Math.min(u, 1 - u) * 16); V[0] = .27 * w * Math.cos(a); V[2] = .27 * w * Math.sin(a); V[1] = 1.15 - u * L; V[3] = .82; V[4] = 0; } else { const n = i - 1050, h = 1 - 2 * (n + .5) / 450, r = Math.sqrt(1 - h * h), a = n * 2.399963; V[0] = .34 * r * Math.cos(a); V[2] = .34 * r * Math.sin(a); V[1] = 1.15 - L - .34 + .34 * h; V[3] = 1.05; V[4] = 2; } },
+    (i, t, p) => { if (i < 260) { const y = Math.floor(i / 20), s = i % 20, a = Math.floor(s / 5), q = (s % 5) * .4 - 1; V[0] = [q, 1, -q, -1][a] * .115; V[2] = [-1, q, 1, -q][a] * .115; V[1] = (y - 6) * .055; V[3] = 1.55; V[4] = y > 6 ? 2 : y < 6 ? 3 : 1; } else { const n = i - 260, l = LINES[n % LINES.length], m = Math.ceil(1240 / LINES.length), u = ((Math.floor(n / LINES.length) + .5) / m + t * .03 / l[0]) % 1, th = .2 + u * (Math.PI - .4), r = l[0] * Math.sin(th) ** 2; V[0] = r * Math.sin(th) * Math.cos(l[1]); V[2] = r * Math.sin(th) * Math.sin(l[1]); V[1] = r * Math.cos(th) * 1.05; V[3] = Math.abs(V[1]) < .36 && Math.abs(V[0]) < .15 && Math.abs(V[2]) < .15 ? 0 : .72; V[4] = 0; } },
+    (i, t) => { const c = i % 60, r = Math.floor(i / 60), u = c / 59; V[0] = (u - .5) * 3.1; V[2] = (r - 12) * .056; V[1] = .52 * Math.sin(u * Math.PI * 3) * Math.cos(t * 2.4); V[3] = .86; V[4] = Math.abs(Math.sin(u * Math.PI * 3)) < .09 ? 1 : 0; },
+    (i, t, p) => { if (i < 60) { const h = 1 - 2 * (i + .5) / 60, r = Math.sqrt(1 - h * h), a = i * 2.399963; V[0] = .055 * r * Math.cos(a); V[1] = .055 * h; V[2] = .055 * r * Math.sin(a); V[3] = .8; V[4] = 1; return; } let k = 3; while (k && i < RS[k]) k--; const n = i - RS[k], e = n % RN[k] === 0, a = n / RN[k] * TAU + t * 1.6 / RING[k] ** .75, r = RING[k] * .097, inc = [.1, .55, -.35, .2][k], x = r * Math.cos(a), z = r * Math.sin(a); V[0] = x * Math.cos(inc); V[1] = x * Math.sin(inc) + z * .12 * k; V[2] = z; V[3] = e ? 2.6 : .56; V[4] = e ? 3 : 0; },
+    (i, t, p) => { if (i < 330) { const r = .3 * p[0] ** .8, a = p[1] * TAU, h = (p[2] - .5) * .24 * (1 - r * 2); V[0] = r * Math.cos(a + t * .5); V[2] = r * Math.sin(a + t * .5); V[1] = h; V[3] = .9; V[4] = 1; return; } const r = .22 + 1.42 * p[0] ** .85, arm = i % 2 * Math.PI, a = arm + Math.log(r / .2) * 2.5 + (p[1] - .5) * (p[3] < .75 ? .55 : 2.6) - t * .16; V[0] = r * Math.cos(a); V[2] = r * Math.sin(a); V[1] = (p[2] - .5) * .09; V[3] = .55 + p[3] * .5; V[4] = p[3] > .94 ? 2 : p[3] > .86 ? 1 : 0; },
+  ];
+  const LV = 5; let spr = [], d = 1, cx = 0, cy = 0, k = 200, goal = 0, u = 0, yaw = 0, shown = -1; const X = new Float32Array(N * 5), ord = Array.from({ length: N }, (_, i) => i), GLW = UC.map((c) => c);
+  const b = board($('#unitCv'), (o) => { d = o.d; const nar = o.W <= 860; cx = nar ? o.W / 2 : rtl() ? o.W * .31 : o.W * .69; cy = nar ? 62 + (o.H - 62) * .2 : o.H * .52; k = nar ? Math.min(o.W * .28, o.H * .17) : Math.min(o.W * .172, o.H * .28); const r = clamp(k * .022, 2.1, 5.2); spr = UC.map((c, n) => [c, '#F2E6D2', FE1, OX].map((q) => Array.from({ length: LV }, (_, i) => sphere(q, r * d * 1.6, (1 - i / (LV - 1)) * .68)))); spr.r = r; });
+  function aim() { const mid = innerHeight / 2, c = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; }); let i = 0; while (i < c.length - 1 && c[i + 1] < mid) i++; const f = i >= c.length - 1 ? 0 : clamp((mid - c[i]) / (c[i + 1] - c[i])); goal = i + sm((f - .22) / .56); if (M !== 'full' && S) S.once(); }                                     // each shape is held for a while around its own text
+  function draw(dt, time) {
+    if (!b.W && !b.fit()) return; const { ctx, W, H } = b; u += ((M === 'full' ? goal : Math.round(goal)) - u) * (M === 'full' && dt ? 1 - Math.exp(-dt * 7) : 1); if (Math.abs(u - goal) < .0015) u = goal;
+    const slow = M === 'calm' ? .4 : 1; if (M !== 'off') yaw += dt * .16 * slow; const T = M === 'off' ? 3 : time * slow, i0 = Math.min(4, Math.floor(u)), f = u - i0, n = Math.round(u);
+    if (n !== shown) { shown = n; note.innerHTML = t(...NOTE[n]); }
+    const wob = [.5, yaw * 1.2, yaw * .8, .55 + .3 * Math.sin(yaw * 1.4), .4 + .4 * Math.sin(yaw), .3], tilt = [.5, .12, .3, .42, .5, .62], mxA = lerp(wob[i0], wob[i0 + 1], sm(f)), mxB = lerp(tilt[i0], tilt[i0 + 1], sm(f)), ca = Math.cos(mxA), sa = Math.sin(mxA), cb = Math.cos(mxB), sb = Math.sin(mxB), D = 6;
+    ctx.clearRect(0, 0, W + 2, H + 2); const c0 = mix(hex(UC[i0]), hex(UC[i0 + 1]), f), gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, k * 2.3); gr.addColorStop(0, css(c0, .17)); gr.addColorStop(1, css(c0, 0)); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < N; i++) {
+      const p = R[i]; let x, y, z, w, c, m = i0; SHAPE[i0](i, T, p); [x, y, z, w, c] = V;
+      if (f > 0) { const e = sm((f - p[3] * .35) / .65); if (e > 0) { SHAPE[i0 + 1](i, T, p); const a = Math.sin(e * Math.PI) * .5; x = lerp(x, V[0], e) + (p[0] - .5) * a; y = lerp(y, V[1], e) + (p[1] - .5) * a; z = lerp(z, V[2], e) + (p[2] - .5) * a; w = lerp(w, V[3], e); if (e > .5) { c = V[4]; m = i0 + 1; } } }
+      const X0 = x * ca + z * sa, Z0 = -x * sa + z * ca, Y = y * cb - Z0 * sb, Z = y * sb + Z0 * cb, q = D / (D - Z), j = i * 5; X[j] = cx + X0 * k * q; X[j + 1] = cy - Y * k * q; X[j + 2] = Z; X[j + 3] = w * q; X[j + 4] = m * 4 + c;
+    }
+    ord.sort((m, n) => X[m * 5 + 2] + (X[m * 5 + 3] > 2 ? .3 : 0) - X[n * 5 + 2] - (X[n * 5 + 3] > 2 ? .3 : 0));
+    for (const i of ord) { const j = i * 5, q = X[j + 4], im = spr[q >> 2][q & 3][clamp(Math.round((X[j + 2] + 1.3) / 2.6 * (LV - 1)), 0, LV - 1)]; put(ctx, im, X[j], X[j + 1], spr.r * 2 * X[j + 3]); }
+  }
+  S = stage(st, draw); addEventListener('scroll', aim, { passive: true }); new ResizeObserver(() => { b.fit(); aim(); S.once(); }).observe(st); addEventListener('oy:lang', () => { b.fit(); S.once(); }); aim(); u = goal;
+  window.__units = { get u() { return u; }, get goal() { return goal; } };
+
+  const rail = $('#rail'), v = $('#railV'), tr = $('.rail-t', rail), F = [1, 1, 6, 12, 14, 21, 21]; rail.hidden = false; for (let i = 0; i <= 20; i++) { const m = document.createElement('i'); m.style.top = i / 20 * 100 + '%'; if (![0, 5, 11, 13, 20].includes(i)) m.style.opacity = .55; tr.append(m); }
+  let raf = 0; const upd = () => { raf = 0; if (innerWidth < 1400) return; const r = sec.getBoundingClientRect(), mid = innerHeight / 2, on = r.top <= mid && r.bottom > mid; rail.classList.toggle('on', on); rail.classList.add('dark'); if (!on) return; const i = Math.min(5, Math.floor(goal)); v.style.top = (lerp(F[i], F[i + 1], goal - i) - 1) / 20 * 100 + '%'; v.textContent = steps[Math.round(goal)].dataset.l; };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); addEventListener('resize', upd); upd();
+})();
+
+// ================================================================ bac 3. five experiments
+(() => {
+  const box = $('#strips'), items = $$('.strip', box), narrow = matchMedia('(max-width: 860px)'), say = (k, slot, html) => { const s = items.find((x) => x.dataset.lab === k); $(slot === 'r' ? '.st-r' : '.st-a', s).innerHTML = html; }, eq = (s) => s.split(', ').map((q) => `<bdi dir="ltr" class="num" style="white-space:nowrap;margin-inline-end:1.5em">${q}</bdi>`).join(' ');
+  const zone = (o) => (narrow.matches ? { x0: 14, x1: o.W - 14, y0: 44, y1: o.H - 8 } : { x0: 26, x1: o.W - 26, y0: 78, y1: o.H - 212 }), line = (c, pts) => { c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); c.stroke(); };
+  const word = (c, a, e, x, y, col = '#D3D8D4', al = 'center', size = 13) => { c.font = font(size); c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.direction = ar() ? 'rtl' : 'ltr'; c.fillText(ar() ? a : e, x, y); }, num = (c, s, x, y, col = '#F6F3EB', al = 'center', size = 13) => { c.font = mono(size); c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.direction = 'ltr'; c.fillText(s, x, y); };
+
+  const LAB = {
+    // unit 1: the same spring, masses m and 4m, drawn to one scale: the static stretch is mg/k = g (T/2π)²
+    u1(o) {
+      const R4 = '<bdi dir="ltr" style="white-space:nowrap">√4 = 2</bdi>', T = [.7, 1.4], X0 = T.map((q) => g0 * (q / 6.283185) ** 2), A = .055; let go = -1, t0 = 0, tr = [[], []], now = 0;
+      return {
+        act(a) { go = now; tr = [[], []]; t0 = now; say('u1', 'r', eq('T₀(m) = 0.70 s, T₀(4m) = 1.40 s')); say('u1', 'a', a === '2' ? t(`صحيح. يتناسب الدور مع الجذر التربيعي للكتلة، و${R4}.`, `Correct. The period goes as the square root of the mass, and ${R4}.`) : t(`يتضاعف مرتين فقط: يتناسب الدور مع الجذر التربيعي للكتلة، و${R4}.`, `Only twice: the period goes as the square root of the mass, and ${R4}.`)); },
+        draw(c, dt, time) {
+          now = time; const z = zone(o), w = z.x1 - z.x0, h = z.y1 - z.y0, s = (h - 44) / (.18 + X0[1] + A + .01), xs = [z.x0 + w * .13, z.x0 + w * .34], gx0 = z.x0 + w * .5, gx1 = z.x1, SP = 4.2, y = [];
+          c.strokeStyle = '#3A5469'; c.lineWidth = 5; line(c, [[z.x0, z.y0], [z.x0 + w * .46, z.y0]]);
+          for (const i of [0, 1]) {
+            const run = i === 0 || go >= 0, ph = run ? time - (go >= 0 ? go : 0) : 0, x = A * Math.cos(6.283185 * ph / T[i]), L = (.18 + X0[i] + x) * s, r = i ? 22 : 14; y[i] = z.y0 + (.18 + X0[i]) * s; const yb = z.y0 + L, col = i ? FE1 : '#3FC9D6';
+            c.strokeStyle = '#C8D2D6'; c.lineWidth = 2; const p = []; for (let q = 0; q <= 120; q++) { const u = q / 120, e = Math.min(1, Math.min(u, 1 - u) * 12); p.push([xs[i] + 13 * e * Math.sin(u * 6.283185 * 9), z.y0 + u * L]); } line(c, p);
+            c.fillStyle = col; c.beginPath(); c.roundRect(xs[i] - r, yb, r * 2, i ? 32 : 24, 5); c.fill(); num(c, i ? '4m' : 'm', xs[i], yb + (i ? 17 : 12.5), '#07131B', 'center', 14);
+            c.setLineDash([4, 5]); c.strokeStyle = 'rgba(200,210,214,.35)'; c.lineWidth = 1; line(c, [[xs[i] - 34, y[i]], [xs[i] + 34, y[i]]]); c.setLineDash([]);
+            if (run && dt) { tr[i].push([time, x]); while (tr[i].length && tr[i][0][0] < time - SP) tr[i].shift(); }
+            // the record of each motion
+            const gy = z.y0 + h * (i ? .74 : .26), gh = h * .19; c.strokeStyle = 'rgba(158,190,200,.25)'; c.lineWidth = 1; line(c, [[gx0, gy], [gx1, gy]]);
+            if (tr[i].length > 1) { c.strokeStyle = col; c.lineWidth = 2.4; line(c, tr[i].map((q) => [gx1 - (time - q[0]) / SP * (gx1 - gx0), gy - q[1] / A * gh])); }
+            else word(c, 'توقّع أولاً', 'Predict first', (gx0 + gx1) / 2, gy - 18, '#9EACB1', 'center', 14);
+            if (go >= 0 && time - go > 1.5) { const n = Math.floor((time - go) / T[i]), xe = gx1 - (time - go - n * T[i]) / SP * (gx1 - gx0), wT = T[i] / SP * (gx1 - gx0); if (xe - wT > gx0) { const yy = gy - gh - 9; c.strokeStyle = '#F6F3EB'; c.lineWidth = 1.4; line(c, [[xe - wT, yy + 5], [xe - wT, yy], [xe, yy], [xe, yy + 5]]); num(c, 'T₀', xe - wT / 2, yy - 10, '#F6F3EB', 'center', 12.5); } }
+          }
+        },
+      };
+    },
+    // unit 2: the flux of a magnet on the axis of the coil, Φ = Φ₀ / (1 + (x/a)²)^{3/2}; the meter follows −dΦ/dt
+    u2(o) {
+      const a = .2, F = (x) => (1 + (x / a) ** 2) ** -1.5, dF = (x) => -3 * x / (a * a) * (1 + (x / a) ** 2) ** -2.5, DUR = { slow: 2.7, fast: .9 }; let side = -1, x = -.8, v = 0, run = null, needle = 0, nv = 0, rec = {}, peak = {}, idle = 0;
+      const pos = (u) => -Math.cos(Math.PI * u) * .8, vel = (u, T) => Math.sin(Math.PI * u) * Math.PI * .8 / T, ref = Math.max(...Array.from({ length: 200 }, (_, i) => Math.abs(dF(pos(i / 200)) * vel(i / 200, .9))));
+      return {
+        act(k) { if (run) return; run = { k, t: 0, dir: -side }; rec[k] = []; },
+        draw(c, dt) {
+          const z = zone(o), w = z.x1 - z.x0, h = z.y1 - z.y0, nar = w < 520, cx = z.x0 + w * .3, cy = z.y0 + h * .3, sx = w * .27, R = Math.min(h * .27, 62);
+          if (run) { run.t += dt; const T = DUR[run.k], u = Math.min(1, run.t / T); x = run.dir * pos(u); v = run.dir * vel(u, T); rec[run.k].push([run.t, -dF(x) * v / ref * run.dir]); if (u >= 1) { side = run.dir; const k = run.k; peak[k] = Math.max(...rec[k].map((q) => Math.abs(q[1]))); run = null; v = 0; say('u2', 'r', peak.slow && peak.fast ? `${t('أقصى انحراف:', 'Largest deflection:')} ${eq('×' + (peak.fast / peak.slow).toFixed(0))} ${t('عند المرور السريع', 'for the fast pass')}` : ''); say('u2', 'a', peak.slow && peak.fast ? t('المرور السريع: يتغيّر التدفّق بالمقدار نفسه في زمن أقصر، فتكبر القوة المحرّكة المتحرّضة.', 'The fast one: the flux changes by the same amount in less time, so the induced e.m.f. is larger.') : k === 'slow' ? t('مرّره الآن بسرعة وقارن.', 'Now pass it fast and compare.') : t('مرّره الآن ببطء وقارن.', 'Now pass it slowly and compare.')); } }
+          const e = run ? -dF(x) * v / ref : 0; nv += ((e - needle) * 900 - nv * 34) * dt; needle += nv * dt; if (!dt) needle = e;
+          const mx = cx + x * sx, coil = (front) => { c.lineWidth = 4; c.lineCap = 'round'; for (let i = 0; i < 7; i++) { const X = cx + (i - 3) * 11; c.strokeStyle = front ? '#FFAA76' : 'rgba(186,104,62,.75)'; c.beginPath(); c.ellipse(X, cy, R * .24, R, 0, front ? -Math.PI / 2 : Math.PI / 2, front ? Math.PI / 2 : Math.PI * 1.5); c.stroke(); } };
+          coil(false); c.save(); c.shadowColor = 'rgba(142,155,255,.5)'; c.shadowBlur = 16; const ml = Math.min(92, w * .16), mh = R * .62; c.fillStyle = '#E46A4A'; c.beginPath(); c.roundRect(mx - ml / 2, cy - mh / 2, ml / 2, mh, [6, 0, 0, 6]); c.fill(); c.shadowBlur = 0; c.fillStyle = '#5B74E8'; c.beginPath(); c.roundRect(mx, cy - mh / 2, ml / 2, mh, [0, 6, 6, 0]); c.fill(); c.restore(); num(c, 'N', mx - ml / 4, cy, '#fff', 'center', 16); num(c, 'S', mx + ml / 4, cy, '#fff', 'center', 16); coil(true);
+          // the meter in the circuit of the coil
+          const gx = cx, gy = z.y1 - 6, gr = Math.min(h * .27, 74); c.strokeStyle = '#8A9BA3'; c.lineWidth = 2; line(c, [[cx - 33, cy + R], [cx - 33, gy - gr * .35], [gx - gr * .92, gy - gr * .35]]); line(c, [[cx + 33, cy + R], [cx + 33, cy + R + 12], [gx + gr * 1.16, cy + R + 12], [gx + gr * 1.16, gy - gr * .35], [gx + gr * .9, gy - gr * .35]]);
+          c.fillStyle = '#0D1F2A'; c.strokeStyle = '#8E9BFF'; c.lineWidth = 2; c.beginPath(); c.arc(gx, gy, gr, Math.PI, 0); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = 'rgba(211,216,212,.6)'; c.lineWidth = 1.4; for (let i = -4; i <= 4; i++) { const q = -Math.PI / 2 + i * .29; line(c, [[gx + gr * .8 * Math.cos(q), gy + gr * .8 * Math.sin(q)], [gx + gr * .92 * Math.cos(q), gy + gr * .92 * Math.sin(q)]]); }
+          const q = -Math.PI / 2 + clamp(needle, -1.1, 1.1) * 1.16; c.strokeStyle = '#FFF'; c.lineWidth = 2.6; line(c, [[gx, gy - 3], [gx + gr * .76 * Math.cos(q), gy - 3 + gr * .76 * Math.sin(q)]]); c.fillStyle = '#fff'; c.beginPath(); c.arc(gx, gy - 3, 4, 0, 7); c.fill();
+          // ε(t) of the two passes on the same axes
+          const g1 = z.x0 + w * (nar ? .66 : .64), g2 = z.x1, my = z.y0 + h * .5, gh = h * .42; c.strokeStyle = 'rgba(158,190,200,.4)'; c.lineWidth = 1; line(c, [[g1, my], [g2, my]]); line(c, [[g1, my - gh], [g1, my + gh]]); num(c, 'ε', g1 + 12, my - gh + 4, '#D3D8D4'); num(c, 't', g2 - 4, my + 13, '#D3D8D4');
+          for (const [k, col] of [['slow', '#8E9BFF'], ['fast', '#FFAA76']]) { if (!rec[k]?.length) continue; c.strokeStyle = col; c.lineWidth = 2.6; line(c, rec[k].map((p) => [g1 + p[0] / 2.9 * (g2 - g1), my - p[1] * gh * .92])); }
+          if (rec.slow) word(c, 'ببطء', 'slow', g2, my + gh * .55, '#AEB8FF', 'right', 13.5); if (rec.fast) word(c, 'بسرعة', 'fast', g2, my - gh * .62, FE1, 'right', 13.5);
+        },
+      };
+    },
+    // unit 3: a string of 1 m with 20 m/s waves, driven at one end; steady motion with light damping, shown twenty times slower
+    u3(o) {
+      const vw = 20, loss = .04; let f = 10, seen = 10, amp = 1, ph = 0, S = null, D = null;
+      const mode = (x, fr) => { const k = 6.283185 * fr / vw, kr = k, ki = -loss, s = (a) => { const r = kr * a, i = ki * a; return [Math.sin(r) * Math.cosh(i), Math.cos(r) * Math.sinh(i)]; }, n = s(1 - x), m = s(1), q = m[0] * m[0] + m[1] * m[1]; return [(n[0] * m[0] + n[1] * m[1]) / q, (n[1] * m[0] - n[0] * m[1]) / q]; };
+      return {
+        fit() { S = sphere('#5FD39A', 4.2 * o.d); D = sphere(FE1, 6.5 * o.d); },
+        act(a) { f = +a; const good = a === '30'; say('u3', 'r', good ? eq('λ = v/f = 20/30 = 0.67 m, L = 3 λ/2') : eq('λ = v/f = 20/25 = 0.80 m, L = 2.5 λ/2')); say('u3', 'a', good ? t('صحيح. التواترات الخاصة مضاعفات التواتر الأساسي: 3 × 10 = 30 هرتز.', 'Correct. The natural frequencies are multiples of the fundamental: 3 × 10 = 30 Hz.') : t('لا يحدث تجاوب عند 25 هرتز: طول الوتر ليس مضاعفاً صحيحاً لنصف طول الموجة، فالسعة صغيرة.', 'No resonance at 25 Hz: the length is not a whole number of half wavelengths, so the amplitude stays small.')); },
+        draw(c, dt) {
+          if (seen !== f) { amp -= dt * 3 + (dt ? 0 : 1); if (amp <= 0) { amp = 0; seen = f; } } else amp = Math.min(1, amp + dt * 1.1 + (dt ? 0 : 1)); ph += dt * 6.283185 * seen / 20;
+          const z = zone(o), w = z.x1 - z.x0, my = (z.y0 + z.y1) / 2, A = (z.y1 - z.y0) * .4, a0 = .031, M0 = 72, cs = Math.cos(ph), sn = Math.sin(ph), env = [], y = [], P = (i) => z.x0 + 20 + i / M0 * (w - 40);
+          for (let i = 0; i <= M0; i++) { const [r, m] = mode(i / M0, seen); env.push(Math.min(1.05, Math.hypot(r, m) * a0) * sm(amp)); y.push((r * cs - m * sn) * a0 * sm(amp)); }
+          c.fillStyle = 'rgba(95,211,154,.13)'; c.beginPath(); env.forEach((e, i) => c[i ? 'lineTo' : 'moveTo'](P(i), my - e * A)); for (let i = M0; i >= 0; i--) c.lineTo(P(i), my + env[i] * A); c.fill(); c.strokeStyle = 'rgba(95,211,154,.4)'; c.lineWidth = 1; line(c, env.map((e, i) => [P(i), my - e * A])); line(c, env.map((e, i) => [P(i), my + e * A]));
+          c.strokeStyle = '#5FD39A'; c.lineWidth = 2; line(c, y.map((q, i) => [P(i), my - q * A])); y.forEach((q, i) => put(c, S, P(i), my - q * A, 8.4)); c.fillStyle = '#C8D2D6'; c.fillRect(z.x0 + 8, my - 26, 7, 52); c.fillRect(z.x1 - 15, my - 26, 7, 52);
+          const n = seen / 10; if (Number.isInteger(n) && amp > .6) { for (let i = 0; i <= n; i++) put(c, D, P(i / n * M0), my, 13); if (n > 1) { const X = P(1 / n * M0); word(c, 'عقدة', 'node', X, my + 22, FE1); word(c, 'بطن', 'antinode', P(1.5 / n * M0), my + env[Math.round(1.5 / n * M0)] * A + 14, '#8BE3B8'); } }
+          num(c, `f = ${seen} Hz`, z.x1 - 16, z.y0 - 2, '#8BE3B8', 'right', 15); word(c, 'أبطأ 20 مرة', '20 times slower', z.x0 + 16, z.y0 - 2, '#9EACB1', 'left', 12.5);
+        },
+      };
+    },
+    // unit 4: potassium, Wₛ = 2.3 eV (λₛ = 540 nm); hc = 1243 eV·nm as in the booklet: 650 nm → 1.91 eV, 400 nm → 3.11 eV
+    u4(o) {
+      let lam = 650, rate = 5, P = [], E = [], acc = 0, glR, glV, elS, hits = 0;
+      return {
+        fit() { glR = glow('#FF4B3A', 11 * o.d); glV = glow('#9A5BFF', 11 * o.d); elS = sphere(OX, 5 * o.d); },
+        act(a) { if (a === 'more') { lam = 650; rate = 22; E = []; say('u4', 'r', eq('hf = 1243/650 = 1.91 eV &lt; W<sub>s</sub> = 2.3 eV')); say('u4', 'a', t('لا يكفي: زاد عدد الفوتونات وبقيت طاقة كل فوتون أقلّ من طاقة الانتزاع.', 'Not enough: there are more photons, but each still has less energy than the work function.')); } else { lam = 400; rate = 6; say('u4', 'r', eq('hf = 1243/400 = 3.11 eV, E<sub>k</sub> = 3.11 − 2.3 = 0.81 eV')); say('u4', 'a', t('صحيح. طاقة الفوتون البنفسجي أكبر من طاقة الانتزاع، والفائض طاقة حركية للإلكترون.', 'Correct. A violet photon has more energy than the work function; the rest becomes kinetic energy.')); } },
+        draw(c, dt) {
+          const z = zone(o), w = z.x1 - z.x0, h = z.y1 - z.y0, px = z.x0 + w * .3, py = z.y0 + h * .52, ph = h * .84, lx = z.x0 + w * .74, ly = z.y0 + h * .06, ex = z.x0 + w * .97, ey = py + ph * .12, V = lam < 500;
+          acc += dt * rate; while (acc > 1) { acc--; const ty = py + (Math.random() - .5) * ph * .66; P.push({ u: 0, ty, w: Math.random() * 6 }); }
+          const gl = c.createLinearGradient(lx, ly, px, py), col = V ? '154,91,255' : '255,75,58'; gl.addColorStop(0, `rgba(${col},${V ? .34 : .16 + rate * .012})`); gl.addColorStop(1, `rgba(${col},.03)`); c.fillStyle = gl; c.beginPath(); c.moveTo(lx, ly); c.lineTo(px + 8, py - ph * .4); c.lineTo(px + 8, py + ph * .4); c.fill();
+          c.save(); c.translate(lx, ly); c.rotate(Math.atan2(py - ly, px - lx)); c.fillStyle = '#3A5469'; c.beginPath(); c.roundRect(-34, -14, 40, 28, 6); c.fill(); c.fillStyle = V ? '#B58CFF' : '#FF6A58'; c.fillRect(4, -11, 5, 22); c.restore();
+          c.strokeStyle = '#8A9BA3'; c.lineWidth = 2; line(c, [[ex, ey - ph * .28], [ex, ey + ph * .34]]); const gm = c.createLinearGradient(px - 14, 0, px + 8, 0); gm.addColorStop(0, '#5B6B73'); gm.addColorStop(1, '#C9D3D7'); c.fillStyle = gm; c.beginPath(); c.roundRect(px - 14, py - ph / 2, 22, ph, 4); c.fill();
+          word(c, 'بوتاسيوم', 'potassium', px - 24, py - 9, '#D3D8D4', 'right', 14); num(c, '= 2.3 eV', px - 24, py + 12, '#B9C4C8', 'right', 12.5); { const m = px - 30 - c.measureText('= 2.3 eV').width; num(c, 's', m, py + 16, '#B9C4C8', 'right', 10); num(c, 'W', m - 7, py + 12, '#B9C4C8', 'right', 12.5); } num(c, `λ = ${lam} nm`, z.x1 - 4, ly + 34, V ? '#C9A8FF' : '#FF9A8B', 'right', 14);
+          P = P.filter((p) => { p.u += dt * 1.15; const x = lerp(lx, px + 8, p.u), y = lerp(ly, p.ty, p.u); if (p.u >= 1) { hits++; if (V && Math.random() < .55) E.push({ x: px + 12, y: p.ty, vx: w * (.32 + Math.random() * .1), vy: (Math.random() - .5) * h * .12, a: 0 }); return false; } put(c, V ? glV : glR, x, y, 22); const an = Math.atan2(p.ty - ly, px - lx); c.strokeStyle = V ? '#D9C4FF' : '#FFB4A8'; c.lineWidth = 1.8; const q = []; for (let i = -8; i <= 8; i++) { const s = i * 1.35, m = 4.2 * Math.exp(-i * i / 26) * Math.sin(i * (V ? 1.5 : .95) + p.w); q.push([x + s * Math.cos(an) - m * Math.sin(an), y + s * Math.sin(an) + m * Math.cos(an)]); } line(c, q); return true; });
+          E = E.filter((e) => { e.x += e.vx * dt; e.y += e.vy * dt; e.a = Math.min(1, e.a + dt * 6); c.globalAlpha = e.a; put(c, elS, e.x, e.y, 11); num(c, '−', e.x, e.y + .5, '#07131B', 'center', 11); c.globalAlpha = 1; return e.x < ex - 6; });
+        },
+      };
+    },
+    // unit 5: hydrogen lines at rest and from a galaxy that recedes at 0.03 c
+    u5(o) {
+      const L = [656.3, 486.1, 434.0, 410.2], Z = .03, rnd = rng(9), ST = Array.from({ length: 420 }, (_, i) => { const r = .06 + .94 * rnd() ** .8; return [r, (i % 2) * Math.PI + Math.log(r / .06) * 1.7 + (rnd() - .5) * .9, .6 + rnd() * .9, rnd()]; }); let far = -1, time0 = 0;
+      const rgb = (l) => { let r = 0, g = 0, b = 0; if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1; const s = l > 680 ? .3 + .7 * (720 - l) / 40 : l < 420 ? .35 + .65 * (l - 380) / 40 : 1; return `rgb(${[r, g, b].map((x) => Math.round(255 * (x * s) ** .8 * .86)).join()})`; };
+      return {
+        act(a) { far = time0; say('u5', 'r', eq('656.3 nm → 676.0 nm, Δλ/λ = 0.03, v = 0.03 c = 9000 km/s')); say('u5', 'a', a === 'far' ? t('صحيح. إذا ابتعد المنبع ازداد طول الموجة، فتنزاح الخطوط نحو الأحمر.', 'Correct. When the source recedes the wavelength grows, so the lines shift towards the red.') : t('تبتعد. ابتعاد المنبع يزيد طول الموجة، والاقتراب يزيح الخطوط نحو البنفسجي.', 'It recedes. A receding source lengthens the wave; an approaching one shifts the lines towards the violet.')); },
+        draw(c, dt, time) {
+          time0 = time; const z = zone(o), w = z.x1 - z.x0, h = z.y1 - z.y0, bh = Math.min(34, h * .15), y2 = z.y1 - bh - 2, y1 = y2 - bh - 26, gy = z.y0 + (y1 - z.y0) * .42, u = far >= 0 ? clamp((time - far) / 5) : 0, sc = Math.min(w * .15, (y1 - z.y0) * .62) * lerp(1, .5, sm(u)), gx = z.x0 + w * lerp(.5, .82, sm(u));
+          const g = c.createRadialGradient(gx, gy, 0, gx, gy, sc * 1.5); g.addColorStop(0, 'rgba(230,210,255,.85)'); g.addColorStop(.18, 'rgba(199,155,255,.4)'); g.addColorStop(1, 'rgba(199,155,255,0)'); c.fillStyle = g; c.fillRect(gx - sc * 1.6, gy - sc * 1.6, sc * 3.2, sc * 3.2);
+          for (const s of ST) { const a = s[1] - time * .12, x = gx + s[0] * sc * 1.35 * Math.cos(a), y = gy + s[0] * sc * .62 * Math.sin(a) - s[0] * sc * .3 * Math.cos(a); c.fillStyle = s[3] > .82 ? FE1 : s[3] > .5 ? '#F2E6D2' : '#C79BFF'; c.globalAlpha = .5 + .5 * s[3]; c.beginPath(); c.arc(x, y, s[2] * Math.max(.7, sc / 90), 0, 7); c.fill(); } c.globalAlpha = 1;
+          if (u > 0 && u < 1) { c.strokeStyle = '#F6F3EB'; c.lineWidth = 2; const X = gx + sc * 1.5; line(c, [[X, gy], [X + 34, gy]]); line(c, [[X + 27, gy - 6], [X + 34, gy], [X + 27, gy + 6]]); num(c, 'v', X + 17, gy - 13, '#F6F3EB', 'center', 14); }
+          const X = (l) => z.x0 + (l - 395) / 300 * w, band = (y, k) => { for (let x = 0; x < w; x += 3) { c.fillStyle = rgb(395 + x / w * 300); c.fillRect(z.x0 + x, y, 3.4, bh); } c.fillStyle = '#04080c'; L.forEach((l) => c.fillRect(X(l * k) - 2, y, 4, bh)); };
+          band(y1, 1); band(y2, 1 + Z); word(c, 'هيدروجين في المختبر', 'Hydrogen in the laboratory', ar() ? z.x1 : z.x0, y1 - 11, '#D3D8D4', ar() ? 'right' : 'left', 12.5); word(c, 'من المجرّة', 'From the galaxy', ar() ? z.x1 - 0 : z.x0, y2 - 11, '#D3D8D4', ar() ? 'right' : 'left', 12.5);
+          c.strokeStyle = 'rgba(246,243,235,.8)'; c.lineWidth = 1.4; c.setLineDash([3, 3]); L.slice(0, 2).forEach((l) => line(c, [[X(l), y1 + bh + 1], [X(l * (1 + Z)), y2 - 1]])); c.setLineDash([]);
+        },
+      };
+    },
+  };
+
+  const eng = {}; let open = 'u1';
+  const measure = () => { if (!narrow.matches) box.style.setProperty('--sw', Math.max(320, box.clientWidth - 4 * 90) + 'px'); };
+  items.forEach((s) => { const k = s.dataset.lab, o = board($('canvas', s), () => e.fit?.()), e = LAB[k](o); const S = stage(s, (dt, time) => { if (open !== k) return; if (!o.W && !o.fit()) return; const c = o.ctx; c.clearRect(0, 0, o.W + 2, o.H + 2); c.lineCap = 'round'; c.lineJoin = 'round'; e.draw(c, dt * (M === 'calm' ? .6 : 1), (o.t = (o.t || 0) + dt * (M === 'calm' ? .6 : 1))); }, () => open === k); eng[k] = { e, S, o }; new ResizeObserver(() => { if (open === k && (o.cv.clientWidth !== o.W || o.cv.clientHeight !== o.H) && o.fit()) S.once(); }).observe(o.cv); });
+  function show(k, focus) { if (!eng[k]) return; open = k; items.forEach((s) => { const on = s.dataset.lab === k; s.classList.toggle('on', on); $('.st-tab', s).setAttribute('aria-expanded', on); }); requestAnimationFrame(() => { const q = eng[k]; q.o.fit(); q.S.once(); q.S.kick(); }); }
+  box.addEventListener('click', (ev) => { const tab = ev.target.closest('.st-tab'); if (tab) return show(tab.closest('.strip').dataset.lab); const b = ev.target.closest('[data-act]'); if (!b) return; const s = b.closest('.strip'), k = s.dataset.lab; $$('[data-act]', s).forEach((x) => x.setAttribute('aria-pressed', x === b)); if (M === 'off') setMode('full', false); eng[k].e.act(b.dataset.act); eng[k].S.kick(); });
+  measure(); new ResizeObserver(measure).observe(box); addEventListener('oy:lang', () => eng[open].S.once());
+  const m = location.hash.match(/^#try-([1-5])$/); if (m) show('u' + m[1]);
+})();
+
+setMode(M);
 })();
 </script>
 </body>
